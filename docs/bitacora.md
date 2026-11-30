@@ -6,6 +6,40 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
+## 30 de noviembre de 2026 · Fase 6: la ontología
+
+**Hecho, en orden**
+
+1. Comprobado en el portal de administración que el ajuste **Users can create Ontology (preview) items** está activado para toda la organización.
+2. Creada la ontología **`Ontology_Bretema`** en el área de trabajo `Bretema`. Es la variante A, con todo enlazado al Lakehouse. La guía y el resto del repositorio usan ya ese nombre (antes `BancoBretemaFraude`); la variante B se llamará `Ontology_Bretema_RT`.
+
+3. Importado `ontologia/banco_bretema.ttl` con **Import ontology**: **9 tipos de entidad y 12 tipos de relación**, a la primera. El lienzo los dibuja en la vista **Full ontology**.
+4. Presentación actualizada (ver más abajo).
+
+**Decisiones**
+- *La ontología va antes que el directo.* La fase 3 se queda a medias (Eventstream publicado, sin simulador): la variante A de la ontología y el agente solo necesitan el Lakehouse, que está hecho desde el día 26.
+
+**Lo que aprendimos**
+- *El portal sí ofrece **Import ontology*** en la pantalla inicial de una ontología vacía, junto a **Start with Ontology agent**. La documentación que encontramos hoy solo describía generar la ontología desde un modelo semántico o construirla a mano.
+- *Es la «experiencia nueva» de Ontology*: lo avisa una banda en la parte superior. Tiene espacios de nombres (**Namespace**), historial de versiones (**Version history**) y exportación (**Export**).
+
+**Capturas**
+- `assets/capturas/02-ajuste-ontologia-activado.png`: el ajuste del inquilino activado. En la [fase 0](paso-a-paso/00-preparacion.md).
+- `assets/capturas/60-ontologia-vacia.png`: la ontología recién creada, vacía. En la [fase 6](paso-a-paso/06-ontologia.md) y en [ontologia/README.md](../ontologia/README.md).
+- `assets/capturas/61-ontologia-importada.png`: el lienzo con las entidades y las relaciones tras importar el Turtle. En la fase 6, en `ontologia/README.md` y en la diapositiva 26.
+
+**Presentación**
+- Diapositiva nueva, la 26: «La ontología, ya en Fabric», con la captura del lienzo. La presentación pasa a 37 diapositivas y las siguientes se desplazan un puesto.
+- Nombres reales en todas las diapositivas: `Bretema_LH`, `Bretema_EH`, `Bretema_ES` y `Ontology_Bretema`. Siguen con el nombre de la guía los elementos que aún no existen: `AG_Bretema`, `KQL_Fraude` y `ACT_Rafagas`.
+- Notas de la diapositiva 22: 23 de 27 y 93 tarjetas, confirmadas en el Eventhouse.
+- Huecos de captura pendiente: 17, 23, 24, 27 y 29.
+
+**Pendiente**
+- [ ] Anotar el resumen de la importación del Turtle, si el portal lo muestra (elementos conservados, corregidos o no admitidos).
+- [ ] Enlazar las nueve entidades con sus tablas de `Bretema_LH` y elegir la clave de cada una.
+- [ ] Configurar las doce relaciones, crear el grafo y el agente de datos.
+- [ ] Llevar a la presentación las capturas del Lakehouse, del Eventhouse y del gráfico de anomalías.
+
 ## 26 de noviembre de 2026 · Fases 0, 1 y 2: capacidad, Lakehouse y Eventhouse, terminadas
 
 **Hecho, en orden**
@@ -117,7 +151,7 @@ Los nombres reales sustituyen a los de la guía en todo el repositorio: `Bretema
 - *OneLake availability viene desactivado en las tablas del Eventhouse.* Para consultar con KQL no hace falta. La documentación de la ontología pide orígenes respaldados por OneLake para los datos estáticos, y el tutorial de Microsoft lo activa nada más crear el Eventhouse, así que la variante B de la ontología puede necesitarlo en `transacciones` y `alertas`. Ojo: mientras está activado no se pueden borrar ni truncar datos de la tabla, ni cambiar el tipo de una columna.
 
 **Decisiones**
-- *Haremos las dos variantes de la ontología*, cada una en su elemento: `BancoBretemaFraude`, con todo enlazado al Lakehouse, y `BancoBretemaFraude_RT`, con Transaccion y Alerta enlazadas al Eventhouse. Así la demo enseña el compromiso entre recorridos por el grafo y tiempo real, y queda resuelta la duda de dónde enlazar las transacciones. Detalle en la [fase 6](paso-a-paso/06-ontologia.md#dos-variantes-dos-ontologías).
+- *Haremos las dos variantes de la ontología*, cada una en su elemento: `Ontology_Bretema`, con todo enlazado al Lakehouse, y `Ontology_Bretema_RT`, con Transaccion y Alerta enlazadas al Eventhouse. Así la demo enseña el compromiso entre recorridos por el grafo y tiempo real, y queda resuelta la duda de dónde enlazar las transacciones. Detalle en la [fase 6](paso-a-paso/06-ontologia.md#dos-variantes-dos-ontologías).
 - Orden de montaje: primero el Lakehouse con el notebook 01 (fase 1), que hace falta para la variante A, y después el Eventhouse (fase 2).
 
 **Estado de los ajustes del inquilino**
@@ -130,7 +164,7 @@ Los nombres reales sustituyen a los de la guía en todo el repositorio: `Bretema
 - [x] Fase 1: comprobar que en **Tables › dbo** hay once tablas y guardar la captura.
 - [ ] El texto del notebook `01_cargar_lakehouse` habla de `Files/datos`, pero la guía sube los CSV a `Files/`. Unificarlo.
 - [ ] Fase 1: ejecutar en Fabric `01_crear_tablas_sql`, que solo se ha probado en local. Recrea las mismas tablas, así que se puede lanzar sobre el mismo Lakehouse.
-- [ ] Actualizar la presentación: todavía dice `LH_Bretema` y `EH_Bretema`, y le faltan las capturas de la capacidad, del Lakehouse, de las once tablas y de las comprobaciones del notebook.
+- [x] Actualizar los nombres de la presentación (hecho el 30 de noviembre). Faltan por llevar las capturas de la capacidad, del Lakehouse y del Eventhouse.
 - [ ] Decidir si la fase 4 usa `Bretema_EH_queryset` o un conjunto de consultas nuevo (`KQL_Fraude`), y unificar la guía y el guion.
 - [x] Fase 2: confirmar las seis cargas con las consultas de comprobación.
 - [x] Fase 2: crear `perfil_tarjetas`.

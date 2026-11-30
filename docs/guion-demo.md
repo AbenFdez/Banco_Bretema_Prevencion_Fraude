@@ -33,7 +33,7 @@ Con el simulador enviando desde antes de empezar (fase 3 de la [guía](paso-a-pa
 
 ## 2. La ontología (4 min)
 
-1. Abre `BancoBretemaFraude`. Enseña el lienzo con las entidades y relaciones.
+1. Abre `Ontology_Bretema`. Enseña el lienzo con las entidades y relaciones.
    > Una ontología no modela tablas: modela conceptos. Una Transacción se paga con una Tarjeta, se hace en un Comercio y puede generar una Alerta.
 2. Abre **Transaccion**: enseña la descripción y los sinónimos («movimiento», «operación», «compra»). Los ha traído el archivo Turtle importado.
 3. Abre **Configure** en **Alerta** y enseña el enlace con la tabla `alertas` del Lakehouse.

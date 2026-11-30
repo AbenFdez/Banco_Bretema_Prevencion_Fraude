@@ -17,17 +17,17 @@ Datos, simulador y guía para construir **paso a paso** una demo de Microsoft Fa
 
 ## Estado de la demo
 
-La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **26 de noviembre de 2026**.
+La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **30 de noviembre de 2026**.
 
 | Fase | Qué se monta en Fabric | Estado | Guía con capturas | Material en el repositorio |
 | --- | --- | --- | --- | --- |
 | 0 | Capacidad F2 y área de trabajo `Bretema` | ✅ Hecha | [Preparación](docs/paso-a-paso/00-preparacion.md) | [Ajustes de Fabric](docs/configuracion-fabric.md) |
 | 1 | Lakehouse `Bretema_LH`, 11 tablas Delta | ✅ Hecha | [Lakehouse](docs/paso-a-paso/01-lakehouse.md) | [`datos/`](datos), [`notebooks/`](notebooks) |
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
-| 3 | Eventstream `Bretema_ES` y simulador en directo | 🔧 En curso | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
+| 3 | Eventstream `Bretema_ES` y simulador en directo | ⏸ A medias: Eventstream publicado, falta el simulador | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
-| 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | ⏳ Pendiente | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
+| 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
 | 7 | **Fabric App**: consola de alertas | ⏳ Pendiente | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.

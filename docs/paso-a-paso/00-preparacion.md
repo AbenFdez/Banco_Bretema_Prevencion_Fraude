@@ -33,6 +33,12 @@ Como administradora, en **Portal de administración › Configuración del inqui
 | **Data sent to Azure OpenAI can be processed outside your capacity's geographic region…** | 6, solo si tu región no tiene Azure OpenAI |
 | **Fabric Apps (preview)** | 7 · Fabric App |
 
+Para cada ajuste: engranaje ⚙ › **Admin portal** › **Tenant settings**, escribe una palabra del nombre en el buscador (`ontology`, `data agent`, `Copilot`…), despliega el ajuste, pon el interruptor en **Enabled**, deja **The entire organization** y pulsa **Apply**.
+
+![El ajuste Users can create Ontology (preview) items en el portal de administración, activado para toda la organización](../../assets/capturas/02-ajuste-ontologia-activado.png)
+
+Cuando un ajuste ya está aplicado, debajo de su nombre dice *Enabled for the entire organization* y el botón **Apply** queda en gris. El aviso amarillo recuerda que también tiene que estar activado **Users can create Fabric items**.
+
 Eventhouse, Eventstream, Real-Time Dashboard y Activator forman parte de Real-Time Intelligence y no necesitan ajustes en preview. Los cambios pueden tardar hasta una hora en aplicarse: actívalos antes de empezar, aunque la ontología y la app toquen más adelante.
 
 ## 3. Lo que necesitas en tu ordenador

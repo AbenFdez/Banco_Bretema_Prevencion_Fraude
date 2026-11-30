@@ -1,4 +1,4 @@
-# Ontología `BancoBretemaFraude`
+# Ontología `Ontology_Bretema`
 
 La ontología describe el negocio del banco con los términos que usa el equipo de fraude. Los datos se quedan en el Lakehouse: la ontología solo los enlaza. Sobre ella trabajan el grafo y el agente de datos.
 
@@ -22,15 +22,35 @@ Antes de empezar tienen que estar hechas las fases 1 y 2 de la [guía paso a pas
 
 ## 1. Crear el elemento
 
-En el área de trabajo, **Nuevo elemento › Ontology (preview)**, con el nombre `BancoBretemaFraude`. Si no aparece o da error, revisa los ajustes del tenant en [docs/configuracion-fabric.md](../docs/configuracion-fabric.md).
+En el área de trabajo, **New item › Ontology (preview)**, con el nombre `Ontology_Bretema`. Si no aparece o da error, revisa los ajustes del tenant en [docs/configuracion-fabric.md](../docs/configuracion-fabric.md).
+
+![La ontología Ontology_Bretema recién creada, vacía: explorador sin entidades ni relaciones y las tres opciones de Get started](../assets/capturas/60-ontologia-vacia.png)
+
+La ontología se abre vacía, con un aviso de que es la **experiencia nueva** de Ontology:
+
+- **Explorer**, a la izquierda: **Overview** (reglas y propiedades compartidas) y **Ontology**, con los tipos de entidad y de relación, todavía sin ninguno.
+- **Get started**, en el centro, ofrece tres caminos: **Start with Ontology agent** (un agente de IA guía la creación), **Import ontology** (subir un archivo de ontología que ya existe) y **Learn more**.
+- La barra superior permite añadir un tipo de entidad a mano (**Add entity type**), abrir el agente (**Ontology agent**) y gestionar el grafo (**Manage graph**).
+
+En esta demo se usa **Import ontology**: el vocabulario del banco ya está escrito en `banco_bretema.ttl`.
 
 ## 2. Importar las entidades y relaciones
 
-1. Con la ontología **vacía**, elige **Import ontology**. La importación solo funciona en una ontología sin contenido.
-2. Selecciona `banco_bretema.ttl` y **Start import**.
-3. Revisa el resumen antes de cerrarlo, porque no se puede volver a abrir. Puedes descargar el registro en JSON o CSV.
+1. Con la ontología **vacía**, pulsa la tarjeta **Import ontology** de **Get started**. La importación solo se ofrece en una ontología sin contenido.
+2. Selecciona `banco_bretema.ttl`, de la carpeta `ontologia/` del repositorio, y confirma.
+3. Si aparece un resumen de la importación, revísalo antes de cerrarlo.
 
-Tienes que ver **9 tipos de entidad** (Oficina, Gestor, Cliente, Cuenta, Tarjeta, Comercio, Transaccion, Alerta y Revision) y **12 tipos de relación**, con sus descripciones y sinónimos («movimiento», «sucursal», «decisión»…).
+![La ontología Ontology_Bretema tras importar el Turtle: el explorador con los nueve tipos de entidad y el lienzo con las entidades unidas por sus relaciones](../assets/capturas/61-ontologia-importada.png)
+
+Qué se ve después de importar:
+
+- **Explorer › Entity Types:** los **9 tipos de entidad**, en el orden del archivo: Oficina, Gestor, Cliente, Cuenta, Tarjeta, Comercio, Transaccion, Alerta y Revision.
+- **Explorer › Relationship Types:** los **12 tipos de relación** (`trabaja_en`, `asignado_a_oficina`, `gestionado_por`…).
+- **El lienzo**, en la vista **Full ontology**: cada entidad es una caja y cada relación una flecha con su nombre. Abajo indica cuántas entran en el encuadre (*Visible: 8 of 9 entities | 12 of 12 relationships*); el minimapa de la esquina sirve para moverse.
+- Las otras dos vistas: **Neighborhood** muestra solo lo que rodea a la entidad seleccionada e **Inheritance**, la jerarquía entre tipos, que aquí no hay.
+- En la barra aparecen opciones nuevas: **Add relationship**, **View Entity Type details** y **Export**.
+
+Esto es el **modelo**, no los datos: todavía no hay propiedades ni filas. Lo que dibuja el lienzo son los tipos (qué es un cliente, qué es una tarjeta, cómo se relacionan), no los 2.400 clientes ni las 3.236 tarjetas. Los datos llegan al enlazar cada entidad con su tabla.
 
 El archivo no trae propiedades: aparecen en el paso siguiente, con el nombre y el tipo de cada columna. Los nombres van sin tildes para evitar errores de validación; las formas con tilde están como sinónimos.
 
@@ -130,7 +150,7 @@ El grafo es opcional en la ontología, pero lo necesitan las preguntas que recor
 ## 7. Agente de datos
 
 1. **Nuevo elemento › Data agent**, con el nombre `AG_Bretema`.
-2. **Add a data source**, busca `BancoBretemaFraude` y **Add**.
+2. **Add a data source**, busca `Ontology_Bretema` y **Add**.
 3. En **Agent instructions** pega estas instrucciones. La primera línea es la que recomienda Microsoft para que las agregaciones funcionen con la ontología.
 
 ```text

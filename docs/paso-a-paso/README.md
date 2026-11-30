@@ -40,7 +40,7 @@ Las fases 0 a 4 son el núcleo de tiempo real. Las fases 5 a 7 se apoyan en ella
 | Conjunto de consultas KQL | `KQL_Fraude` |
 | Real-Time Dashboard | `Fraude en directo` |
 | Activator | `ACT_Rafagas` |
-| Ontology | `BancoBretemaFraude` |
+| Ontology | `Ontology_Bretema` |
 | Agente de datos | `AG_Bretema` |
 
 Si cambias alguno, cámbialo también en los scripts KQL y en los notebooks.

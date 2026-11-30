@@ -18,8 +18,16 @@ La ontología da nombre de negocio a lo que hay en el Lakehouse y en el Eventhou
 
 Los pasos detallados, con las relaciones, las reglas y las instrucciones del agente, están en [ontologia/README.md](../../ontologia/README.md). En resumen:
 
-1. **Nuevo elemento › Ontology (preview)**, con el nombre `BancoBretemaFraude`.
+1. **New item › Ontology (preview)**, con el nombre `Ontology_Bretema`. Se abre vacía, con tres opciones en **Get started**.
+
+   ![La ontología Ontology_Bretema recién creada, vacía, con las opciones Start with Ontology agent, Import ontology y Learn more](../../assets/capturas/60-ontologia-vacia.png)
+
 2. **Import ontology** con `ontologia/banco_bretema.ttl`: crea 9 entidades y 12 relaciones con descripciones y sinónimos.
+
+   ![El lienzo de la ontología tras la importación, con las entidades y sus relaciones](../../assets/capturas/61-ontologia-importada.png)
+
+   Es el modelo, todavía sin datos: las propiedades y las filas llegan en el paso siguiente.
+
 3. Enlaza cada entidad con su tabla según la tabla de arriba (**Bind data › OneLake catalog**). Para Transaccion y Alerta, abre el Eventhouse `Bretema_EH` en lugar del Lakehouse. Si el asistente pide una columna de marca de tiempo, elige `fecha_hora`.
 4. Elige la clave de cada entidad y configura las 12 relaciones.
 5. Añade las cuatro reglas de negocio.
@@ -32,7 +40,7 @@ La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventho
 
 | | Variante A · Todo en el Lakehouse | Variante B · Lakehouse y Eventhouse |
 | --- | --- | --- |
-| Elemento | `BancoBretemaFraude` | `BancoBretemaFraude_RT` |
+| Elemento | `Ontology_Bretema` | `Ontology_Bretema_RT` |
 | Transaccion y Alerta | Tablas Delta `transacciones` y `alertas` de `Bretema_LH` | Tablas `transacciones` y `alertas` de `Bretema_EH` |
 | Resto de entidades | Lakehouse | Lakehouse |
 | Qué ganas | Las nueve entidades entran en el grafo: el agente recorre alerta → tarjeta → transacción → comercio | La ontología ve las operaciones del simulador en cuanto llegan |

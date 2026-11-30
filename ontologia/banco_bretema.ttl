@@ -21,7 +21,7 @@
 
 <https://github.com/AbenFdez/Banco_Bretema_Prevencion_Fraude/ontologia>
     a owl:Ontology ;
-    rdfs:label "BancoBretemaFraude" ;
+    rdfs:label "Ontology_Bretema" ;
     rdfs:comment "Clientes, productos y operaciones con tarjeta de Banco Brétema, con las alertas del motor antifraude y las revisiones de los analistas." .
 
 # --- Tipos de entidad ------------------------------------------------------
