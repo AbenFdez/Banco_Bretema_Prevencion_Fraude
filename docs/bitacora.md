@@ -16,12 +16,16 @@ Para cada sesión nueva, copia la plantilla del final.
 3. Importado `ontologia/banco_bretema.ttl` con **Import ontology**: **9 tipos de entidad y 12 tipos de relación**, a la primera. El lienzo los dibuja en la vista **Full ontology**.
 4. Presentación actualizada (ver más abajo).
 5. Enlazada la primera entidad, **Oficina**, con la tabla `oficinas` de `Bretema_LH`: **Bind data › OneLake catalog**. Fabric propuso las siete columnas como propiedades, con su nombre y su tipo, sin tocar nada. Falta definir la clave.
+6. Comprobada la pestaña **Instances** de Oficina: aparecen las 24 oficinas, con sus siete propiedades.
+7. Enlazadas las otras ocho entidades con sus tablas de `Bretema_LH`. Comprobada la ficha de **Revision**: clave `revision_id` y siete propiedades enlazadas a `revisiones`. Las demás se comprobarán al configurar las relaciones.
 
 **Decisiones**
 - *La ontología va antes que el directo.* La fase 3 se queda a medias (Eventstream publicado, sin simulador): la variante A de la ontología y el agente solo necesitan el Lakehouse, que está hecho desde el día 26.
 
 **Lo que aprendimos**
 - *El portal sí ofrece **Import ontology*** en la pantalla inicial de una ontología vacía, junto a **Start with Ontology agent**. La documentación que encontramos hoy solo describía generar la ontología desde un modelo semántico o construirla a mano.
+- *El lienzo no dice si una entidad está enlazada.* Para comprobarlo hay que abrir su ficha (**View Entity Type details**) y mirar la clave, las propiedades y el origen.
+- *El catálogo de OneLake lista diez tablas y esconde el resto* tras **Show more Tables**. `transacciones`, la undécima por orden alfabético, parecía no existir.
 - *Bind data propone solo una propiedad por columna*, con el nombre y el tipo de la tabla Delta. Con los nombres de columna bien puestos en el Lakehouse no hay nada que corregir.
 - *La clave no se elige al enlazar.* Se define después, en la ficha de la entidad, con **Define entity type key**.
 - *El resumen de la importación del Turtle no apareció* (o no se llegó a ver): la ontología se abrió directamente con las 9 entidades y las 12 relaciones.
@@ -31,6 +35,9 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/02-ajuste-ontologia-activado.png`: el ajuste del inquilino activado. En la [fase 0](paso-a-paso/00-preparacion.md).
 - `assets/capturas/60-ontologia-vacia.png`: la ontología recién creada, vacía. En la [fase 6](paso-a-paso/06-ontologia.md) y en [ontologia/README.md](../ontologia/README.md).
 - `assets/capturas/61-ontologia-importada.png`: el lienzo con las entidades y las relaciones tras importar el Turtle. En la fase 6, en `ontologia/README.md` y en la diapositiva 26.
+- `assets/capturas/68-ontologia-revision-con-clave.png`: la ficha de Revision con la clave definida. En `ontologia/README.md`.
+- `assets/capturas/67-ontologia-catalogo-tablas.png`: el catálogo de OneLake con diez tablas y el enlace **Show more Tables**. En `ontologia/README.md`.
+- `assets/capturas/66-ontologia-instancias-oficina.png`: la pestaña **Instances** de Oficina, con las oficinas leídas del Lakehouse. En `ontologia/README.md`.
 - `assets/capturas/62` a `65`: el enlace de Oficina pantalla a pantalla: inicio de **Bind data**, la tabla como origen principal, las propiedades propuestas y la ficha de la entidad. En `ontologia/README.md`; la 65 está en la diapositiva 27 y un recorte de la 64, en la 28.
 
 **Presentación**

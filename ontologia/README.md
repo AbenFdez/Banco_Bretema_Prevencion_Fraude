@@ -68,6 +68,10 @@ A la izquierda están **Data sources** (los orígenes de la entidad) y **Propert
 
 ![La tabla oficinas añadida como origen de datos de la entidad, marcada como Primary](../assets/capturas/63-ontologia-origen-oficinas.png)
 
+El catálogo enseña solo las diez primeras tablas del esquema, por orden alfabético. `transacciones` es la undécima y no sale: pulsa **Show more Tables**, al final de la lista, o escribe el nombre en **Filter by keyword**.
+
+![El catálogo de OneLake con diez tablas de Bretema_LH y, al final, el enlace Show more Tables](../assets/capturas/67-ontologia-catalogo-tablas.png)
+
 La tabla aparece en **Data sources** como **Primary**: es el origen principal, el que define qué instancias existen. Una entidad puede tener más orígenes, unidos al principal por una columna común; en esta demo hay uno por entidad. **Data preview** enseña las filas.
 
 **c) Revisar las propiedades.** Pulsa **Properties**, a la izquierda.
@@ -90,6 +94,18 @@ La ficha tiene cuatro bloques:
 La pestaña **Instances**, junto a **Configure**, enseña las filas reales.
 
 **e) Definir la clave.** En **Properties**, pulsa **Define entity type key** y elige la propiedad de la columna «Clave» de la tabla siguiente. Sin clave no se pueden configurar las relaciones ni generar el grafo.
+
+![Ficha de la entidad Revision con la clave definida: revision_id aparece junto a Entity type key y con un icono de llave en la lista](../assets/capturas/68-ontologia-revision-con-clave.png)
+
+Con la clave definida, **Entity type key** muestra su nombre y la propiedad lleva un icono de llave en la lista. En el ejemplo, Revision: siete propiedades enlazadas a `revisiones`, entre ellas un *Boolean* (`bloquear_tarjeta`) y un *DateTime* (`revisada_en`), y la relación `revisa` hacia Alerta.
+
+**Cómo saber si una entidad está completa:** la ficha tiene que mostrar la clave, tantas propiedades como columnas tiene la tabla y, en **Data source**, el nombre de la tabla correcta. El lienzo no sirve para esto: dibuja el modelo, no los enlaces.
+
+**f) Comprobar las instancias.** Abre la pestaña **Instances**: tienen que verse las filas de la tabla, con una columna por propiedad.
+
+![Pestaña Instances de la entidad Oficina: las oficinas de la tabla, de OF-01 en adelante, con sus siete propiedades](../assets/capturas/66-ontologia-instancias-oficina.png)
+
+Son las 24 oficinas del Lakehouse, leídas a través de la ontología: los datos siguen en la tabla `oficinas`, no se han copiado.
 
 | Entidad | Origen | Tabla | Clave |
 | --- | --- | --- | --- |
