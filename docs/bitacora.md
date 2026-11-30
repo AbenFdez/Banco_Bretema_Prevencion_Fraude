@@ -25,6 +25,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 **Lo que aprendimos**
 - *El portal sí ofrece **Import ontology*** en la pantalla inicial de una ontología vacía, junto a **Start with Ontology agent**. La documentación que encontramos hoy solo describía generar la ontología desde un modelo semántico o construirla a mano.
+- *Lo hecho tiene que verse desde la portada.* Las capturas de la ontología estaban en el repositorio, pero repartidas entre `ontologia/README.md` y la carpeta de capturas, y la portada no lo reflejaba. Ahora la portada enseña lo último con imágenes y la guía de la fase 6 recorre lo hecho pantalla a pantalla.
 - *Las relaciones se configuran en su ficha*, que se abre con **View Relationship Type details**; el botón solo aparece con una relación seleccionada. La descripción que venía en el Turtle indica qué propiedades unir.
 - *El lienzo no dice si una entidad está enlazada.* Para comprobarlo hay que abrir su ficha (**View Entity Type details**) y mirar la clave, las propiedades y el origen.
 - *El catálogo de OneLake lista diez tablas y esconde el resto* tras **Show more Tables**. `transacciones`, la undécima por orden alfabético, parecía no existir.

@@ -14,25 +14,99 @@ La ontología da nombre de negocio a lo que hay en el Lakehouse y en el Eventhou
 | Alerta | **Eventhouse** | `alertas` | `alerta_id` |
 | Revision | Lakehouse | `revisiones` (solo si haces la fase 7) | `revision_id` |
 
-## Pasos
+## Lo hecho en Fabric, pantalla a pantalla
+
+Estado a 30 de noviembre de 2026: ontología `Ontology_Bretema` creada, vocabulario importado y las nueve entidades enlazadas con el Lakehouse `Bretema_LH`. Es la variante A (todo en el Lakehouse). La explicación completa de cada pantalla está en [ontologia/README.md](../../ontologia/README.md).
+
+| | Paso | Hecho |
+| ---: | --- | :---: |
+| 1 | Activar el ajuste del inquilino | ✅ |
+| 2 | Crear la ontología | ✅ |
+| 3 | Importar entidades y relaciones | ✅ |
+| 4 | Enlazar las nueve entidades y definir sus claves | ✅ |
+| 5 | Configurar las doce relaciones | En curso |
+| 6 | Generar el grafo | Pendiente |
+| 7 | Crear el agente de datos y probarlo | Pendiente |
+
+### 1. Activar el ajuste del inquilino
+
+Engranaje › **Admin portal** › **Tenant settings** › buscar `ontology` › **Enabled**.
+
+![El ajuste Users can create Ontology (preview) items, activado para toda la organización](../../assets/capturas/02-ajuste-ontologia-activado.png)
+
+### 2. Crear la ontología
+
+**New item › Ontology (preview)**, con el nombre `Ontology_Bretema`. Se abre vacía y ofrece tres caminos: un agente que guía la creación, importar un archivo o leer la documentación.
+
+![La ontología recién creada, vacía, con las opciones de Get started](../../assets/capturas/60-ontologia-vacia.png)
+
+### 3. Importar entidades y relaciones
+
+**Import ontology** con `ontologia/banco_bretema.ttl`. Resultado: 9 tipos de entidad y 12 tipos de relación. Es el modelo, todavía sin datos.
+
+![El lienzo de la ontología tras la importación: entidades y relaciones](../../assets/capturas/61-ontologia-importada.png)
+
+### 4. Enlazar cada entidad con su tabla
+
+Para cada entidad: **…** › **Bind data** › **OneLake catalog** › `Bretema_LH` › la tabla.
+
+![Pantalla inicial de Bind data: elegir el origen en OneLake catalog](../../assets/capturas/62-ontologia-bind-data-inicio.png)
+
+El catálogo enseña solo diez tablas; `transacciones` aparece al pulsar **Show more Tables**.
+
+![El catálogo de OneLake con las tablas de Bretema_LH y el enlace Show more Tables](../../assets/capturas/67-ontologia-catalogo-tablas.png)
+
+La tabla queda como origen principal (**Primary**) de la entidad.
+
+![La tabla oficinas como origen principal de la entidad Oficina](../../assets/capturas/63-ontologia-origen-oficinas.png)
+
+En **Properties**, Fabric propone una propiedad por columna, con su nombre y su tipo.
+
+![Bind data: Properties, con las siete propiedades de Oficina y su columna de origen](../../assets/capturas/64-ontologia-propiedades-oficina.png)
+
+Al pulsar **Create** se abre la ficha de la entidad: propiedades enlazadas, relaciones, descripción y sinónimos.
+
+![Ficha de la entidad Oficina, pestaña Configure](../../assets/capturas/65-ontologia-entidad-oficina.png)
+
+La pestaña **Instances** enseña las filas reales, leídas del Lakehouse.
+
+![Pestaña Instances de Oficina: las oficinas de la tabla](../../assets/capturas/66-ontologia-instancias-oficina.png)
+
+Por último, **Define entity type key**. Con la clave definida, aparece su nombre y un icono de llave.
+
+![Ficha de Revision con la clave revision_id definida](../../assets/capturas/68-ontologia-revision-con-clave.png)
+
+| Entidad | Tabla de `Bretema_LH` | Clave | Propiedades |
+| --- | --- | --- | ---: |
+| Oficina | `oficinas` | `oficina_id` | 7 |
+| Gestor | `gestores` | `gestor_id` | 4 |
+| Cliente | `clientes` | `cliente_id` | 11 |
+| Cuenta | `cuentas` | `cuenta_id` | 6 |
+| Tarjeta | `tarjetas` | `tarjeta_id` | 10 |
+| Comercio | `comercios` | `comercio_id` | 9 |
+| Transaccion | `transacciones` | `transaccion_id` | 8 |
+| Alerta | `alertas` | `alerta_id` | 12 |
+| Revision | `revisiones` (vacía hasta la fase 7) | `revision_id` | 7 |
+
+### 5. Configurar las relaciones (en curso)
+
+Clic en la relación en el **Explorer**; el lienzo la resalta y aparece **View Relationship Type details**.
+
+![La relación trabaja_en seleccionada en el explorador](../../assets/capturas/69-ontologia-relacion-seleccionada.png)
+
+En su ficha se elige la misma propiedad en el origen y en el destino. La tabla con las doce está en [ontologia/README.md](../../ontologia/README.md#4-configurar-las-relaciones).
+
+![Ficha de la relación trabaja_en: origen Gestor, destino Oficina y una propiedad por elegir en cada lado](../../assets/capturas/70-ontologia-relacion-trabaja-en.png)
+
+## Resumen de los pasos
 
 Los pasos detallados, con las relaciones, las reglas y las instrucciones del agente, están en [ontologia/README.md](../../ontologia/README.md). En resumen:
 
 1. **New item › Ontology (preview)**, con el nombre `Ontology_Bretema`. Se abre vacía, con tres opciones en **Get started**.
 
-   ![La ontología Ontology_Bretema recién creada, vacía, con las opciones Start with Ontology agent, Import ontology y Learn more](../../assets/capturas/60-ontologia-vacia.png)
-
 2. **Import ontology** con `ontologia/banco_bretema.ttl`: crea 9 entidades y 12 relaciones con descripciones y sinónimos.
 
-   ![El lienzo de la ontología tras la importación, con las entidades y sus relaciones](../../assets/capturas/61-ontologia-importada.png)
-
-   Es el modelo, todavía sin datos: las propiedades y las filas llegan en el paso siguiente.
-
 3. Enlaza cada entidad con su tabla según la tabla de arriba (**Bind data › OneLake catalog**). Para Transaccion y Alerta, abre el Eventhouse `Bretema_EH` en lugar del Lakehouse. Si el asistente pide una columna de marca de tiempo, elige `fecha_hora`.
-
-   ![Pestaña Configure de la entidad Oficina después de enlazarla: siete propiedades, cada una con su columna de la tabla oficinas](../../assets/capturas/65-ontologia-entidad-oficina.png)
-
-   Así queda una entidad enlazada. El recorrido pantalla a pantalla (elegir la tabla, revisar las propiedades y definir la clave) está en [ontologia/README.md](../../ontologia/README.md#3-enlazar-cada-entidad-con-su-tabla).
 
 4. Elige la clave de cada entidad y configura las 12 relaciones.
 5. Añade las cuatro reglas de negocio.
