@@ -47,9 +47,9 @@ Hecho y documentado con capturas, pantalla a pantalla, en la **[guía de la fase
 1. Activar el ajuste del inquilino y crear la ontología `Ontology_Bretema`.
 2. Importar el vocabulario del banco desde [`ontologia/banco_bretema.ttl`](ontologia/banco_bretema.ttl): 9 tipos de entidad y 12 relaciones.
 3. Enlazar cada entidad con su tabla del Lakehouse (**Bind data**) y definir su clave.
-4. Abrir la ficha de la primera relación, `trabaja_en`.
+4. Configurar la primera relación, `trabaja_en` (Gestor → Oficina). Quedan once.
 
-Siguiente: configurar las doce relaciones, generar el grafo y crear el agente de datos. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+Siguiente: configurar las otras once relaciones, generar el grafo y crear el agente de datos. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 

@@ -98,6 +98,16 @@ En su ficha se elige la misma propiedad en el origen y en el destino. La tabla c
 
 ![Ficha de la relación trabaja_en: origen Gestor, destino Oficina y una propiedad por elegir en cada lado](../../assets/capturas/70-ontologia-relacion-trabaja-en.png)
 
+Con las dos propiedades elegidas y guardada:
+
+![La relación trabaja_en configurada: oficina_id en los dos lados](../../assets/capturas/71-ontologia-relacion-configurada.png)
+
+Cada relación se configura en **su propia ficha**. No se cambian el origen ni el destino: vienen puestos de la importación.
+
+![El lienzo con trabaja_en entre Gestor y Oficina y el resto de relaciones en su sitio](../../assets/capturas/72-ontologia-lienzo-relaciones.png)
+
+Estado: 1 de 12 configuradas (`trabaja_en`).
+
 ## Resumen de los pasos
 
 Los pasos detallados, con las relaciones, las reglas y las instrucciones del agente, están en [ontologia/README.md](../../ontologia/README.md). En resumen:

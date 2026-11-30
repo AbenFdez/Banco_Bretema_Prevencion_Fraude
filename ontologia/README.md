@@ -142,7 +142,19 @@ Las relaciones ya existen tras la importación, pero están sin configurar: la o
 - **Use mapping table** se deja en **Off**. Sirve cuando la relación está en una tabla intermedia, y aquí no la hay.
 - **Description** trae la pista: *(Gestor.oficina_id = Oficina.oficina_id)*. Cada relación indica en su descripción las dos propiedades que hay que elegir.
 
-**c) Elegir las propiedades y guardar.** En cada lado, despliega **Select a property** y elige la propiedad de la tabla siguiente. La regla es siempre la misma: **la misma propiedad en los dos lados**, y en el destino es su clave. No toques **Switch relationship direction** ni **Delete**.
+**c) Elegir las propiedades y guardar.** En cada lado, despliega **Select a property** y elige la propiedad de la tabla siguiente. La regla es siempre la misma: **la misma propiedad en los dos lados**, y en el destino es su clave. Pulsa **Save**, abajo a la izquierda. No toques **Switch relationship direction** ni **Delete**.
+
+![La relación trabaja_en configurada: oficina_id en Gestor y oficina_id en Oficina, y el botón Save en gris](../assets/capturas/71-ontologia-relacion-configurada.png)
+
+**Save** está en gris mientras no hay nada que guardar: antes de elegir las propiedades y después de haber guardado.
+
+> **Cada relación tiene su propia ficha.** Para configurar la siguiente hay que volver a **Home**, seleccionarla en el **Explorer** y abrir *su* ficha. Los desplegables **Origin entity type** y **Target entity type** no se tocan: si se cambian, no se pasa a otra relación, se modifica la que está abierta. Nos pasó: `trabaja_en` acabó uniendo Revision con Alerta, y hubo que devolverla a Gestor y Oficina.
+>
+> Antes de elegir nada, comprueba que **Relationship name** es la relación que quieres configurar y que el origen y el destino ya coinciden con la tabla.
+
+De vuelta en **Home**, el lienzo tiene que seguir mostrando las doce relaciones entre las mismas entidades:
+
+![El lienzo después de configurar trabaja_en: Gestor unido a Oficina y el resto de relaciones en su sitio](../assets/capturas/72-ontologia-lienzo-relaciones.png)
 
 
 | Relación | Origen (propiedad) | Destino (propiedad) |
