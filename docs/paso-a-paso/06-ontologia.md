@@ -29,6 +29,11 @@ Los pasos detallados, con las relaciones, las reglas y las instrucciones del age
    Es el modelo, todavía sin datos: las propiedades y las filas llegan en el paso siguiente.
 
 3. Enlaza cada entidad con su tabla según la tabla de arriba (**Bind data › OneLake catalog**). Para Transaccion y Alerta, abre el Eventhouse `Bretema_EH` en lugar del Lakehouse. Si el asistente pide una columna de marca de tiempo, elige `fecha_hora`.
+
+   ![Pestaña Configure de la entidad Oficina después de enlazarla: siete propiedades, cada una con su columna de la tabla oficinas](../../assets/capturas/65-ontologia-entidad-oficina.png)
+
+   Así queda una entidad enlazada. El recorrido pantalla a pantalla (elegir la tabla, revisar las propiedades y definir la clave) está en [ontologia/README.md](../../ontologia/README.md#3-enlazar-cada-entidad-con-su-tabla).
+
 4. Elige la clave de cada entidad y configura las 12 relaciones.
 5. Añade las cuatro reglas de negocio.
 6. **Grafo**: materialízalo con las entidades del Lakehouse. Las del Eventhouse no entran en el grafo, que solo admite tablas Delta de Lakehouse o bases de datos reflejadas.

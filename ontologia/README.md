@@ -56,12 +56,40 @@ El archivo no trae propiedades: aparecen en el paso siguiente, con el nombre y e
 
 ## 3. Enlazar cada entidad con su tabla
 
-Para cada fila de la tabla:
+Se repite con cada entidad. El ejemplo es **Oficina**, tal como se hizo el 30 de noviembre.
 
-1. En el **Explorador**, selecciona la entidad, pulsa **…** y **Bind data**. Si la entidad no tiene propiedades, la opción se llama **Add properties from data**.
-2. En **Data sources**, pulsa **+ › OneLake catalog** y abre el origen de la tabla siguiente: `Bretema_LH › Schemas › dbo` para el Lakehouse o la base de datos KQL `Bretema_EH` para el Eventhouse. Si al enlazar una tabla del Eventhouse te pide una columna de marca de tiempo, elige `fecha_hora`.
-3. En **Entity type › Properties** aparecen las columnas como propiedades propuestas. Déjalas todas con su nombre y pulsa **Create**.
-4. En **Configure**, elige la **clave de la entidad** (entity type key): la propiedad que indica la columna «Clave» de la tabla siguiente. Todas son de texto.
+**a) Abrir Bind data.** En el **Explorer**, pasa el ratón por la entidad, pulsa los tres puntos **…** y elige **Bind data**. La ruta de arriba pasa a ser *Home › Oficina › Bind data*.
+
+![Pantalla inicial de Bind data de Oficina: sin orígenes ni propiedades, y la tarjeta OneLake catalog](../assets/capturas/62-ontologia-bind-data-inicio.png)
+
+A la izquierda están **Data sources** (los orígenes de la entidad) y **Properties** (sus propiedades), los dos vacíos. **Create** sale en gris.
+
+**b) Elegir la tabla.** Pulsa **OneLake catalog**, elige el Lakehouse `Bretema_LH` (el de tipo *Lakehouse*, no su punto de conexión SQL) y, dentro de **Schemas › dbo**, la tabla de la entidad.
+
+![La tabla oficinas añadida como origen de datos de la entidad, marcada como Primary](../assets/capturas/63-ontologia-origen-oficinas.png)
+
+La tabla aparece en **Data sources** como **Primary**: es el origen principal, el que define qué instancias existen. Una entidad puede tener más orígenes, unidos al principal por una columna común; en esta demo hay uno por entidad. **Data preview** enseña las filas.
+
+**c) Revisar las propiedades.** Pulsa **Properties**, a la izquierda.
+
+![Bind data: Properties, con las siete propiedades de Oficina, su columna de origen y su tipo](../assets/capturas/64-ontologia-propiedades-oficina.png)
+
+Fabric propone **una propiedad por columna**, con el mismo nombre y el tipo de la tabla Delta: *String* para los textos y *Double* para las coordenadas. No hace falta cambiar nada. **Property name** es el nombre en la ontología; **Source column**, la columna de la que sale; **Metadata**, etiquetas opcionales; la papelera quita una propiedad.
+
+**d) Crear.** Pulsa **Create**. Se abre la ficha de la entidad, en la pestaña **Configure**.
+
+![Pestaña Configure de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones con Cliente y Gestor, descripción y sinónimos](../assets/capturas/65-ontologia-entidad-oficina.png)
+
+La ficha tiene cuatro bloques:
+
+- **Properties:** las propiedades, con su tipo y la columna de la que sale cada una.
+- **Relationships:** la vista **Neighborhood**, con las entidades vecinas. A Oficina llegan `asignado_a_oficina` (desde Cliente) y `trabaja_en` (desde Gestor).
+- **Metadata:** la descripción y los sinónimos que venían en el archivo Turtle (*sucursal*, *agencia*, *oficina bancaria*). Es lo que lee el agente de datos para entender una pregunta.
+- **Details:** el espacio de nombres y la herencia.
+
+La pestaña **Instances**, junto a **Configure**, enseña las filas reales.
+
+**e) Definir la clave.** En **Properties**, pulsa **Define entity type key** y elige la propiedad de la columna «Clave» de la tabla siguiente. Sin clave no se pueden configurar las relaciones ni generar el grafo.
 
 | Entidad | Origen | Tabla | Clave |
 | --- | --- | --- | --- |

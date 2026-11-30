@@ -15,28 +15,33 @@ Para cada sesión nueva, copia la plantilla del final.
 
 3. Importado `ontologia/banco_bretema.ttl` con **Import ontology**: **9 tipos de entidad y 12 tipos de relación**, a la primera. El lienzo los dibuja en la vista **Full ontology**.
 4. Presentación actualizada (ver más abajo).
+5. Enlazada la primera entidad, **Oficina**, con la tabla `oficinas` de `Bretema_LH`: **Bind data › OneLake catalog**. Fabric propuso las siete columnas como propiedades, con su nombre y su tipo, sin tocar nada. Falta definir la clave.
 
 **Decisiones**
 - *La ontología va antes que el directo.* La fase 3 se queda a medias (Eventstream publicado, sin simulador): la variante A de la ontología y el agente solo necesitan el Lakehouse, que está hecho desde el día 26.
 
 **Lo que aprendimos**
 - *El portal sí ofrece **Import ontology*** en la pantalla inicial de una ontología vacía, junto a **Start with Ontology agent**. La documentación que encontramos hoy solo describía generar la ontología desde un modelo semántico o construirla a mano.
+- *Bind data propone solo una propiedad por columna*, con el nombre y el tipo de la tabla Delta. Con los nombres de columna bien puestos en el Lakehouse no hay nada que corregir.
+- *La clave no se elige al enlazar.* Se define después, en la ficha de la entidad, con **Define entity type key**.
+- *El resumen de la importación del Turtle no apareció* (o no se llegó a ver): la ontología se abrió directamente con las 9 entidades y las 12 relaciones.
 - *Es la «experiencia nueva» de Ontology*: lo avisa una banda en la parte superior. Tiene espacios de nombres (**Namespace**), historial de versiones (**Version history**) y exportación (**Export**).
 
 **Capturas**
 - `assets/capturas/02-ajuste-ontologia-activado.png`: el ajuste del inquilino activado. En la [fase 0](paso-a-paso/00-preparacion.md).
 - `assets/capturas/60-ontologia-vacia.png`: la ontología recién creada, vacía. En la [fase 6](paso-a-paso/06-ontologia.md) y en [ontologia/README.md](../ontologia/README.md).
 - `assets/capturas/61-ontologia-importada.png`: el lienzo con las entidades y las relaciones tras importar el Turtle. En la fase 6, en `ontologia/README.md` y en la diapositiva 26.
+- `assets/capturas/62` a `65`: el enlace de Oficina pantalla a pantalla: inicio de **Bind data**, la tabla como origen principal, las propiedades propuestas y la ficha de la entidad. En `ontologia/README.md`; la 65 está en la diapositiva 27 y un recorte de la 64, en la 28.
 
 **Presentación**
-- Diapositiva nueva, la 26: «La ontología, ya en Fabric», con la captura del lienzo. La presentación pasa a 37 diapositivas y las siguientes se desplazan un puesto.
+- Dos diapositivas nuevas: la 26, «La ontología, ya en Fabric», con la captura del lienzo, y la 27, «Una entidad por dentro: Oficina», con la ficha de la entidad. La presentación pasa a 38 diapositivas y las siguientes se desplazan dos puestos.
+- La diapositiva 28, «Cada entidad, enlazada a su tabla», lleva ya una captura real en lugar del hueco pendiente.
 - Nombres reales en todas las diapositivas: `Bretema_LH`, `Bretema_EH`, `Bretema_ES` y `Ontology_Bretema`. Siguen con el nombre de la guía los elementos que aún no existen: `AG_Bretema`, `KQL_Fraude` y `ACT_Rafagas`.
 - Notas de la diapositiva 22: 23 de 27 y 93 tarjetas, confirmadas en el Eventhouse.
-- Huecos de captura pendiente: 17, 23, 24, 27 y 29.
+- Huecos de captura pendiente: 17, 23, 24 y 30.
 
 **Pendiente**
-- [ ] Anotar el resumen de la importación del Turtle, si el portal lo muestra (elementos conservados, corregidos o no admitidos).
-- [ ] Enlazar las nueve entidades con sus tablas de `Bretema_LH` y elegir la clave de cada una.
+- [ ] Definir la clave de Oficina y enlazar las otras ocho entidades con sus tablas de `Bretema_LH`, cada una con su clave.
 - [ ] Configurar las doce relaciones, crear el grafo y el agente de datos.
 - [ ] Llevar a la presentación las capturas del Lakehouse, del Eventhouse y del gráfico de anomalías.
 

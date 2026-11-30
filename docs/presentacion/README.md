@@ -1,6 +1,6 @@
 # Presentación de la formación
 
-[`Fraude_en_tiempo_real_Banco_Bretema_NTT_DATA.pptx`](Fraude_en_tiempo_real_Banco_Bretema_NTT_DATA.pptx): 37 diapositivas en PowerPoint con el branding de NTT DATA para la formación interna sobre la demo, **Fraude en tiempo real con Microsoft Fabric**. Pensada para una sesión de una hora con demo en directo.
+[`Fraude_en_tiempo_real_Banco_Bretema_NTT_DATA.pptx`](Fraude_en_tiempo_real_Banco_Bretema_NTT_DATA.pptx): 38 diapositivas en PowerPoint con el branding de NTT DATA para la formación interna sobre la demo, **Fraude en tiempo real con Microsoft Fabric**. Pensada para una sesión de una hora con demo en directo.
 
 ## Cómo está hecha
 
@@ -39,16 +39,17 @@
 | 24 | Activator: que el aviso llegue solo (backup) | Práctica |
 | 25 | La ontología de Banco Brétema | Práctica |
 | 26 | La ontología, ya en Fabric | Práctica |
-| 27 | Cada entidad, enlazada a su tabla (backup) | Práctica |
-| 28 | Preguntas al agente de datos | Práctica |
-| 29 | AG_Bretema en acción (backup) | Práctica |
-| 30 | La consola de alertas, una Fabric App | Práctica |
-| 31 | Cerrar el ciclo: la decisión vuelve a los datos | Práctica |
-| 32 | Cómo lo hemos construido | Práctica |
-| 33 | Lo que hemos aprendido por el camino | Cierre |
-| 34 | Cuidar la capacidad F2 | Cierre |
-| 35 | Lo que nos llevamos | Cierre |
-| 36-37 | ¿Preguntas? y ¡Gracias! | Cierre |
+| 27 | Una entidad por dentro: Oficina | Práctica |
+| 28 | Cada entidad, enlazada a su tabla (backup) | Práctica |
+| 29 | Preguntas al agente de datos | Práctica |
+| 30 | AG_Bretema en acción (backup) | Práctica |
+| 31 | La consola de alertas, una Fabric App | Práctica |
+| 32 | Cerrar el ciclo: la decisión vuelve a los datos | Práctica |
+| 33 | Cómo lo hemos construido | Práctica |
+| 34 | Lo que hemos aprendido por el camino | Cierre |
+| 35 | Cuidar la capacidad F2 | Cierre |
+| 36 | Lo que nos llevamos | Cierre |
+| 37-38 | ¿Preguntas? y ¡Gracias! | Cierre |
 
 ## Capturas
 
@@ -56,7 +57,7 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 
 | Archivo | Qué muestra | Diapositiva | Estado |
 | --- | --- | ---: | --- |
-| `00-github-push-vscode.png` | Subida del repositorio a GitHub desde la terminal de VS Code (en la diapositiva va recortada) | 32 | ✅ |
+| `00-github-push-vscode.png` | Subida del repositorio a GitHub desde la terminal de VS Code (en la diapositiva va recortada) | 33 | ✅ |
 | `00-area-de-trabajo-fabric.png` | Área de trabajo `Bretema` recién creada sobre la F2 | 19 | ✅ |
 | `00-capacidad-f2-azure.png` | Capacidad F2 en el portal de Azure, activa y en Spain Central (recortada, sin el identificador de la suscripción) | Sin diapositiva todavía | ✅ |
 | `10-lakehouse-csv-subidos.png` | Lakehouse `Bretema_LH` con los ocho CSV subidos a `Files` | Sin diapositiva todavía | ✅ |
@@ -86,17 +87,20 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `02-ajuste-ontologia-activado.png` | Ajuste del inquilino **Users can create Ontology (preview) items**, activado | Sin diapositiva todavía | ✅ |
 | `60-ontologia-vacia.png` | Ontología `Ontology_Bretema` recién creada, vacía, con las opciones de **Get started** | Sin diapositiva todavía | ✅ |
 | `61-ontologia-importada.png` | Lienzo de la ontología tras importar el Turtle: entidades y relaciones | 26 | ✅ |
+| `62-ontologia-bind-data-inicio.png` | Pantalla inicial de **Bind data** de Oficina: elegir el origen en OneLake catalog | Sin diapositiva todavía | ✅ |
+| `63-ontologia-origen-oficinas.png` | La tabla `oficinas` añadida como origen principal (**Primary**) | Sin diapositiva todavía | ✅ |
+| `64-ontologia-propiedades-oficina.png` | **Bind data: Properties**: cada propiedad de Oficina con su columna de origen y su tipo (en la diapositiva va recortada) | 28 | ✅ |
+| `65-ontologia-entidad-oficina.png` | Pestaña **Configure** de Oficina: propiedades enlazadas, relaciones, descripción y sinónimos | 27 | ✅ |
 | `01-eventstream-vista-previa.png` | Eventstream `Bretema_ES` con la vista previa de datos | 17 | Pendiente |
 | `02-kql-rafagas.png` | Consultas B5 y B6 con una ráfaga | 21 (opcional, sin hueco) | Pendiente |
 | `03-panel-fraude-en-directo.png` | Real-Time Dashboard con una ráfaga recién detectada | 23 | Pendiente |
 | `04-activator-aviso.png` | Aviso de `ACT_Rafagas` por correo o Teams | 24 | Pendiente |
-| `05-ontologia-importacion.png` | Resumen de la importación del Turtle | 27 | Pendiente |
-| `07-agente-respuesta.png` | Respuesta de `AG_Bretema` a la pregunta P2 | 29 | Pendiente |
-| `08-consola-alerta.png` | Consola de alertas desplegada, con una alerta abierta | 30 (sustituye a la vista previa local) | Pendiente |
-| `09-consola-decisiones.png` | Pestaña «Decididas en la consola» | 31 (opcional, sin hueco) | Pendiente |
+| `07-agente-respuesta.png` | Respuesta de `AG_Bretema` a la pregunta P2 | 30 | Pendiente |
+| `08-consola-alerta.png` | Consola de alertas desplegada, con una alerta abierta | 31 (sustituye a la vista previa local) | Pendiente |
+| `09-consola-decisiones.png` | Pestaña «Decididas en la consola» | 32 (opcional, sin hueco) | Pendiente |
 
 En ninguna captura puede verse la cadena de conexión del Eventstream.
 
 ## Qué falta por comprobar
 
-Las cifras de las diapositivas 13, 22 y 28 salen de `scripts/comprobar_historia.py` sobre los CSV. En Fabric están confirmadas las cinco que comprueba el notebook 01 (53 alertas abiertas, 37 tarjetas bloqueadas, 949 alertas, 161.462 transacciones y 93 tarjetas en Ponte Alta) y, en el Eventhouse, la de la diapositiva 22 (23 de 27 tarjetas, 85,2 %), las 93 tarjetas expuestas y el pico de 17 compras del 7 de noviembre; el resto todavía no se ha confirmado en el Eventhouse ni con el agente. Tampoco están medidas las latencias de la diapositiva 20 ni los tiempos de la 18: son los de la guía. Las notas del orador lo indican en cada caso.
+Las cifras de las diapositivas 13, 22 y 29 salen de `scripts/comprobar_historia.py` sobre los CSV. En Fabric están confirmadas las cinco que comprueba el notebook 01 (53 alertas abiertas, 37 tarjetas bloqueadas, 949 alertas, 161.462 transacciones y 93 tarjetas en Ponte Alta) y, en el Eventhouse, la de la diapositiva 22 (23 de 27 tarjetas, 85,2 %), las 93 tarjetas expuestas y el pico de 17 compras del 7 de noviembre; el resto todavía no se ha confirmado en el Eventhouse ni con el agente. Tampoco están medidas las latencias de la diapositiva 20 ni los tiempos de la 18: son los de la guía. Las notas del orador lo indican en cada caso.
