@@ -94,6 +94,8 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `66-ontologia-instancias-oficina.png` | Pestaña **Instances** de Oficina: las oficinas leídas del Lakehouse | Sin diapositiva todavía | ✅ |
 | `67-ontologia-catalogo-tablas.png` | Catálogo de OneLake al elegir la tabla: diez tablas y **Show more Tables** | Sin diapositiva todavía | ✅ |
 | `68-ontologia-revision-con-clave.png` | Ficha de Revision con la clave `revision_id` definida | Sin diapositiva todavía | ✅ |
+| `69-ontologia-relacion-seleccionada.png` | La relación `trabaja_en` seleccionada: el lienzo la resalta | Sin diapositiva todavía | ✅ |
+| `70-ontologia-relacion-trabaja-en.png` | Ficha de la relación `trabaja_en`, antes de elegir las propiedades | Sin diapositiva todavía | ✅ |
 | `01-eventstream-vista-previa.png` | Eventstream `Bretema_ES` con la vista previa de datos | 17 | Pendiente |
 | `02-kql-rafagas.png` | Consultas B5 y B6 con una ráfaga | 21 (opcional, sin hueco) | Pendiente |
 | `03-panel-fraude-en-directo.png` | Real-Time Dashboard con una ráfaga recién detectada | 23 | Pendiente |

@@ -127,7 +127,23 @@ Las propiedades que se repiten entre entidades (`nombre`, `estado`, `municipio`,
 
 ## 4. Configurar las relaciones
 
-Las relaciones ya existen tras la importación; falta decir qué propiedad de cada lado las une. Para cada una: selecciónala en el **Explorador**, abre su configuración, despliega **Property 1** en el origen y en el destino, elige las propiedades y pulsa **Save**.
+Las relaciones ya existen tras la importación, pero están sin configurar: la ontología sabe que un gestor *trabaja en* una oficina, pero no qué dato une a cada gestor con la suya. Falta decir qué propiedad de cada lado las une.
+
+**a) Seleccionar la relación.** En el **Explorer**, bajo **Relationship Types**, haz clic en la relación. El lienzo la resalta y en la barra superior aparece un botón nuevo, **View Relationship Type details**.
+
+![La relación trabaja_en seleccionada en el explorador: el lienzo resalta la flecha de Gestor a Oficina y la barra muestra View Relationship Type details](../assets/capturas/69-ontologia-relacion-seleccionada.png)
+
+**b) Abrir su ficha.** Pulsa **View Relationship Type details**.
+
+![Ficha de la relación trabaja_en: origen Gestor, destino Oficina y una propiedad por elegir en cada lado](../assets/capturas/70-ontologia-relacion-trabaja-en.png)
+
+- A la izquierda, el **origen** (*Origin entity type*); a la derecha, el **destino** (*Target entity type*). Ya vienen puestos de la importación.
+- En cada lado, **Property 1**, sin elegir: es lo que falta.
+- **Use mapping table** se deja en **Off**. Sirve cuando la relación está en una tabla intermedia, y aquí no la hay.
+- **Description** trae la pista: *(Gestor.oficina_id = Oficina.oficina_id)*. Cada relación indica en su descripción las dos propiedades que hay que elegir.
+
+**c) Elegir las propiedades y guardar.** En cada lado, despliega **Select a property** y elige la propiedad de la tabla siguiente. La regla es siempre la misma: **la misma propiedad en los dos lados**, y en el destino es su clave. No toques **Switch relationship direction** ni **Delete**.
+
 
 | Relación | Origen (propiedad) | Destino (propiedad) |
 | --- | --- | --- |
