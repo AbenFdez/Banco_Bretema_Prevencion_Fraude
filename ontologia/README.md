@@ -298,6 +298,10 @@ Tres detalles de esta lista:
 - Si al elegir la tabla te equivocas (por ejemplo `alertas` en lugar de `revisiones` para `revisa`), el desplegable **Match with** no ofrece la columna que buscas. Es la señal de que la tabla no es esa.
 
 3. Con las entidades y las relaciones marcadas, pulsa **Continue**. En **Projection summary**, comprueba que la vista previa muestra las flechas y pulsa **Materialize**. Con estos datos debería tardar pocos minutos.
+
+   ![Projection summary: las nueve entidades y sus relaciones, todas aptas, y el grafo con todas las flechas](../assets/capturas/80-ontologia-grafo-resumen-proyeccion.png)
+
+   En este resumen las casillas ya no se pueden cambiar. El 3 de diciembre, la pantalla mostraba abajo los botones **Done** (en gris) y **Back**. *Pendiente de confirmar el estado final, **Graph materialized**, y cuánto tarda.*
 4. Espera a que el estado pase a **Graph materialized**.
 
 El grafo es opcional: la ontología y su agente funcionan sin él, y el agente solo lo usa cuando mejora la respuesta. Si las relaciones no llegan a ser aptas, se puede seguir con el agente de datos sin materializarlo.
@@ -326,6 +330,32 @@ Si una pregunta no se puede responder con los datos, dilo en lugar de suponer.
 ```
 
 4. Prueba las preguntas del [guion](../docs/guion-demo.md). Si las primeras dan «no data», espera unos minutos a que el agente termine de inicializarse.
+
+### Cómo quedó (3 de diciembre)
+
+`AG_Bretema` creado en el área de trabajo `Bretema`, con `Ontology_Bretema` como única fuente y las instrucciones pegadas. El editor de instrucciones trabaja en Markdown: arriba el texto y debajo cómo lo verá el agente. A la izquierda, el explorador muestra las nueve entidades de la ontología; a la derecha, el panel para probarlo.
+
+![El agente AG_Bretema: a la izquierda la ontología con sus entidades, en el centro las instrucciones y a la derecha el panel de pruebas](../assets/capturas/81-agente-instrucciones.png)
+
+El explorador muestra el aviso *No tables selected yet*, pensado para lakehouses y almacenes. Con una ontología como fuente no impide nada: las entidades aparecen marcadas y el agente responde.
+
+**Pregunta 1: ¿Cuántas alertas abiertas hay y qué oficinas tienen más?**
+
+![Respuesta del agente: 53 alertas abiertas; Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4 y cinco oficinas con 3](../assets/capturas/82-agente-pregunta-alertas-abiertas.png)
+
+Correcta a la primera, en 27 segundos: **53 alertas abiertas**; Vigo Centro 12, Vigo Bouzas 5 y Ourense Centro 4. Añade las cinco oficinas con 3 (Cangas, A Coruña Matogrande, Ourense O Couto, Tui y A Coruña Cantón). Todo coincide con los CSV. Para llegar ahí, el agente recorre Alerta → Cliente → Oficina.
+
+**Pregunta 2: De las tarjetas con fraude confirmado desde el 15 de octubre, ¿en qué comercio coincidieron más en los 60 días anteriores al fraude?**
+
+![Respuesta del agente: Gasolineira Ponte Alta (CO-0188), con 32 transacciones en la ventana de 60 días](../assets/capturas/83-agente-pregunta-ponte-alta.png)
+
+Acierta el comercio, en 32 segundos: **Gasolineira Ponte Alta (CO-0188)**. La cifra que da es **32 transacciones**, no tarjetas. Es correcta: comprobado sobre los CSV, las 23 tarjetas (de las 27 con fraude confirmado) hicieron 32 operaciones en Ponte Alta en esos 60 días. Para que el agente dé el «23 de 27» de la historia, hay que pedirle tarjetas distintas:
+
+```text
+¿Cuántas tarjetas distintas con fraude confirmado desde el 15 de octubre pasaron por la Gasolineira Ponte Alta en los 60 días anteriores a su fraude? ¿Y cuántas tarjetas con fraude confirmado hay en total desde esa fecha?
+```
+
+Bajo cada respuesta, el agente indica la fuente (`Ontology_Bretema`), los pasos y el tiempo. El desplegable **1 step completed** enseña la consulta que ha lanzado.
 
 ## Problemas frecuentes
 

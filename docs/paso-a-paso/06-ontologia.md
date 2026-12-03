@@ -25,8 +25,8 @@ Estado a 3 de diciembre de 2026: ontología `Ontology_Bretema` creada, vocabular
 | 3 | Importar entidades y relaciones | ✅ |
 | 4 | Enlazar las nueve entidades y definir sus claves | ✅ |
 | 5 | Configurar las doce relaciones | ✅ |
-| 6 | Generar el grafo | En curso |
-| 7 | Crear el agente de datos y probarlo | Pendiente |
+| 6 | Generar el grafo | Doce relaciones aptas; materialización lanzada, falta confirmar el estado |
+| 7 | Crear el agente de datos y probarlo | ✅ Creado; dos preguntas probadas |
 
 ### 1. Activar el ajuste del inquilino
 
@@ -133,7 +133,7 @@ RELACIONES
 Todo coincide con el modelo.
 ```
 
-### 6. Generar el grafo (listo para materializar)
+### 6. Generar el grafo
 
 **Home › Manage graph** abre **Configure Graph**. Las nueve entidades salen marcadas y aptas (**Eligible**), y la vista previa dibuja el grafo que se va a crear.
 
@@ -169,7 +169,27 @@ Y con las doce, todo en azul y todo **Eligible**:
 
 Por el camino hubo dos tropiezos, ya corregidos: `revisa` con la tabla `alertas` en lugar de `revisiones` (el desplegable **Match with** no ofrecía `revision_id`) y `asignado_a_oficina` con el destino cambiado a Gestor (lo detectó `scripts/comprobar_ontologia.py` sobre la exportación).
 
-Siguiente paso: **Continue** y **Materialize**.
+Con **Continue** se pasa al resumen (**Projection summary**), ya con los nueve nodos y todas sus flechas:
+
+![Projection summary con las nueve entidades y las doce relaciones](../../assets/capturas/80-ontologia-grafo-resumen-proyeccion.png)
+
+Falta confirmar que el estado pasa a **Graph materialized** y cuánto tarda.
+
+### 7. Crear el agente de datos y probarlo
+
+**New item › Data agent**, con el nombre `AG_Bretema`. Fuente: `Ontology_Bretema`. Instrucciones: las de [ontologia/README.md](../../ontologia/README.md#7-agente-de-datos), pegadas tal cual.
+
+![El agente AG_Bretema con la ontología como fuente y las instrucciones](../../assets/capturas/81-agente-instrucciones.png)
+
+**Primera pregunta**, la de calentamiento: «¿Cuántas alertas abiertas hay y qué oficinas tienen más?». Correcta a la primera: 53 alertas abiertas; Vigo Centro 12, Vigo Bouzas 5 y Ourense Centro 4.
+
+![Respuesta a la primera pregunta: 53 alertas abiertas y las oficinas con más](../../assets/capturas/82-agente-pregunta-alertas-abiertas.png)
+
+**Segunda pregunta**, la clave: «De las tarjetas con fraude confirmado desde el 15 de octubre, ¿en qué comercio coincidieron más en los 60 días anteriores al fraude?». El agente encuentra la **Gasolineira Ponte Alta**:
+
+![Respuesta a la segunda pregunta: Gasolineira Ponte Alta, con 32 transacciones](../../assets/capturas/83-agente-pregunta-ponte-alta.png)
+
+Ninguna alerta dice «Ponte Alta»: para llegar ahí el agente recorre Alerta → Tarjeta → Transaccion → Comercio. La cifra que da es de transacciones (32), no de tarjetas. Es correcta: son las operaciones que hicieron allí 23 de las 27 tarjetas con fraude. Para obtener el «23 de 27» hay que preguntar por tarjetas distintas; la pregunta está en [ontologia/README.md](../../ontologia/README.md#cómo-quedó-3-de-diciembre).
 
 El grafo es opcional; el agente de datos puede trabajar sobre la ontología sin él.
 

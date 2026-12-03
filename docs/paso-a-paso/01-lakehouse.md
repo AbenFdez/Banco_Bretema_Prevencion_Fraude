@@ -94,7 +94,7 @@ La última parte del notebook muestra las comprobaciones, que deben salir todas 
 
 ![El notebook 01_cargar_lakehouse ejecutado en Fabric: las cinco comprobaciones en OK y las oficinas con más alertas abiertas](../../assets/capturas/13-notebook-comprobaciones-ok.png)
 
-Así terminó `01_cargar_lakehouse` en la F2 el 26 de noviembre: las cinco comprobaciones en `OK` y, debajo, las oficinas con más alertas abiertas (Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, Tui 3 y A Coruña Centro 3).
+Así terminó `01_cargar_lakehouse` en la F2 el 26 de noviembre: las cinco comprobaciones en `OK` y, debajo, las oficinas con más alertas abiertas (Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, Tui 3 y A Coruña Cantón 3).
 
 ### Alternativa sin notebook
 

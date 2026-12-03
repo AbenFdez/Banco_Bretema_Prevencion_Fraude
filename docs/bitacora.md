@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 3 de diciembre de 2026 · Fase 6: las doce relaciones
+## 3 de diciembre de 2026 · Fase 6: las doce relaciones, el grafo y el agente
 
 **Hecho, en orden**
 
@@ -24,8 +24,13 @@ Para cada sesión nueva, copia la plantilla del final.
 9. Comprobado en **Configure Graph**: `trabaja_en` sale como **Eligible**, marcada, con origen «Gestor 2» y con la flecha en azul en la vista previa. `gestionado_por` sigue como **Ineligible**. La solución funciona; faltan las otras once.
 10. Repetido en las otras once relaciones. Dos tropiezos: en `revisa` se eligió la tabla `alertas` y el desplegable **Match with** no ofrecía `revision_id` (la tabla correcta es `revisiones`); y `asignado_a_oficina` quedó como Cliente → Gestor, detectado con la exportación y `scripts/comprobar_ontologia.py`, y devuelto a Cliente → Oficina.
 11. Comprobado en **Configure Graph**: primero once de doce (faltaba `gestionado_por`, la única flecha gris de la vista previa) y después las doce como **Eligible**, marcadas y con todas las flechas en azul. La exportación vuelve a dar «Todo coincide con el modelo». El grafo queda listo para materializar.
+12. Pulsado **Continue**: el resumen (**Projection summary**) muestra los nueve nodos con todas sus flechas. La pantalla enseña abajo **Done** en gris y **Back**. Falta confirmar el estado **Graph materialized**.
+13. Creado el agente de datos **`AG_Bretema`** en el área de trabajo `Bretema`, con `Ontology_Bretema` como fuente y las instrucciones de `ontologia/README.md`.
+14. Probadas las dos primeras preguntas del guion. La primera, correcta a la primera. La segunda acierta el comercio (Gasolineira Ponte Alta) y da la cifra en transacciones (32) en lugar de en tarjetas (23 de 27).
 
 **Lo que aprendimos**
+- *El agente responde sobre la ontología aunque el explorador diga «No tables selected yet».* Ese aviso está pensado para lakehouses y almacenes.
+- *El agente elige qué contar.* A «¿en qué comercio coincidieron más?» respondió con operaciones, no con tarjetas. El dato es correcto, pero para el «23 de 27» hay que pedir tarjetas distintas. Añadida la pregunta de repuesto al guion.
 - *Una relación puede estar bien configurada para la ontología y no servir para el grafo.* Con **Use mapping table?** apagado basta elegir una propiedad en cada lado, pero el grafo exige que la relación tenga su propio origen de datos. En la vista previa de **Configure Graph** las flechas se dibujan igual, así que solo se ve al desplegar cada entidad.
 - *El grafo es opcional.* La documentación de Microsoft dice que la ontología funciona sin él y que el agente de la ontología solo lo usa cuando mejora la respuesta. Si las relaciones no llegan a ser aptas, se puede seguir con el agente sin materializarlo.
 - *El estado **Eligible** de Configure Graph es la comprobación que faltaba*: una entidad solo es apta si tiene tabla enlazada y clave. Las nueve lo son.
@@ -37,6 +42,10 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
 
 **Capturas**
+- `assets/capturas/83-agente-pregunta-ponte-alta.png`: el agente encuentra la Gasolineira Ponte Alta.
+- `assets/capturas/82-agente-pregunta-alertas-abiertas.png`: 53 alertas abiertas y las oficinas con más.
+- `assets/capturas/81-agente-instrucciones.png`: `AG_Bretema` con la ontología como fuente y las instrucciones.
+- `assets/capturas/80-ontologia-grafo-resumen-proyeccion.png`: **Projection summary** con las doce relaciones.
 - `assets/capturas/79-ontologia-grafo-doce-relaciones-aptas.png`: **Configure Graph** con las doce relaciones aptas y todas las flechas en azul.
 - `assets/capturas/78-ontologia-grafo-once-de-doce.png`: once relaciones aptas y `gestionado_por` pendiente, con su flecha en gris.
 - `assets/capturas/77-ontologia-grafo-relacion-apta.png`: **Configure Graph** con `trabaja_en` ya apta y marcada.
@@ -46,11 +55,15 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/73-ontologia-configurar-grafo.png`: la pantalla **Configure Graph** antes de materializar. En `ontologia/README.md` y en la guía de la fase 6.
 
 **Probado**
+- *Pregunta 1 del agente*, en 27 segundos: 53 alertas abiertas; Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, y cinco oficinas con 3 (Cangas, A Coruña Matogrande, Ourense O Couto, Tui y A Coruña Cantón). Coincide con los CSV.
+- *Pregunta 2 del agente*, en 32 segundos: Gasolineira Ponte Alta (CO-0188), 32 transacciones. Comprobado sobre los CSV: de las 27 tarjetas con fraude confirmado desde el 15 de octubre, 23 pasaron por Ponte Alta en los 60 días anteriores y sumaron 32 operaciones. Los siguientes comercios, CO-0185 y CO-0187, coinciden con 11 tarjetas y 14 operaciones cada uno.
 - La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
 
 **Pendiente**
-- [ ] Materializar el grafo desde **Configure Graph** y anotar cuánto tarda.
-- [ ] Crear el agente de datos con la ontología como origen y probar las preguntas, empezando por la de Ponte Alta (23 de 27).
+- [ ] Confirmar en **Manage graph** el estado **Graph materialized** y anotar cuánto tardó.
+- [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27) y el resto de las preguntas del guion.
+- [ ] Llevar la captura de la respuesta a la diapositiva 30.
+- [ ] Fase 7: desplegar la Fabric App.
 - [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.
 
 ## 30 de noviembre de 2026 · Fase 6: la ontología
@@ -159,7 +172,7 @@ Los nombres reales sustituyen a los de la guía en todo el repositorio: `Bretema
 **Probado**
 - `01_crear_tablas_sql` en local con Spark 3.5: las 32 sentencias se ejecutan y las 13 comprobaciones salen en `OK`. En local las tablas se guardaron en Parquet, porque no hay Delta instalado; falta ejecutarlo en Fabric.
 
-- `01_cargar_lakehouse` **en Fabric (F2)**: las cinco comprobaciones salen en `OK` con las cifras esperadas: 53 alertas abiertas, 37 tarjetas bloqueadas por fraude, 949 alertas en `app_alertas`, 161.462 transacciones y 93 tarjetas en Ponte Alta del 3 al 11 de octubre. La consulta final devuelve Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, Tui 3 y A Coruña Centro 3. Son las mismas cifras que da `scripts/comprobar_historia.py` sobre los CSV: esas cinco quedan confirmadas en Fabric. Las demás de la presentación (por ejemplo, 23 de 27 tarjetas en Ponte Alta) se confirmarán en el Eventhouse. La celda de comprobaciones tardó unos 3 segundos y la consulta final 2. Entre la primera celda (14:02:07) y la última (14:03:34) pasó cerca de minuto y medio; el arranque de la sesión no está medido.
+- `01_cargar_lakehouse` **en Fabric (F2)**: las cinco comprobaciones salen en `OK` con las cifras esperadas: 53 alertas abiertas, 37 tarjetas bloqueadas por fraude, 949 alertas en `app_alertas`, 161.462 transacciones y 93 tarjetas en Ponte Alta del 3 al 11 de octubre. La consulta final devuelve Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, Tui 3 y A Coruña Cantón 3. Son las mismas cifras que da `scripts/comprobar_historia.py` sobre los CSV: esas cinco quedan confirmadas en Fabric. Las demás de la presentación (por ejemplo, 23 de 27 tarjetas en Ponte Alta) se confirmarán en el Eventhouse. La celda de comprobaciones tardó unos 3 segundos y la consulta final 2. Entre la primera celda (14:02:07) y la última (14:03:34) pasó cerca de minuto y medio; el arranque de la sesión no está medido.
 
 - Carga de `oficinas.csv` **en el Eventhouse**: la consulta de comprobación devuelve 24 filas y 0 cabeceras, en 0,05 s. El asistente respetó los tipos de la tabla creada antes y no cargó el encabezado como dato.
 
