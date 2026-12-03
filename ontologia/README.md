@@ -281,6 +281,22 @@ En este modelo, la clave ajena está siempre en la tabla de la entidad de origen
 
 Las columnas «del origen» y «del destino» son a la vez la propiedad que se elige en cada lado y la columna que se elige en **Match with**. Cuando las doce estén guardadas, en **Configure Graph** tienen que salir todas como **Eligible**.
 
+### Comprobar las doce antes de materializar
+
+La vista previa de **Configure Graph** lo dice de un vistazo: la flecha de una relación apta y marcada se pinta en **azul**; la de una que no entra en el grafo se queda en **gris**. Con once hechas, la única flecha gris era la de Cliente a Gestor: faltaba `gestionado_por`.
+
+![Configure Graph con Cliente desplegado: cinco relaciones aptas y gestionado_por todavía Ineligible; en la vista previa, la flecha de Cliente a Gestor es la única gris](../assets/capturas/78-ontologia-grafo-once-de-doce.png)
+
+Con las doce guardadas, todas las flechas son azules y todas las relaciones salen como **Eligible** y marcadas:
+
+![Configure Graph con Oficina y Gestor desplegados: todas las relaciones aptas y marcadas, y todas las flechas de la vista previa en azul](../assets/capturas/79-ontologia-grafo-doce-relaciones-aptas.png)
+
+Tres detalles de esta lista:
+
+- Cada relación aparece **dos veces**: bajo su entidad de origen y bajo la de destino. `trabaja_en` sale bajo Gestor y bajo Oficina.
+- La columna **Source** de una relación muestra el origen de datos de su tabla de mapeo, que es el de la entidad de origen: «Gestor 2» para `trabaja_en`, «Cliente 2» para `gestionado_por`. Sirve para comprobar que cada relación tiene la tabla correcta.
+- Si al elegir la tabla te equivocas (por ejemplo `alertas` en lugar de `revisiones` para `revisa`), el desplegable **Match with** no ofrece la columna que buscas. Es la señal de que la tabla no es esa.
+
 3. Con las entidades y las relaciones marcadas, pulsa **Continue**. En **Projection summary**, comprueba que la vista previa muestra las flechas y pulsa **Materialize**. Con estos datos debería tardar pocos minutos.
 4. Espera a que el estado pase a **Graph materialized**.
 

@@ -133,7 +133,7 @@ RELACIONES
 Todo coincide con el modelo.
 ```
 
-### 6. Generar el grafo (en curso)
+### 6. Generar el grafo (listo para materializar)
 
 **Home › Manage graph** abre **Configure Graph**. Las nueve entidades salen marcadas y aptas (**Eligible**), y la vista previa dibuja el grafo que se va a crear.
 
@@ -159,7 +159,17 @@ Después de guardar, `trabaja_en` ya sale como **Eligible** en **Configure Graph
 
 ![Configure Graph: trabaja_en apta y gestionado_por todavía no](../../assets/capturas/77-ontologia-grafo-relacion-apta.png)
 
-Falta repetirlo en las otras once relaciones. La tabla de cada una está en [ontologia/README.md](../../ontologia/README.md#tabla-de-cada-relación-para-el-grafo).
+Repetido en las otras once relaciones, con la tabla de [ontologia/README.md](../../ontologia/README.md#tabla-de-cada-relación-para-el-grafo). La vista previa ayuda a no dejarse ninguna: las flechas de las relaciones aptas se pintan en azul y las que faltan, en gris. Con once hechas, la única gris era la de Cliente a Gestor (`gestionado_por`):
+
+![Configure Graph con once relaciones aptas y gestionado_por pendiente](../../assets/capturas/78-ontologia-grafo-once-de-doce.png)
+
+Y con las doce, todo en azul y todo **Eligible**:
+
+![Configure Graph con las doce relaciones aptas y marcadas](../../assets/capturas/79-ontologia-grafo-doce-relaciones-aptas.png)
+
+Por el camino hubo dos tropiezos, ya corregidos: `revisa` con la tabla `alertas` en lugar de `revisiones` (el desplegable **Match with** no ofrecía `revision_id`) y `asignado_a_oficina` con el destino cambiado a Gestor (lo detectó `scripts/comprobar_ontologia.py` sobre la exportación).
+
+Siguiente paso: **Continue** y **Materialize**.
 
 El grafo es opcional; el agente de datos puede trabajar sobre la ontología sin él.
 
