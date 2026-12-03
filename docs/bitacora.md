@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 3 de diciembre de 2026 · Fase 6: las doce relaciones, el grafo y el agente
+## 3 de diciembre de 2026 · Fases 6 y 7: relaciones, grafo, agente y Fabric App
 
 **Hecho, en orden**
 
@@ -32,16 +32,26 @@ Para cada sesión nueva, copia la plantilla del final.
 **Fase 7, primeros pasos de la Fabric App**
 
 16. En la carpeta `app`: Node.js v24.16.0 y `npm install` sin errores (690 paquetes; avisa de 12 vulnerabilidades en dependencias de la plantilla, sin tocar).
-17. Creado `rayfin/.env` con los dos identificadores. Costó: primero se copió el del punto de conexión SQL en lugar del del Lakehouse, y después el archivo quedó con las dos líneas vacías, con lo que cualquier comando de `rayfin` se paraba con «Environment variable 'BRETEMA_WORKSPACE_ID' … is not defined».
+17. Creado `rayfin/.env` con los dos identificadores. Costó: primero se copió el del punto de conexión SQL, se cambió por el del Lakehouse creyendo que era el correcto (no lo era; ver el paso 26), y después el archivo quedó con las dos líneas vacías, con lo que cualquier comando de `rayfin` se paraba con «Environment variable 'BRETEMA_WORKSPACE_ID' … is not defined».
 18. `npx rayfin login` correcto. `npx rayfin connector search` confirma `Bretema_LH` como tipo Lakehouse, con el mismo identificador de `.env`, `addEligible: true` y rol Admin.
 19. `npx rayfin up --dry-run` correcto: área de trabajo `Bretema`, elemento «Consola de alertas», autenticación y datos, conector `bretema` y web.
 20. `npx rayfin up`, primer intento: `404 Not Found`, la capacidad «is currently not available». Segundo y tercer intento, sin cambiar nada: ese error ya no sale y aparece otro, `403 Forbidden`, «Your tenant administrator requires your Fabric Apps to run embedded in the Fabric portal».
-21. Cambiado `app/rayfin/rayfin.yml` a `embedded.only: true`. Pendiente de repetir el despliegue.
+21. Cambiado `app/rayfin/rayfin.yml` a `embedded.only: true`. El 403 desaparece.
+22. Cuarto intento: `Package exports entry not found: …/packages/data/dist/index.js`. `npm run -w @rayfin-app/data build` (`tsc -b`) no generaba nada: quedaba una caché de compilación sin la carpeta `dist`. Resuelto con `npx tsc -b packages/data --force`.
+23. Quinto intento: la app se despliega (`runtime`, `data` y `staticHosting` en *success*), pero el conector `bretema` queda en *warning*: `400 Bad Request`, «Source attachment failed». Rayfin pregunta antes si reutiliza el elemento «Consola de alertas» creado en el primer intento; se acepta.
+24. Para investigarlo: `connector inspect --name bretema` da un 400 propio (no sustituye las variables de `rayfin.yml`, visto en el código de la CLI) y la prueba directa da `CapacityNotActive`: la capacidad estaba pausada. Reanudada en Azure, `connector inspect --workspace "Bretema" --item "Bretema_LH" --type fabric-sqlanalytics` lista las tablas, con `dbo.app_alertas` y `dbo.app_movimientos`.
+25. Con la capacidad activa, el conector sigue fallando igual. Tampoco lo arregla escribir los identificadores directamente en `rayfin.yml` en lugar de las variables.
+26. La causa: el conector llevaba el identificador del Lakehouse y necesita el del **punto de conexión SQL de análisis**. Cambiado en local y desplegado de nuevo: **`connectors: success`**. La app queda desplegada entera a las 19:22.
+27. Abierta la consola desde el área de trabajo (el elemento de tipo **App**; hay otros con el mismo nombre, que son su SQL database y el punto de conexión SQL). Carga dentro del portal sin pedir inicio de sesión y muestra las 53 alertas abiertas con su detalle y los movimientos de la tarjeta.
 
 **Lo que aprendimos**
+- *El conector del Lakehouse quiere el identificador del punto de conexión SQL, no el del Lakehouse.* `rayfin connector search` devuelve el del Lakehouse, y con él Fabric responde «Source attachment failed» sin más explicación. La pista estaba en el README de otra Fabric App publicada en GitHub. Es el tropiezo más caro de la tarde: tres despliegues y dos hipótesis descartadas (la capacidad y las variables).
+- *Con la capacidad pausada, todo falla con mensajes distintos*: «capacity … is currently not available» o `CapacityNotActive`. Antes de investigar un error de Fabric, mirar en Azure que la capacidad está **Active**.
+- *`tsc -b` puede no compilar nada* si queda una caché (`.tsbuildinfo`) sin la carpeta `dist`. Con `--force` compila siempre.
+- *`connector inspect --name` no sirve con variables en `rayfin.yml`*; hay que usar la forma con `--workspace` e `--item`.
 - *El inquilino, por defecto, solo admite Fabric Apps dentro del portal.* La plantilla venía con `embedded.only: false` y Fabric la rechaza con un 403. El propio mensaje dice el arreglo.
 - *El error de capacidad «not available» fue pasajero.* Antes de buscar causas, repetir el comando.
-- *La dirección del Lakehouse cambia según la vista.* En la vista SQL lleva `/sqlanalyticsendpoints/` y otro identificador. El bueno es el de `/lakehouses/`; `rayfin connector search` lo confirma.
+- *La dirección del Lakehouse cambia según la vista.* En la vista **Lakehouse** lleva `/lakehouses/` y en la vista SQL, `/sqlanalyticsendpoints/` con otro identificador. Para el conector vale el segundo.
 - *VS Code no encuentra con Cmd+P los archivos que Git ignora*, como `rayfin/.env`.
 - *La ontología trae compañía.* En el área de trabajo aparecen dos elementos que nadie creó a mano: el grafo (`Ontology_Bretema_graph_…`) y un Eventhouse (`Ontology_Bretema_eh_…`) con su base de datos KQL, vacío (0 B) y ligado a la ontología y al Lakehouse. La documentación no explica para qué sirve el Eventhouse. No se toca. En la formación preguntarán por él.
 - *El agente responde sobre la ontología aunque el explorador diga «No tables selected yet».* Ese aviso está pensado para lakehouses y almacenes.
@@ -57,6 +67,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
 
 **Capturas**
+- `assets/capturas/87-app-consola-de-alertas.png`: la consola dentro de Fabric, con el correo de la sesión tapado.
+- `assets/capturas/86-app-base-de-datos.png`: la SQL database de la app, con `RevisionAlertas`.
 - `assets/capturas/85-ontologia-eventhouse-automatico.png`: el Eventhouse que Fabric crea junto a la ontología, con el identificador tapado.
 - `assets/capturas/84-grafo-materializado.png`: el grafo cargado, con nueve nodos y doce aristas.
 - `assets/capturas/83-agente-pregunta-ponte-alta.png`: el agente encuentra la Gasolineira Ponte Alta.
@@ -72,6 +84,7 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/73-ontologia-configurar-grafo.png`: la pantalla **Configure Graph** antes de materializar. En `ontologia/README.md` y en la guía de la fase 6.
 
 **Probado**
+- *La consola desplegada* muestra 53 alertas pendientes, 14 de prioridad alta y 20.559,89 € en revisión; los filtros dan 14 altas, 14 medias y 25 bajas, y la primera de la cola es `AL-00906` con 97 puntos. Todo coincide con los CSV.
 - *Pregunta 1 del agente*, en 27 segundos: 53 alertas abiertas; Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4, y cinco oficinas con 3 (Cangas, A Coruña Matogrande, Ourense O Couto, Tui y A Coruña Cantón). Coincide con los CSV.
 - *Pregunta 2 del agente*, en 32 segundos: Gasolineira Ponte Alta (CO-0188), 32 transacciones. Comprobado sobre los CSV: de las 27 tarjetas con fraude confirmado desde el 15 de octubre, 23 pasaron por Ponte Alta en los 60 días anteriores y sumaron 32 operaciones. Los siguientes comercios, CO-0185 y CO-0187, coinciden con 11 tarjetas y 14 operaciones cada uno.
 - La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
@@ -79,7 +92,11 @@ Para cada sesión nueva, copia la plantilla del final.
 **Pendiente**
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27) y el resto de las preguntas del guion.
 - [ ] Llevar la captura de la respuesta a la diapositiva 30.
-- [ ] Fase 7: repetir `npx rayfin up` con la app en modo embebido y abrir la consola desde el área de trabajo.
+- [ ] Fase 7: registrar una decisión en la consola y capturar la pestaña «Decididas en la consola».
+- [ ] Llevar la captura de la consola a la diapositiva 31.
+- [ ] Fase 7: acceso directo a `RevisionAlertas` en el Lakehouse y notebook 02.
+- [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID` a un nombre que no confunda (por ejemplo `BRETEMA_SQL_ENDPOINT_ID`), en `rayfin.yml`, `.env.example` y la guía.
+- [ ] Aclarar qué pausa la capacidad: se encontró pausada a las 19:15 en mitad de las pruebas.
 - [ ] Revisar las 12 vulnerabilidades que señala `npm install` en las dependencias de la plantilla.
 - [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.
 

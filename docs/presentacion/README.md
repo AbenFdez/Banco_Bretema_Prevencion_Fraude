@@ -116,7 +116,8 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `03-panel-fraude-en-directo.png` | Real-Time Dashboard con una ráfaga recién detectada | 23 | Pendiente |
 | `04-activator-aviso.png` | Aviso de `ACT_Rafagas` por correo o Teams | 24 | Pendiente |
 | `07-agente-respuesta.png` | Respuesta de `AG_Bretema` a la pregunta P2 | 30 | Pendiente |
-| `08-consola-alerta.png` | Consola de alertas desplegada, con una alerta abierta | 31 (sustituye a la vista previa local) | Pendiente |
+| `87-app-consola-de-alertas.png` | Consola de alertas desplegada, con una alerta abierta | 31 (sustituye a la vista previa local); en el repo, falta llevarla a la diapositiva | ✅ |
+| `86-app-base-de-datos.png` | La SQL database de la app, con `RevisionAlertas` | Sin diapositiva todavía | ✅ |
 | `09-consola-decisiones.png` | Pestaña «Decididas en la consola» | 32 (opcional, sin hueco) | Pendiente |
 
 En ninguna captura puede verse la cadena de conexión del Eventstream.
