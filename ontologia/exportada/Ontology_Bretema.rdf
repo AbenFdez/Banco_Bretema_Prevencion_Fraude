@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY rdf 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'>
+	<!ENTITY rdfs 'http://www.w3.org/2000/01/rdf-schema#'>
+	<!ENTITY xsd 'http://www.w3.org/2001/XMLSchema#'>
+	<!ENTITY owl 'http://www.w3.org/2002/07/owl#'>
+	<!ENTITY skos 'http://www.w3.org/2004/02/skos/core#'>
+	<!ENTITY fabric 'https://github.com/AbenFdez/Banco_Bretema_Prevencion_Fraude/ontologia#'>
+]>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:fabric="https://github.com/AbenFdez/Banco_Bretema_Prevencion_Fraude/ontologia#" xmlns:ns0="urn:fabric-internal:" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <owl:Ontology rdf:about="https://github.com/AbenFdez/Banco_Bretema_Prevencion_Fraude/ontologia">
+    <rdfs:label rdf:datatype="&xsd;string">Ontology_Bretema</rdfs:label>
+  </owl:Ontology>
+  <owl:Class rdf:about="&fabric;Alerta">
+    <rdfs:comment rdf:datatype="&xsd;string">Aviso del motor antifraude sobre una transacción sospechosa. Tipos: Ráfaga de operaciones, Comercio de alto riesgo, Operación nocturna online, País inusual e Importe inusual. puntuacion_riesgo va de 0 a 100 y la prioridad es Alta (80 o más), Media (60 a 79) o Baja. Una alerta Abierta está pendiente de revisar; una Cerrada tiene resolución Fraude confirmado o Falso positivo. Clave: alerta_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Alerta</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">alarma</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">alerta de fraude</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">aviso</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">caso sospechoso</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Alerta</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__alerta_id">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">alerta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__cliente_id">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">cliente_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__estado">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">estado</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__fecha_hora">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_hora</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__tarjeta_id">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">tarjeta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Alerta__transaccion_id">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">transaccion_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Cliente">
+    <rdfs:comment rdf:datatype="&xsd;string">Persona o empresa con productos en el banco. El segmento es Joven, Estándar, Premium, Sénior, Autónomo o Empresa. Clave: cliente_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Cliente</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">cliente particular</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">empresa cliente</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">titular</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Cliente</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__cliente_id">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">cliente_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__gestor_id">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">gestor_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__municipio">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">municipio</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__nombre">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">nombre</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__oficina_id">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">oficina_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cliente__provincia">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">provincia</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Comercio">
+    <rdfs:comment rdf:datatype="&xsd;string">Establecimiento o tienda online donde se paga con tarjeta, incluidos los cajeros del banco. nivel_riesgo indica si es un comercio de alto riesgo (tarjetas regalo, criptoactivos). Clave: comercio_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Comercio</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">comerciante</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">establecimiento</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">punto de venta</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">tienda</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Comercio</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__canal">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">canal</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__comercio_id">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">comercio_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__latitud">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">latitud</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__longitud">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">longitud</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__municipio">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">municipio</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__nombre">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">nombre</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Comercio__pais">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">pais</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Cuenta">
+    <rdfs:comment rdf:datatype="&xsd;string">Cuenta bancaria de un cliente: corriente, nómina, ahorro o negocios. Clave: cuenta_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Cuenta</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">cuenta bancaria</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">cuenta corriente</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">depósito a la vista</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Cuenta</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Cuenta__cliente_id">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">cliente_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cuenta__cuenta_id">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">cuenta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Cuenta__estado">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">estado</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Gestor">
+    <rdfs:comment rdf:datatype="&xsd;string">Empleado de una oficina que atiende a una cartera de clientes. Su rol es director/a de oficina o gestor/a de clientes. Clave: gestor_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Gestor</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">director de oficina</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">empleado</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">gestor comercial</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">gestora</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Gestor</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Gestor__gestor_id">
+    <rdfs:domain rdf:resource="&fabric;Gestor" />
+    <rdfs:label rdf:datatype="&xsd;string">gestor_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Gestor__nombre">
+    <rdfs:domain rdf:resource="&fabric;Gestor" />
+    <rdfs:label rdf:datatype="&xsd;string">nombre</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Gestor__oficina_id">
+    <rdfs:domain rdf:resource="&fabric;Gestor" />
+    <rdfs:label rdf:datatype="&xsd;string">oficina_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Oficina">
+    <rdfs:comment rdf:datatype="&xsd;string">Sucursal de Banco Brétema en Galicia. La sede central está en Santiago de Compostela. Clave: oficina_id (por ejemplo OF-18).</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Oficina</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">agencia</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">oficina bancaria</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">sucursal</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Oficina</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__latitud">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">latitud</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__longitud">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">longitud</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__municipio">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">municipio</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__nombre">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">nombre</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__oficina_id">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">oficina_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Oficina__provincia">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">provincia</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Revision">
+    <rdfs:comment rdf:datatype="&xsd;string">Decisión que registra una analista de fraude en la consola de alertas (Fabric App): Fraude confirmado, Falso positivo o Escalada al gestor. Incluye si pide bloquear la tarjeta, el comentario, quién decidió y cuándo. Clave: revision_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Revision</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">decisión</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">resolución del analista</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Revisión</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">revisión de alerta</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Revision</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Revision__alerta_id">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">alerta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Tarjeta">
+    <rdfs:comment rdf:datatype="&xsd;string">Tarjeta de débito o crédito vinculada a una cuenta. Solo se guardan los cuatro últimos dígitos. Estado Activa o Bloqueada; se bloquea cuando se confirma un fraude. Clave: tarjeta_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Tarjeta</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">medio de pago</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">plástico</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">tarjeta de crédito</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">tarjeta de débito</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Tarjeta</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Tarjeta__cliente_id">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">cliente_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Tarjeta__cuenta_id">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">cuenta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Tarjeta__estado">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">estado</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Tarjeta__tarjeta_id">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">tarjeta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;Transaccion">
+    <rdfs:comment rdf:datatype="&xsd;string">Operación con tarjeta: compra presencial, compra online o retirada en cajero. Importe en euros. resultado indica si se aprobó o se denegó. Clave: transaccion_id.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">Transaccion</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">compra</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">movimiento</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">operación</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">pago con tarjeta</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Transacción</skos:altLabel>
+    <ns0:name rdf:datatype="&xsd;string">Transaccion</ns0:name>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__canal">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">canal</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__comercio_id">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">comercio_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__fecha_hora">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_hora</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__pais">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">pais</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__tarjeta_id">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">tarjeta_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;Transaccion__transaccion_id">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">transaccion_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;afecta_a">
+    <rdfs:comment rdf:datatype="&xsd;string">Cliente afectado por la alerta (Alerta.cliente_id = Cliente.cliente_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">afecta_a</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Cliente" />
+    <ns0:name rdf:datatype="&xsd;string">afecta_a</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;analista_email">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">analista_email</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;asignado_a_oficina">
+    <rdfs:comment rdf:datatype="&xsd;string">Oficina a la que pertenece el cliente (Cliente.oficina_id = Oficina.oficina_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">asignado_a_oficina</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Oficina" />
+    <ns0:name rdf:datatype="&xsd;string">asignado_a_oficina</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;bloquear_tarjeta">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">bloquear_tarjeta</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;categoria">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">categoria</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;comentario">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">comentario</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;decision">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">decision</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;del_titular">
+    <rdfs:comment rdf:datatype="&xsd;string">Cliente titular de la tarjeta (Tarjeta.cliente_id = Cliente.cliente_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">del_titular</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Cliente" />
+    <ns0:name rdf:datatype="&xsd;string">del_titular</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;edad">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">edad</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_alta">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_alta</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_apertura">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_apertura</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_bloqueo">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_bloqueo</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_caducidad">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_caducidad</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_emision">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_emision</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fecha_resolucion">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">fecha_resolucion</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;generada_por">
+    <rdfs:comment rdf:datatype="&xsd;string">Transacción que disparó la alerta (Alerta.transaccion_id = Transaccion.transaccion_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">generada_por</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Transaccion" />
+    <ns0:name rdf:datatype="&xsd;string">generada_por</ns0:name>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;gestionado_por">
+    <rdfs:comment rdf:datatype="&xsd;string">Gestor que lleva la relación con el cliente (Cliente.gestor_id = Gestor.gestor_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">gestionado_por</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Gestor" />
+    <ns0:name rdf:datatype="&xsd;string">gestionado_por</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;importe_eur">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">importe_eur</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;limite_eur">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">limite_eur</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;motivo">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">motivo</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;nivel_riesgo">
+    <rdfs:domain rdf:resource="&fabric;Comercio" />
+    <rdfs:label rdf:datatype="&xsd;string">nivel_riesgo</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;pagada_con">
+    <rdfs:comment rdf:datatype="&xsd;string">Tarjeta con la que se hizo la operación (Transaccion.tarjeta_id = Tarjeta.tarjeta_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">pagada_con</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Tarjeta" />
+    <ns0:name rdf:datatype="&xsd;string">pagada_con</ns0:name>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;pertenece_a">
+    <rdfs:comment rdf:datatype="&xsd;string">Titular de la cuenta (Cuenta.cliente_id = Cliente.cliente_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">pertenece_a</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Cliente" />
+    <ns0:name rdf:datatype="&xsd;string">pertenece_a</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;prioridad">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">prioridad</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;puntuacion_riesgo">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">puntuacion_riesgo</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;realizada_en">
+    <rdfs:comment rdf:datatype="&xsd;string">Comercio donde se hizo la operación (Transaccion.comercio_id = Comercio.comercio_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">realizada_en</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Comercio" />
+    <ns0:name rdf:datatype="&xsd;string">realizada_en</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;resolucion">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">resolucion</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;resultado">
+    <rdfs:domain rdf:resource="&fabric;Transaccion" />
+    <rdfs:label rdf:datatype="&xsd;string">resultado</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;revisa">
+    <rdfs:comment rdf:datatype="&xsd;string">Alerta a la que corresponde la decisión de la analista (Revision.alerta_id = Alerta.alerta_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">revisa</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Alerta" />
+    <ns0:name rdf:datatype="&xsd;string">revisa</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;revisada_en">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">revisada_en</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;revision_id">
+    <rdfs:domain rdf:resource="&fabric;Revision" />
+    <rdfs:label rdf:datatype="&xsd;string">revision_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;riesgo_kyc">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">riesgo_kyc</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;rol">
+    <rdfs:domain rdf:resource="&fabric;Gestor" />
+    <rdfs:label rdf:datatype="&xsd;string">rol</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;saldo_eur">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">saldo_eur</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;segmento">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">segmento</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;sobre_tarjeta">
+    <rdfs:comment rdf:datatype="&xsd;string">Tarjeta afectada por la alerta (Alerta.tarjeta_id = Tarjeta.tarjeta_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">sobre_tarjeta</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Tarjeta" />
+    <ns0:name rdf:datatype="&xsd;string">sobre_tarjeta</ns0:name>
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tarjeta_enmascarada">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">tarjeta_enmascarada</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tipo">
+    <rdfs:domain rdf:resource="&fabric;Oficina" />
+    <rdfs:label rdf:datatype="&xsd;string">tipo</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tipo_alerta">
+    <rdfs:domain rdf:resource="&fabric;Alerta" />
+    <rdfs:label rdf:datatype="&xsd;string">tipo_alerta</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tipo_cliente">
+    <rdfs:domain rdf:resource="&fabric;Cliente" />
+    <rdfs:label rdf:datatype="&xsd;string">tipo_cliente</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tipo_cuenta">
+    <rdfs:domain rdf:resource="&fabric;Cuenta" />
+    <rdfs:label rdf:datatype="&xsd;string">tipo_cuenta</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tipo_tarjeta">
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">tipo_tarjeta</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;trabaja_en">
+    <rdfs:comment rdf:datatype="&xsd;string">Oficina en la que trabaja el gestor (Gestor.oficina_id = Oficina.oficina_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Gestor" />
+    <rdfs:label rdf:datatype="&xsd;string">trabaja_en</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Oficina" />
+    <ns0:name rdf:datatype="&xsd;string">trabaja_en</ns0:name>
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;vinculada_a">
+    <rdfs:comment rdf:datatype="&xsd;string">Cuenta en la que se cargan los pagos de la tarjeta (Tarjeta.cuenta_id = Cuenta.cuenta_id).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;Tarjeta" />
+    <rdfs:label rdf:datatype="&xsd;string">vinculada_a</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;Cuenta" />
+    <ns0:name rdf:datatype="&xsd;string">vinculada_a</ns0:name>
+  </owl:ObjectProperty>
+  <ns0:Namespace rdf:about="urn:fabric-internal:namespace:default">
+    <rdfs:label rdf:datatype="&xsd;string">default</rdfs:label>
+  </ns0:Namespace>
+</rdf:RDF>

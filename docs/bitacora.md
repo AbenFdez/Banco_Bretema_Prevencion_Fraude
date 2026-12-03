@@ -6,6 +6,22 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
+## 3 de diciembre de 2026 · Fase 6: las doce relaciones
+
+**Hecho, en orden**
+
+1. Devuelta `asignado_a_oficina` a Cliente → Oficina, con `oficina_id` en los dos lados.
+2. Elegida la propiedad de unión en las otras diez relaciones.
+3. Exportada la ontología y comprobada con `scripts/comprobar_ontologia.py`: nueve entidades con las propiedades de su tabla y doce relaciones con el origen y el destino correctos. «Todo coincide con el modelo».
+
+**Probado**
+- La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
+
+**Pendiente**
+- [ ] Generar el grafo con **Manage graph**.
+- [ ] Crear el agente de datos con la ontología como origen y probar las preguntas, empezando por la de Ponte Alta (23 de 27).
+- [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.
+
 ## 30 de noviembre de 2026 · Fase 6: la ontología
 
 **Hecho, en orden**
@@ -20,6 +36,7 @@ Para cada sesión nueva, copia la plantilla del final.
 7. Enlazadas las otras ocho entidades con sus tablas de `Bretema_LH`. Comprobada la ficha de **Revision**: clave `revision_id` y siete propiedades enlazadas a `revisiones`. Las demás se comprobarán al configurar las relaciones.
 8. Abierta la ficha de la primera relación, `trabaja_en` (Gestor → Oficina): origen y destino vienen de la importación; falta elegir la propiedad de cada lado.
 9. Configurada y guardada `trabaja_en`: `oficina_id` en Gestor y en Oficina. Al intentar seguir con las demás se cambiaron el origen y el destino dentro de la misma ficha, y `trabaja_en` quedó uniendo Revision con Alerta; devuelta a Gestor y Oficina y comprobado en el lienzo. Las otras once siguen sin configurar.
+10. Exportada la ontología (**Export**, archivo `.rdf`) y comprobada con `scripts/comprobar_ontologia.py`: las nueve entidades tienen el número de propiedades de su tabla y once relaciones tienen bien el origen y el destino. `asignado_a_oficina` había quedado como Revision → Alerta: hay que devolverla a Cliente → Oficina.
 
 **Decisiones**
 - *La ontología va antes que el directo.* La fase 3 se queda a medias (Eventstream publicado, sin simulador): la variante A de la ontología y el agente solo necesitan el Lakehouse, que está hecho desde el día 26.
@@ -28,6 +45,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - *El portal sí ofrece **Import ontology*** en la pantalla inicial de una ontología vacía, junto a **Start with Ontology agent**. La documentación que encontramos hoy solo describía generar la ontología desde un modelo semántico o construirla a mano.
 - *Lo hecho tiene que verse desde la portada.* Las capturas de la ontología estaban en el repositorio, pero repartidas entre `ontologia/README.md` y la carpeta de capturas, y la portada no lo reflejaba. Ahora la portada enseña lo último con imágenes y la guía de la fase 6 recorre lo hecho pantalla a pantalla.
 - *Cambiar el origen o el destino en la ficha de una relación no abre otra relación: modifica esa.* Cada relación tiene su ficha y se llega a ella desde el explorador. La comprobación antes de tocar nada: que **Relationship name** sea la que se quiere configurar. La tabla de la guía, con «origen → destino», se podía leer como valores que había que poner; ahora lo avisa.
+- ***Export** descarga la ontología en RDF/XML* y se puede comprobar con un script. Incluye entidades, propiedades con su tipo, relaciones con origen y destino, descripciones y sinónimos. No incluye los enlaces con las tablas, las claves ni las propiedades de unión de las relaciones.
+- *Dos relaciones entre el mismo par de entidades se dibujan como una sola flecha con «+1»*: fue la pista de que `asignado_a_oficina` estaba mal.
 - ***Save** en gris no significa error*: no hay cambios pendientes.
 - *Las relaciones se configuran en su ficha*, que se abre con **View Relationship Type details**; el botón solo aparece con una relación seleccionada. La descripción que venía en el Turtle indica qué propiedades unir.
 - *El lienzo no dice si una entidad está enlazada.* Para comprobarlo hay que abrir su ficha (**View Entity Type details**) y mirar la clave, las propiedades y el origen.

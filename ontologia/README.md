@@ -152,6 +152,15 @@ Las relaciones ya existen tras la importación, pero están sin configurar: la o
 >
 > Antes de elegir nada, comprueba que **Relationship name** es la relación que quieres configurar y que el origen y el destino ya coinciden con la tabla.
 
+**Comprobar el modelo con un archivo.** El botón **Export** de la barra superior descarga la ontología en un archivo `.rdf`. El script [`scripts/comprobar_ontologia.py`](../scripts/comprobar_ontologia.py) lo compara con el modelo esperado: las nueve entidades con su número de propiedades y el origen y el destino de las doce relaciones.
+
+```bash
+pip install rdflib
+python scripts/comprobar_ontologia.py ~/Downloads/ontology.rdf
+```
+
+Así se descubrió que `asignado_a_oficina` había quedado como *Revision -> Alerta* en lugar de *Cliente -> Oficina*. Una vez corregida, el resultado es «Todo coincide con el modelo»; esa exportación está guardada en [`ontologia/exportada/Ontology_Bretema.rdf`](exportada/Ontology_Bretema.rdf), del 3 de diciembre de 2026. El archivo exportado no incluye los enlaces con las tablas, las claves ni las propiedades que unen cada relación: eso se comprueba en Fabric.
+
 De vuelta en **Home**, el lienzo tiene que seguir mostrando las doce relaciones entre las mismas entidades:
 
 ![El lienzo después de configurar trabaja_en: Gestor unido a Oficina y el resto de relaciones en su sitio](../assets/capturas/72-ontologia-lienzo-relaciones.png)

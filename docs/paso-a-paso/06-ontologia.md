@@ -16,7 +16,7 @@ La ontología da nombre de negocio a lo que hay en el Lakehouse y en el Eventhou
 
 ## Lo hecho en Fabric, pantalla a pantalla
 
-Estado a 30 de noviembre de 2026: ontología `Ontology_Bretema` creada, vocabulario importado y las nueve entidades enlazadas con el Lakehouse `Bretema_LH`. Es la variante A (todo en el Lakehouse). La explicación completa de cada pantalla está en [ontologia/README.md](../../ontologia/README.md).
+Estado a 3 de diciembre de 2026: ontología `Ontology_Bretema` creada, vocabulario importado, las nueve entidades enlazadas con el Lakehouse `Bretema_LH` y las doce relaciones configuradas. Es la variante A (todo en el Lakehouse). La explicación completa de cada pantalla está en [ontologia/README.md](../../ontologia/README.md).
 
 | | Paso | Hecho |
 | ---: | --- | :---: |
@@ -24,7 +24,7 @@ Estado a 30 de noviembre de 2026: ontología `Ontology_Bretema` creada, vocabula
 | 2 | Crear la ontología | ✅ |
 | 3 | Importar entidades y relaciones | ✅ |
 | 4 | Enlazar las nueve entidades y definir sus claves | ✅ |
-| 5 | Configurar las doce relaciones | En curso |
+| 5 | Configurar las doce relaciones | ✅ |
 | 6 | Generar el grafo | Pendiente |
 | 7 | Crear el agente de datos y probarlo | Pendiente |
 
@@ -88,7 +88,7 @@ Por último, **Define entity type key**. Con la clave definida, aparece su nombr
 | Alerta | `alertas` | `alerta_id` | 12 |
 | Revision | `revisiones` (vacía hasta la fase 7) | `revision_id` | 7 |
 
-### 5. Configurar las relaciones (en curso)
+### 5. Configurar las relaciones
 
 Clic en la relación en el **Explorer**; el lienzo la resalta y aparece **View Relationship Type details**.
 
@@ -106,7 +106,32 @@ Cada relación se configura en **su propia ficha**. No se cambian el origen ni e
 
 ![El lienzo con trabaja_en entre Gestor y Oficina y el resto de relaciones en su sitio](../../assets/capturas/72-ontologia-lienzo-relaciones.png)
 
-Estado: 1 de 12 configuradas (`trabaja_en`).
+Las doce, con la propiedad que une cada lado (la misma en el origen y en el destino):
+
+| Relación | Origen → Destino | Propiedad |
+| --- | --- | --- |
+| `trabaja_en` | Gestor → Oficina | `oficina_id` |
+| `asignado_a_oficina` | Cliente → Oficina | `oficina_id` |
+| `gestionado_por` | Cliente → Gestor | `gestor_id` |
+| `pertenece_a` | Cuenta → Cliente | `cliente_id` |
+| `vinculada_a` | Tarjeta → Cuenta | `cuenta_id` |
+| `del_titular` | Tarjeta → Cliente | `cliente_id` |
+| `pagada_con` | Transaccion → Tarjeta | `tarjeta_id` |
+| `realizada_en` | Transaccion → Comercio | `comercio_id` |
+| `generada_por` | Alerta → Transaccion | `transaccion_id` |
+| `sobre_tarjeta` | Alerta → Tarjeta | `tarjeta_id` |
+| `afecta_a` | Alerta → Cliente | `cliente_id` |
+| `revisa` | Revision → Alerta | `alerta_id` |
+
+**Comprobación.** Con **Export** se descarga la ontología en un archivo `.rdf`, y [`scripts/comprobar_ontologia.py`](../../scripts/comprobar_ontologia.py) lo compara con el modelo. El 3 de diciembre: nueve entidades y doce relaciones, todo coincide. La exportación está en [`ontologia/exportada/Ontology_Bretema.rdf`](../../ontologia/exportada/Ontology_Bretema.rdf).
+
+```
+RELACIONES
+  OK     trabaja_en           Gestor -> Oficina
+  OK     asignado_a_oficina   Cliente -> Oficina
+  ...
+Todo coincide con el modelo.
+```
 
 ## Resumen de los pasos
 
