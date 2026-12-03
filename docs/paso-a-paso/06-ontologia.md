@@ -141,6 +141,28 @@ Todo coincide con el modelo.
 
 Que las nueve sean aptas confirma que cada una tiene su tabla enlazada y su clave definida.
 
+Las relaciones aparecen al desplegar cada entidad con la flecha **>**. El 3 de diciembre salieron como **Ineligible** y **Not mapped**, sin poder marcarse, aunque sus propiedades de unión estaban elegidas y guardadas:
+
+![Gestor desplegado: trabaja_en y gestionado_por como Ineligible y Not mapped](../../assets/capturas/74-ontologia-grafo-relaciones-no-aptas.png)
+
+Por eso el grafo todavía no se ha materializado: se crearía con los nueve nodos y sin relaciones.
+
+Al pulsar sobre **Ineligible** sale el motivo: **No Datasource**, la relación no tiene un origen de datos configurado.
+
+![El aviso No Datasource al pulsar Ineligible en trabaja_en](../../assets/capturas/75-ontologia-relacion-sin-origen-de-datos.png)
+
+Elegir una propiedad en cada lado no basta para el grafo: cada relación necesita además una tabla propia de la que leer las parejas origen-destino. La solución es encender **Use mapping table** en la ficha de la relación y elegir la tabla de la entidad de origen. Para `trabaja_en`: Gestor con su clave `gestor_id`, la tabla `gestores` y Oficina con `oficina_id`; en los dos desplegables **Match with**, las columnas `gestor_id` y `oficina_id`.
+
+![La ficha de trabaja_en con la tabla de mapeo gestores](../../assets/capturas/76-ontologia-relacion-tabla-de-mapeo.png)
+
+Después de guardar, `trabaja_en` ya sale como **Eligible** en **Configure Graph**, marcada y con su flecha en azul en la vista previa. `gestionado_por`, todavía sin tabla, sigue como **Ineligible**:
+
+![Configure Graph: trabaja_en apta y gestionado_por todavía no](../../assets/capturas/77-ontologia-grafo-relacion-apta.png)
+
+Falta repetirlo en las otras once relaciones. La tabla de cada una está en [ontologia/README.md](../../ontologia/README.md#tabla-de-cada-relación-para-el-grafo).
+
+El grafo es opcional; el agente de datos puede trabajar sobre la ontología sin él.
+
 ## Resumen de los pasos
 
 Los pasos detallados, con las relaciones, las reglas y las instrucciones del agente, están en [ontologia/README.md](../../ontologia/README.md). En resumen:

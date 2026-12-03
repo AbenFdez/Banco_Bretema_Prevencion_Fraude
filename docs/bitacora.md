@@ -16,18 +16,33 @@ Para cada sesión nueva, copia la plantilla del final.
 
 4. Abierto **Manage graph** (**Configure Graph**): el grafo está sin materializar, las nueve entidades salen marcadas y aptas, y la vista previa dibuja los nueve nodos con sus relaciones.
 
+5. En **Configure Graph**, las relaciones no tienen lista propia: aparecen al desplegar cada entidad con la flecha **>**. Las de Gestor (`trabaja_en` y `gestionado_por`) salen como **Ineligible** y **Not mapped**, sin poder marcarse, aunque sus propiedades de unión están elegidas y guardadas. El resumen (**Projection summary**) dibujaba los nueve nodos sin flechas. Pendiente de ver el motivo en el detalle de **Ineligible**.
+
+6. Pulsado **Ineligible** en `trabaja_en`. El motivo: **No Datasource. This relationship does not have a configured data source.** A la relación le falta un origen de datos propio.
+7. Decidido arreglarlo en lugar de seguir sin grafo. Solución en prueba: encender **Use mapping table?** en la ficha de la relación y elegir la tabla de la entidad de origen (`gestores` para `trabaja_en`). Se prueba primero con una relación y, si pasa a **Eligible**, se repite en las otras once.
+8. Configurada `trabaja_en` con **Use mapping table** encendido: Gestor con `gestor_id`, tabla `gestores`, Oficina con `oficina_id`, y las columnas `gestor_id` y `oficina_id` en los dos **Match with**. Guardada.
+9. Comprobado en **Configure Graph**: `trabaja_en` sale como **Eligible**, marcada, con origen «Gestor 2» y con la flecha en azul en la vista previa. `gestionado_por` sigue como **Ineligible**. La solución funciona; faltan las otras once.
+
 **Lo que aprendimos**
+- *Una relación puede estar bien configurada para la ontología y no servir para el grafo.* Con **Use mapping table?** apagado basta elegir una propiedad en cada lado, pero el grafo exige que la relación tenga su propio origen de datos. En la vista previa de **Configure Graph** las flechas se dibujan igual, así que solo se ve al desplegar cada entidad.
+- *El grafo es opcional.* La documentación de Microsoft dice que la ontología funciona sin él y que el agente de la ontología solo lo usa cuando mejora la respuesta. Si las relaciones no llegan a ser aptas, se puede seguir con el agente sin materializarlo.
 - *El estado **Eligible** de Configure Graph es la comprobación que faltaba*: una entidad solo es apta si tiene tabla enlazada y clave. Las nueve lo son.
-- *En la columna **Source**, cada entidad aparece con su nombre y un «2»* (Oficina 2, Gestor 2…). No sabemos todavía qué indica; no afecta al estado.
+- *Con la tabla de mapeo, la propiedad del origen pasa a ser su clave.* Antes las dos fichas tenían la propiedad de unión (`oficina_id` en Gestor y en Oficina). Ahora cada lado lleva su clave y la tabla del centro dice qué gestor va con qué oficina.
+- *En la columna **Source**, cada entidad aparece con su nombre y un «2»* (Oficina 2, Gestor 2…). No sabemos todavía qué indica; no afecta al estado. La relación ya apta muestra el de su entidad de origen (`trabaja_en`: Gestor 2).
 - *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
 
 **Capturas**
+- `assets/capturas/77-ontologia-grafo-relacion-apta.png`: **Configure Graph** con `trabaja_en` ya apta y marcada.
+- `assets/capturas/76-ontologia-relacion-tabla-de-mapeo.png`: la ficha de `trabaja_en` con **Use mapping table** encendido y la tabla `gestores`.
+- `assets/capturas/75-ontologia-relacion-sin-origen-de-datos.png`: el aviso **No Datasource** que sale al pulsar **Ineligible** en `trabaja_en`.
+- `assets/capturas/74-ontologia-grafo-relaciones-no-aptas.png`: Gestor desplegado en **Configure Graph**, con sus dos relaciones como **Ineligible** y **Not mapped**.
 - `assets/capturas/73-ontologia-configurar-grafo.png`: la pantalla **Configure Graph** antes de materializar. En `ontologia/README.md` y en la guía de la fase 6.
 
 **Probado**
 - La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
 
 **Pendiente**
+- [ ] Repetir **Use mapping table** en las otras once relaciones, con la tabla del apartado 6 de `ontologia/README.md`, y comprobar que las doce salen como **Eligible**.
 - [ ] Materializar el grafo desde **Configure Graph** y anotar cuánto tarda.
 - [ ] Crear el agente de datos con la ontología como origen y probar las preguntas, empezando por la de Ponte Alta (23 de 27).
 - [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.

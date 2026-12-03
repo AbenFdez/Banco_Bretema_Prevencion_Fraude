@@ -166,6 +166,8 @@ De vuelta en **Home**, el lienzo tiene que seguir mostrando las doce relaciones 
 ![El lienzo después de configurar trabaja_en: Gestor unido a Oficina y el resto de relaciones en su sitio](../assets/capturas/72-ontologia-lienzo-relaciones.png)
 
 
+Esta es la configuración sencilla, con **Use mapping table** apagado: sirve para la ontología, pero no para el grafo. Si vas a materializar el grafo, configura cada relación con la [tabla del apartado 6](#tabla-de-cada-relación-para-el-grafo).
+
 | Relación | Origen (propiedad) | Destino (propiedad) |
 | --- | --- | --- |
 | `trabaja_en` | Gestor (`oficina_id`) | Oficina (`oficina_id`) |
@@ -229,8 +231,60 @@ El grafo es opcional en la ontología, pero lo necesitan las preguntas que recor
    - **Materialization status:** *Graph not materialized*. El grafo todavía no existe. Al lado, **Schedule a refresh** permite programar su actualización.
    - **Entities:** las nueve entidades, con su casilla marcada y el estado **Eligible** (apta). Una entidad es apta cuando tiene su tabla enlazada y su clave definida. En la variante A están todas en el Lakehouse, así que salen las nueve; en la variante B, Transaccion y Alerta, enlazadas al Eventhouse, no serían aptas.
    - **Preview:** cómo quedará el grafo: un nodo por tipo de entidad y una flecha por relación.
-2. Baja por la página hasta la lista de relaciones, comprueba que están las doce marcadas y aptas, y pulsa el botón de materializar. Con estos datos tarda pocos minutos.
-3. Espera a que el estado pase a **Graph materialized**.
+2. **Las relaciones no tienen lista propia.** Aparecen al desplegar cada entidad con la flecha **>** que hay a la izquierda de su nombre. Cada relación tiene su casilla, su estado y su origen de datos.
+
+   ![Gestor desplegado en Configure Graph: sus relaciones trabaja_en y gestionado_por con el estado Ineligible, el origen Not mapped y la casilla sin poder marcarse](../assets/capturas/74-ontologia-grafo-relaciones-no-aptas.png)
+
+   El 3 de diciembre, las relaciones salieron como **Ineligible** (no apta) y **Not mapped** (sin mapear), con la casilla en gris, aunque en su ficha tenían elegida y guardada la propiedad de cada lado. Con las relaciones sin marcar, el resumen (**Projection summary**) dibuja los nodos sin ninguna flecha: el grafo se crearía solo con las entidades.
+
+   Al pulsar sobre **Ineligible** se abren los detalles de la validación, con el motivo:
+
+   ![El aviso que sale al pulsar Ineligible en trabaja_en: No Datasource, la relación no tiene un origen de datos configurado](../assets/capturas/75-ontologia-relacion-sin-origen-de-datos.png)
+
+   **No Datasource. This relationship does not have a configured data source.** La relación no tiene un origen de datos propio. Elegir una propiedad en cada lado (con **Use mapping table** apagado) sirve para dibujarla y para que la ontología la entienda, pero el grafo pide además una tabla de la que leer las parejas origen-destino. La documentación de Microsoft lo recoge entre los requisitos: las entidades y las relaciones sin enlace a un origen de datos no son aptas para el grafo.
+
+   **Solución (comprobada el 3 de diciembre con `trabaja_en`):** en la ficha de cada relación, encender **Use mapping table** y elegir como tabla la de la entidad de origen, que es la que tiene las dos columnas.
+
+   ![La ficha de trabaja_en con Use mapping table encendido: Gestor con gestor_id, la tabla gestores en el centro y Oficina con oficina_id](../assets/capturas/76-ontologia-relacion-tabla-de-mapeo.png)
+
+   Los pasos, en la ficha de la relación (**View Relationship Type details**):
+
+   1. Enciende **Use mapping table**. No cambies **Origin entity type** ni **Target entity type**.
+   2. A la izquierda, en **Properties** del origen, elige la **clave** de la entidad de origen (`gestor_id` en Gestor). Antes estaba la propiedad de unión (`oficina_id`).
+   3. A la derecha, en **Properties** del destino, deja la clave del destino (`oficina_id` en Oficina).
+   4. En el centro, en **Mapping table**, elige la tabla de la entidad de origen (`gestores`).
+   5. En los dos desplegables **Match with**, elige la columna de esa tabla que corresponde a cada lado: `gestor_id` para Gestor y `oficina_id` para Oficina.
+   6. Pulsa **Save**. Mientras falte algún campo, el botón sigue en gris.
+
+   De vuelta en **Manage graph**, la relación sale como **Eligible**, con la casilla marcada y con origen de datos, y en la vista previa su flecha se pinta en azul:
+
+   ![Configure Graph con Gestor desplegado: trabaja_en ya es Eligible y está marcada; gestionado_por, todavía sin tabla, sigue como Ineligible](../assets/capturas/77-ontologia-grafo-relacion-apta.png)
+
+### Tabla de cada relación para el grafo
+
+En este modelo, la clave ajena está siempre en la tabla de la entidad de origen: `gestores` tiene `gestor_id` y `oficina_id`. Por eso la tabla de cada relación es la de su origen.
+
+| Relación | Tabla (**Mapping table**) | Columna del origen | Columna del destino |
+| --- | --- | --- | --- |
+| `trabaja_en` | `gestores` | Gestor: `gestor_id` | Oficina: `oficina_id` |
+| `asignado_a_oficina` | `clientes` | Cliente: `cliente_id` | Oficina: `oficina_id` |
+| `gestionado_por` | `clientes` | Cliente: `cliente_id` | Gestor: `gestor_id` |
+| `pertenece_a` | `cuentas` | Cuenta: `cuenta_id` | Cliente: `cliente_id` |
+| `vinculada_a` | `tarjetas` | Tarjeta: `tarjeta_id` | Cuenta: `cuenta_id` |
+| `del_titular` | `tarjetas` | Tarjeta: `tarjeta_id` | Cliente: `cliente_id` |
+| `pagada_con` | `transacciones` | Transaccion: `transaccion_id` | Tarjeta: `tarjeta_id` |
+| `realizada_en` | `transacciones` | Transaccion: `transaccion_id` | Comercio: `comercio_id` |
+| `generada_por` | `alertas` | Alerta: `alerta_id` | Transaccion: `transaccion_id` |
+| `sobre_tarjeta` | `alertas` | Alerta: `alerta_id` | Tarjeta: `tarjeta_id` |
+| `afecta_a` | `alertas` | Alerta: `alerta_id` | Cliente: `cliente_id` |
+| `revisa` | `revisiones` | Revision: `revision_id` | Alerta: `alerta_id` |
+
+Las columnas «del origen» y «del destino» son a la vez la propiedad que se elige en cada lado y la columna que se elige en **Match with**. Cuando las doce estén guardadas, en **Configure Graph** tienen que salir todas como **Eligible**.
+
+3. Con las entidades y las relaciones marcadas, pulsa **Continue**. En **Projection summary**, comprueba que la vista previa muestra las flechas y pulsa **Materialize**. Con estos datos debería tardar pocos minutos.
+4. Espera a que el estado pase a **Graph materialized**.
+
+El grafo es opcional: la ontología y su agente funcionan sin él, y el agente solo lo usa cuando mejora la respuesta. Si las relaciones no llegan a ser aptas, se puede seguir con el agente de datos sin materializarlo.
 
 **Después de cada cambio en los datos** (por ejemplo, tras ejecutar el notebook 02) hay que actualizar el grafo: en **Manage graph**, con la opción de actualizar. También se puede programar desde el área de trabajo, en el elemento de grafo: **… › Schedule**. No programes refrescos muy frecuentes: consumen capacidad.
 
