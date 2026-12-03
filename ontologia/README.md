@@ -222,11 +222,17 @@ Las reglas son definiciones en lenguaje natural que se enlazan a entidades y rel
 
 El grafo es opcional en la ontología, pero lo necesitan las preguntas que recorren varias relaciones (cliente → tarjeta → transacción → comercio).
 
-1. **Inicio › Administrar › Graph**. Espera a que termine **Review validation**. Las entidades del Lakehouse deben salir como aptas; Transaccion y Alerta, enlazadas al Eventhouse, salen como no aptas porque el grafo solo admite tablas Delta de Lakehouse o de bases de datos reflejadas. Es lo esperado.
-2. **Select entities**: marca las entidades aptas y sus relaciones, **Continue** y **Materialize**. Con estos datos tarda pocos minutos.
-3. Espera a **Graph materialized** y a que la actualización esté **Complete**.
+1. En **Home**, pulsa **Manage graph**. Se abre **Configure Graph**, con el título *Choose what to project*.
 
-**Después de cada cambio en los datos** (por ejemplo, tras ejecutar el notebook 02) hay que actualizar el grafo: en **Inicio › Administrar › Graph**, icono de actualizar de **Last refresh › Continue**. También se puede programar desde el área de trabajo, en el elemento de grafo: **… › Schedule**. No programes refrescos muy frecuentes: consumen capacidad.
+   ![Pantalla Configure Graph: el grafo sin materializar, las nueve entidades marcadas y aptas, y la vista previa con los nodos y sus relaciones](../assets/capturas/73-ontologia-configurar-grafo.png)
+
+   - **Materialization status:** *Graph not materialized*. El grafo todavía no existe. Al lado, **Schedule a refresh** permite programar su actualización.
+   - **Entities:** las nueve entidades, con su casilla marcada y el estado **Eligible** (apta). Una entidad es apta cuando tiene su tabla enlazada y su clave definida. En la variante A están todas en el Lakehouse, así que salen las nueve; en la variante B, Transaccion y Alerta, enlazadas al Eventhouse, no serían aptas.
+   - **Preview:** cómo quedará el grafo: un nodo por tipo de entidad y una flecha por relación.
+2. Baja por la página hasta la lista de relaciones, comprueba que están las doce marcadas y aptas, y pulsa el botón de materializar. Con estos datos tarda pocos minutos.
+3. Espera a que el estado pase a **Graph materialized**.
+
+**Después de cada cambio en los datos** (por ejemplo, tras ejecutar el notebook 02) hay que actualizar el grafo: en **Manage graph**, con la opción de actualizar. También se puede programar desde el área de trabajo, en el elemento de grafo: **… › Schedule**. No programes refrescos muy frecuentes: consumen capacidad.
 
 ## 7. Agente de datos
 

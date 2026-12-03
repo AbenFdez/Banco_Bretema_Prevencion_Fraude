@@ -14,11 +14,21 @@ Para cada sesión nueva, copia la plantilla del final.
 2. Elegida la propiedad de unión en las otras diez relaciones.
 3. Exportada la ontología y comprobada con `scripts/comprobar_ontologia.py`: nueve entidades con las propiedades de su tabla y doce relaciones con el origen y el destino correctos. «Todo coincide con el modelo».
 
+4. Abierto **Manage graph** (**Configure Graph**): el grafo está sin materializar, las nueve entidades salen marcadas y aptas, y la vista previa dibuja los nueve nodos con sus relaciones.
+
+**Lo que aprendimos**
+- *El estado **Eligible** de Configure Graph es la comprobación que faltaba*: una entidad solo es apta si tiene tabla enlazada y clave. Las nueve lo son.
+- *En la columna **Source**, cada entidad aparece con su nombre y un «2»* (Oficina 2, Gestor 2…). No sabemos todavía qué indica; no afecta al estado.
+- *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
+
+**Capturas**
+- `assets/capturas/73-ontologia-configurar-grafo.png`: la pantalla **Configure Graph** antes de materializar. En `ontologia/README.md` y en la guía de la fase 6.
+
 **Probado**
 - La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
 
 **Pendiente**
-- [ ] Generar el grafo con **Manage graph**.
+- [ ] Materializar el grafo desde **Configure Graph** y anotar cuánto tarda.
 - [ ] Crear el agente de datos con la ontología como origen y probar las preguntas, empezando por la de Ponte Alta (23 de 27).
 - [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.
 

@@ -16,3 +16,6 @@ derby.log
 
 # Salidas del simulador
 transacciones_tiempo_real.jsonl
+
+# Archivos de cambios que se aplican con git am: no forman parte del proyecto
+*.patch

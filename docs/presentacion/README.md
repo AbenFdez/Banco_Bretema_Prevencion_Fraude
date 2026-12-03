@@ -98,6 +98,7 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `70-ontologia-relacion-trabaja-en.png` | Ficha de la relación `trabaja_en`, antes de elegir las propiedades | Sin diapositiva todavía | ✅ |
 | `71-ontologia-relacion-configurada.png` | Relación `trabaja_en` configurada: `oficina_id` en los dos lados | Sin diapositiva todavía | ✅ |
 | `72-ontologia-lienzo-relaciones.png` | Lienzo con `trabaja_en` entre Gestor y Oficina y el resto de relaciones | Sin diapositiva todavía | ✅ |
+| `73-ontologia-configurar-grafo.png` | **Configure Graph**: nueve entidades aptas y la vista previa del grafo | Sin diapositiva todavía | ✅ |
 | `01-eventstream-vista-previa.png` | Eventstream `Bretema_ES` con la vista previa de datos | 17 | Pendiente |
 | `02-kql-rafagas.png` | Consultas B5 y B6 con una ráfaga | 21 (opcional, sin hueco) | Pendiente |
 | `03-panel-fraude-en-directo.png` | Real-Time Dashboard con una ráfaga recién detectada | 23 | Pendiente |

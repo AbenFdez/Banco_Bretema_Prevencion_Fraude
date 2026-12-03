@@ -25,7 +25,7 @@ Estado a 3 de diciembre de 2026: ontología `Ontology_Bretema` creada, vocabular
 | 3 | Importar entidades y relaciones | ✅ |
 | 4 | Enlazar las nueve entidades y definir sus claves | ✅ |
 | 5 | Configurar las doce relaciones | ✅ |
-| 6 | Generar el grafo | Pendiente |
+| 6 | Generar el grafo | En curso |
 | 7 | Crear el agente de datos y probarlo | Pendiente |
 
 ### 1. Activar el ajuste del inquilino
@@ -132,6 +132,14 @@ RELACIONES
   ...
 Todo coincide con el modelo.
 ```
+
+### 6. Generar el grafo (en curso)
+
+**Home › Manage graph** abre **Configure Graph**. Las nueve entidades salen marcadas y aptas (**Eligible**), y la vista previa dibuja el grafo que se va a crear.
+
+![Configure Graph: nueve entidades aptas y la vista previa del grafo](../../assets/capturas/73-ontologia-configurar-grafo.png)
+
+Que las nueve sean aptas confirma que cada una tiene su tabla enlazada y su clave definida.
 
 ## Resumen de los pasos
 
