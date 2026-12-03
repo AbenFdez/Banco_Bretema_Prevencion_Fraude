@@ -45,6 +45,24 @@ Necesitas Node.js LTS (v20, v22 o v24), el tenant con **Fabric Apps (preview)** 
 
    Hazlo antes que nada: mientras falten esos dos valores, cualquier comando de `rayfin` (incluso `--help`) se detiene con un aviso de variable no definida.
 
+   Tres detalles que ahorran tiempo:
+
+   - Abre el Lakehouse en la vista **Lakehouse**, no en la de **SQL analytics endpoint**: en esta última la dirección lleva `/sqlanalyticsendpoints/` y otro identificador, que no es el que hace falta.
+   - VS Code no encuentra `rayfin/.env` con Cmd+P porque Git lo ignora. Ábrelo desde el panel de archivos o rellénalo desde la terminal:
+
+     ```bash
+     printf 'BRETEMA_WORKSPACE_ID=<área de trabajo>\nBRETEMA_LAKEHOUSE_ID=<lakehouse>\n' > rayfin/.env
+     cat rayfin/.env
+     ```
+
+   - Para confirmar el identificador, después de `npx rayfin login`:
+
+     ```bash
+     npx rayfin connector search "Bretema" --workspace-id "$(grep BRETEMA_WORKSPACE_ID rayfin/.env | cut -d= -f2)" --type fabric-sqlanalytics --json
+     ```
+
+     Tiene que devolver `Bretema_LH` con `"itemType":"Lakehouse"` y el mismo `itemId` que has puesto.
+
 3. **Inicia sesión y despliega** en tu área de trabajo:
 
    ```bash
@@ -55,7 +73,7 @@ Necesitas Node.js LTS (v20, v22 o v24), el tenant con **Fabric Apps (preview)** 
 
    `rayfin up` compila la app, crea el elemento Fabric App y su SQL database, aplica el esquema de `RevisionAlerta`, configura el conector y publica la web. Al terminar muestra la URL. Para ver antes qué va a hacer, usa `npx rayfin up --dry-run`.
 
-4. **Ábrela** desde el área de trabajo o desde la URL. La primera vez pide iniciar sesión con tu cuenta de Microsoft.
+4. **Ábrela** desde el área de trabajo `Bretema`: la app se ejecuta dentro del portal de Fabric (`embedded.only: true` en `rayfin.yml`) y usa la sesión que ya tienes abierta.
 
 5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app).
 
@@ -86,7 +104,9 @@ Si trabajas con un agente de código (GitHub Copilot, Claude Code…), `AGENTS.m
 
 | Síntoma | Qué revisar |
 | --- | --- |
-| `rayfin up` falla por `BRETEMA_WORKSPACE_ID` | Falta `rayfin/.env` o algún identificador está vacío. |
+| `rayfin up` falla por `BRETEMA_WORKSPACE_ID` | Falta `rayfin/.env` o algún identificador está vacío. `cat rayfin/.env` tiene que mostrar los dos valores detrás del `=`. |
+| `404 Not Found … this Fabric capacity … is currently not available` | Comprueba en Azure que la capacidad está activa y repite el comando. En la F2 de la demo falló una vez y al reintentar pasó. |
+| `403 Forbidden … requires your Fabric Apps to run embedded in the Fabric portal` | El inquilino solo admite apps dentro del portal. `rayfin.yml` tiene que llevar `staticHosting.embedded.only: true` y `assetAccess: protected` (así viene en este repositorio). |
 | 401 o 403 al desplegar | Vuelve a ejecutar `npx rayfin login` y repite `npx rayfin up`. |
 | La consola dice que no puede cargar los datos | Quien desplegó la app no tiene acceso de lectura al Lakehouse, o el notebook 01 no ha creado `app_alertas`. |
 | La app no aparece como tipo de elemento | El ajuste **Fabric Apps (preview)** no está activo o tu región no lo admite. |

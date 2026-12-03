@@ -316,6 +316,21 @@ El grafo es opcional: la ontología y su agente funcionan sin él, y el agente s
 
 **Después de cada cambio en los datos** (por ejemplo, tras ejecutar el notebook 02) hay que actualizar el grafo: en **Manage graph**, con la opción de actualizar. También se puede programar desde el área de trabajo, en el elemento de grafo: **… › Schedule**. No programes refrescos muy frecuentes: consumen capacidad.
 
+### Elementos que Fabric crea solos
+
+Al crear la ontología, Fabric añade al área de trabajo elementos que nadie ha creado a mano. Llevan el nombre de la ontología, un sufijo y un identificador:
+
+| Elemento | Nombre | Qué es |
+| --- | --- | --- |
+| Grafo | `Ontology_Bretema_graph_…` | El grafo que se materializa desde **Manage graph**. |
+| Eventhouse | `Ontology_Bretema_eh_…` | Un Eventhouse acompañante, con una base de datos KQL del mismo nombre. |
+
+![El Eventhouse que Fabric crea junto a la ontología: vacío, con su base de datos KQL y, en Related elements, la ontología y el Lakehouse](../assets/capturas/85-ontologia-eventhouse-automatico.png)
+
+El 3 de diciembre, ese Eventhouse estaba vacío (0 B, sin ninguna ingesta) y en **Related elements** aparecía ligado a `Ontology_Bretema` y a `Bretema_LH`. La documentación de Microsoft no explica para qué lo usa la ontología. No es `Bretema_EH`, el Eventhouse de la demo. **No hay que borrarlo ni cargar datos en él:** está ligado a la ontología.
+
+En la captura se ha tapado el identificador del nombre.
+
 ## 7. Agente de datos
 
 1. **Nuevo elemento › Data agent**, con el nombre `AG_Bretema`.

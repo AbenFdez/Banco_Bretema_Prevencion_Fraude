@@ -28,7 +28,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
-| 7 | **Fabric App**: consola de alertas | ⏳ Pendiente | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
+| 7 | **Fabric App**: consola de alertas | 🔧 En curso: app preparada y sesión iniciada; el primer despliegue falló porque el inquilino exige apps dentro del portal (corregido en `rayfin.yml`). Falta desplegar | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.
 

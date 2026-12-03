@@ -177,6 +177,10 @@ Unos tres minutos después, el grafo está creado y cargado. Es un elemento prop
 
 ![El grafo materializado: nueve nodos y doce aristas](../../assets/capturas/84-grafo-materializado.png)
 
+**Un aviso sobre el área de trabajo.** Además del grafo (`Ontology_Bretema_graph_…`), Fabric ha creado solo un Eventhouse (`Ontology_Bretema_eh_…`) con su base de datos KQL. Está vacío y ligado a la ontología; no es `Bretema_EH` y no hay que tocarlo.
+
+![El Eventhouse que Fabric crea junto a la ontología, vacío](../../assets/capturas/85-ontologia-eventhouse-automatico.png)
+
 ### 7. Crear el agente de datos y probarlo
 
 **New item › Data agent**, con el nombre `AG_Bretema`. Fuente: `Ontology_Bretema`. Instrucciones: las de [ontologia/README.md](../../ontologia/README.md#7-agente-de-datos), pegadas tal cual.

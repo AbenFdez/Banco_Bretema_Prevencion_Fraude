@@ -29,7 +29,21 @@ Para cada sesión nueva, copia la plantilla del final.
 14. Probadas las dos primeras preguntas del guion. La primera, correcta a la primera. La segunda acierta el comercio (Gasolineira Ponte Alta) y da la cifra en transacciones (32) en lugar de en tarjetas (23 de 27).
 15. Confirmado el grafo: el elemento de grafo de la ontología muestra **Nodes (9)**, **Edges (12)** y *Data load completed at 03/12/2026, 18:01:16*. Tardó unos tres minutos desde el resumen (17:58).
 
+**Fase 7, primeros pasos de la Fabric App**
+
+16. En la carpeta `app`: Node.js v24.16.0 y `npm install` sin errores (690 paquetes; avisa de 12 vulnerabilidades en dependencias de la plantilla, sin tocar).
+17. Creado `rayfin/.env` con los dos identificadores. Costó: primero se copió el del punto de conexión SQL en lugar del del Lakehouse, y después el archivo quedó con las dos líneas vacías, con lo que cualquier comando de `rayfin` se paraba con «Environment variable 'BRETEMA_WORKSPACE_ID' … is not defined».
+18. `npx rayfin login` correcto. `npx rayfin connector search` confirma `Bretema_LH` como tipo Lakehouse, con el mismo identificador de `.env`, `addEligible: true` y rol Admin.
+19. `npx rayfin up --dry-run` correcto: área de trabajo `Bretema`, elemento «Consola de alertas», autenticación y datos, conector `bretema` y web.
+20. `npx rayfin up`, primer intento: `404 Not Found`, la capacidad «is currently not available». Segundo y tercer intento, sin cambiar nada: ese error ya no sale y aparece otro, `403 Forbidden`, «Your tenant administrator requires your Fabric Apps to run embedded in the Fabric portal».
+21. Cambiado `app/rayfin/rayfin.yml` a `embedded.only: true`. Pendiente de repetir el despliegue.
+
 **Lo que aprendimos**
+- *El inquilino, por defecto, solo admite Fabric Apps dentro del portal.* La plantilla venía con `embedded.only: false` y Fabric la rechaza con un 403. El propio mensaje dice el arreglo.
+- *El error de capacidad «not available» fue pasajero.* Antes de buscar causas, repetir el comando.
+- *La dirección del Lakehouse cambia según la vista.* En la vista SQL lleva `/sqlanalyticsendpoints/` y otro identificador. El bueno es el de `/lakehouses/`; `rayfin connector search` lo confirma.
+- *VS Code no encuentra con Cmd+P los archivos que Git ignora*, como `rayfin/.env`.
+- *La ontología trae compañía.* En el área de trabajo aparecen dos elementos que nadie creó a mano: el grafo (`Ontology_Bretema_graph_…`) y un Eventhouse (`Ontology_Bretema_eh_…`) con su base de datos KQL, vacío (0 B) y ligado a la ontología y al Lakehouse. La documentación no explica para qué sirve el Eventhouse. No se toca. En la formación preguntarán por él.
 - *El agente responde sobre la ontología aunque el explorador diga «No tables selected yet».* Ese aviso está pensado para lakehouses y almacenes.
 - *El agente elige qué contar.* A «¿en qué comercio coincidieron más?» respondió con operaciones, no con tarjetas. El dato es correcto, pero para el «23 de 27» hay que pedir tarjetas distintas. Añadida la pregunta de repuesto al guion.
 - *Una relación puede estar bien configurada para la ontología y no servir para el grafo.* Con **Use mapping table?** apagado basta elegir una propiedad en cada lado, pero el grafo exige que la relación tenga su propio origen de datos. En la vista previa de **Configure Graph** las flechas se dibujan igual, así que solo se ve al desplegar cada entidad.
@@ -43,6 +57,7 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
 
 **Capturas**
+- `assets/capturas/85-ontologia-eventhouse-automatico.png`: el Eventhouse que Fabric crea junto a la ontología, con el identificador tapado.
 - `assets/capturas/84-grafo-materializado.png`: el grafo cargado, con nueve nodos y doce aristas.
 - `assets/capturas/83-agente-pregunta-ponte-alta.png`: el agente encuentra la Gasolineira Ponte Alta.
 - `assets/capturas/82-agente-pregunta-alertas-abiertas.png`: 53 alertas abiertas y las oficinas con más.
@@ -64,7 +79,8 @@ Para cada sesión nueva, copia la plantilla del final.
 **Pendiente**
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27) y el resto de las preguntas del guion.
 - [ ] Llevar la captura de la respuesta a la diapositiva 30.
-- [ ] Fase 7: desplegar la Fabric App.
+- [ ] Fase 7: repetir `npx rayfin up` con la app en modo embebido y abrir la consola desde el área de trabajo.
+- [ ] Revisar las 12 vulnerabilidades que señala `npm install` en las dependencias de la plantilla.
 - [ ] Captura del lienzo y de la ficha de Alerta con las relaciones corregidas.
 
 ## 30 de noviembre de 2026 · Fase 6: la ontología

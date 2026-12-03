@@ -14,6 +14,24 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 2. En el Lakehouse, crea un **acceso directo** a la tabla `RevisionAlertas` de la SQL database de la app e importa `notebooks/02_sincronizar_revisiones.ipynb`.
 3. Registra unas decisiones en la consola, ejecuta el notebook 02 y actualiza el grafo de la ontología: el agente ya las ve.
 
+## Lo hecho hasta ahora (3 de diciembre)
+
+| Paso | Estado |
+| --- | --- |
+| Node.js v24 y `npm install` (690 paquetes) | ✅ |
+| `rayfin/.env` con los dos identificadores | ✅ |
+| `npx rayfin login` | ✅ |
+| Comprobar el Lakehouse con `rayfin connector search` | ✅ `Bretema_LH`, tipo Lakehouse, con permiso para conectarlo |
+| Ensayo con `rayfin up --dry-run` | ✅ |
+| `rayfin up` | En curso: dos errores, el segundo con solución |
+
+Los dos errores del primer despliegue:
+
+1. **`404 Not Found`: la capacidad «is currently not available».** Salió en el primer intento y no en el segundo, sin tocar nada. La capacidad F2 estaba en uso.
+2. **`403 Forbidden`: «Your tenant administrator requires your Fabric Apps to run embedded in the Fabric portal».** El inquilino solo admite apps que se abren dentro del portal de Fabric. Solución: `staticHosting.embedded.only: true` en `app/rayfin/rayfin.yml`, con `assetAccess: protected`. El repositorio ya lo trae así.
+
+Además, en el primer despliegue Rayfin reescribe `rayfin/.env` con otro formato y guarda una copia en `rayfin/.env.bak`. Git ignora los dos archivos.
+
 ## Qué apuntar en la bitácora
 
 - Salida de `npx rayfin up` y la URL de la app.
