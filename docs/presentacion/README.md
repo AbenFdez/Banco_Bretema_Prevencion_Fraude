@@ -106,6 +106,7 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `78-ontologia-grafo-once-de-doce.png` | **Configure Graph** con once relaciones aptas y una pendiente (flecha gris) | Sin diapositiva todavía | ✅ |
 | `79-ontologia-grafo-doce-relaciones-aptas.png` | **Configure Graph** con las doce relaciones aptas | Sin diapositiva todavía | ✅ |
 | `80-ontologia-grafo-resumen-proyeccion.png` | **Projection summary** con las doce relaciones | Sin diapositiva todavía | ✅ |
+| `84-grafo-materializado.png` | El grafo materializado: nueve nodos y doce aristas | Sin diapositiva todavía | ✅ |
 | `81-agente-instrucciones.png` | `AG_Bretema` con la ontología y las instrucciones | Sin diapositiva todavía | ✅ |
 | `82-agente-pregunta-alertas-abiertas.png` | Respuesta a la pregunta 1: 53 alertas abiertas | Sin diapositiva todavía | ✅ |
 | `83-agente-pregunta-ponte-alta.png` | Respuesta a la pregunta 2: Gasolineira Ponte Alta (32 transacciones) | Candidata a la 30, a falta de la respuesta con 23 de 27 | ✅ |

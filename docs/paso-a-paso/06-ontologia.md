@@ -25,7 +25,7 @@ Estado a 3 de diciembre de 2026: ontología `Ontology_Bretema` creada, vocabular
 | 3 | Importar entidades y relaciones | ✅ |
 | 4 | Enlazar las nueve entidades y definir sus claves | ✅ |
 | 5 | Configurar las doce relaciones | ✅ |
-| 6 | Generar el grafo | Doce relaciones aptas; materialización lanzada, falta confirmar el estado |
+| 6 | Generar el grafo | ✅ 9 nodos y 12 aristas |
 | 7 | Crear el agente de datos y probarlo | ✅ Creado; dos preguntas probadas |
 
 ### 1. Activar el ajuste del inquilino
@@ -173,7 +173,9 @@ Con **Continue** se pasa al resumen (**Projection summary**), ya con los nueve n
 
 ![Projection summary con las nueve entidades y las doce relaciones](../../assets/capturas/80-ontologia-grafo-resumen-proyeccion.png)
 
-Falta confirmar que el estado pasa a **Graph materialized** y cuánto tarda.
+Unos tres minutos después, el grafo está creado y cargado. Es un elemento propio del área de trabajo; al abrirlo muestra **Nodes (9)**, **Edges (12)** y el aviso de que la carga de datos ha terminado (18:01:16 del 3 de diciembre):
+
+![El grafo materializado: nueve nodos y doce aristas](../../assets/capturas/84-grafo-materializado.png)
 
 ### 7. Crear el agente de datos y probarlo
 

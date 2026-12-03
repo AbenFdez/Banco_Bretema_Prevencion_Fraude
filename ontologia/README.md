@@ -301,8 +301,16 @@ Tres detalles de esta lista:
 
    ![Projection summary: las nueve entidades y sus relaciones, todas aptas, y el grafo con todas las flechas](../assets/capturas/80-ontologia-grafo-resumen-proyeccion.png)
 
-   En este resumen las casillas ya no se pueden cambiar. El 3 de diciembre, la pantalla mostraba abajo los botones **Done** (en gris) y **Back**. *Pendiente de confirmar el estado final, **Graph materialized**, y cuánto tarda.*
-4. Espera a que el estado pase a **Graph materialized**.
+   En este resumen las casillas ya no se pueden cambiar. Mientras el grafo se crea, la pantalla muestra abajo los botones **Done** (en gris) y **Back**.
+4. Espera a que termine. El grafo es un elemento propio del área de trabajo, con el nombre de la ontología seguido de `_graph_` y un identificador. Al abrirlo, el aviso verde confirma la carga:
+
+   ![El elemento de grafo ya cargado: nueve nodos, doce aristas y el aviso de que la carga de datos ha terminado](../assets/capturas/84-grafo-materializado.png)
+
+   - **Data load completed** y *The graph is successfully backed by the ontology*: el grafo está creado a partir de la ontología y con los datos cargados.
+   - **Components:** **Nodes (9)** y **Edges (12)**, las nueve entidades y las doce relaciones.
+   - **Manage in Ontology** vuelve a la ontología; **Query** permite consultar el grafo; **Load data** vuelve a cargar los datos.
+
+   El 3 de diciembre tardó unos tres minutos: el resumen se revisó a las 17:58 y la carga terminó a las 18:01:16.
 
 El grafo es opcional: la ontología y su agente funcionan sin él, y el agente solo lo usa cuando mejora la respuesta. Si las relaciones no llegan a ser aptas, se puede seguir con el agente de datos sin materializarlo.
 

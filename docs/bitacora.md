@@ -24,9 +24,10 @@ Para cada sesión nueva, copia la plantilla del final.
 9. Comprobado en **Configure Graph**: `trabaja_en` sale como **Eligible**, marcada, con origen «Gestor 2» y con la flecha en azul en la vista previa. `gestionado_por` sigue como **Ineligible**. La solución funciona; faltan las otras once.
 10. Repetido en las otras once relaciones. Dos tropiezos: en `revisa` se eligió la tabla `alertas` y el desplegable **Match with** no ofrecía `revision_id` (la tabla correcta es `revisiones`); y `asignado_a_oficina` quedó como Cliente → Gestor, detectado con la exportación y `scripts/comprobar_ontologia.py`, y devuelto a Cliente → Oficina.
 11. Comprobado en **Configure Graph**: primero once de doce (faltaba `gestionado_por`, la única flecha gris de la vista previa) y después las doce como **Eligible**, marcadas y con todas las flechas en azul. La exportación vuelve a dar «Todo coincide con el modelo». El grafo queda listo para materializar.
-12. Pulsado **Continue**: el resumen (**Projection summary**) muestra los nueve nodos con todas sus flechas. La pantalla enseña abajo **Done** en gris y **Back**. Falta confirmar el estado **Graph materialized**.
+12. Pulsado **Continue**: el resumen (**Projection summary**) muestra los nueve nodos con todas sus flechas. La pantalla enseña abajo **Done** en gris y **Back** mientras el grafo se crea.
 13. Creado el agente de datos **`AG_Bretema`** en el área de trabajo `Bretema`, con `Ontology_Bretema` como fuente y las instrucciones de `ontologia/README.md`.
 14. Probadas las dos primeras preguntas del guion. La primera, correcta a la primera. La segunda acierta el comercio (Gasolineira Ponte Alta) y da la cifra en transacciones (32) en lugar de en tarjetas (23 de 27).
+15. Confirmado el grafo: el elemento de grafo de la ontología muestra **Nodes (9)**, **Edges (12)** y *Data load completed at 03/12/2026, 18:01:16*. Tardó unos tres minutos desde el resumen (17:58).
 
 **Lo que aprendimos**
 - *El agente responde sobre la ontología aunque el explorador diga «No tables selected yet».* Ese aviso está pensado para lakehouses y almacenes.
@@ -42,6 +43,7 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Los archivos de cambios se colaron dentro de la carpeta del repositorio* y `git status` los listaba como archivos sin seguimiento. Añadido `*.patch` a `.gitignore`.
 
 **Capturas**
+- `assets/capturas/84-grafo-materializado.png`: el grafo cargado, con nueve nodos y doce aristas.
 - `assets/capturas/83-agente-pregunta-ponte-alta.png`: el agente encuentra la Gasolineira Ponte Alta.
 - `assets/capturas/82-agente-pregunta-alertas-abiertas.png`: 53 alertas abiertas y las oficinas con más.
 - `assets/capturas/81-agente-instrucciones.png`: `AG_Bretema` con la ontología como fuente y las instrucciones.
@@ -60,7 +62,6 @@ Para cada sesión nueva, copia la plantilla del final.
 - La exportación del 3 de diciembre, guardada en `ontologia/exportada/Ontology_Bretema.rdf`, pasa el comprobador sin diferencias. El archivo no incluye las propiedades de unión, las claves ni los enlaces con las tablas: eso lo validará el grafo.
 
 **Pendiente**
-- [ ] Confirmar en **Manage graph** el estado **Graph materialized** y anotar cuánto tardó.
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27) y el resto de las preguntas del guion.
 - [ ] Llevar la captura de la respuesta a la diapositiva 30.
 - [ ] Fase 7: desplegar la Fabric App.
