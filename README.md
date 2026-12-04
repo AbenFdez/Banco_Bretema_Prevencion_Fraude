@@ -28,7 +28,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
-| 7 | **Fabric App**: consola de alertas | 🔧 En curso: app preparada y sesión iniciada; el primer despliegue falló porque el inquilino exige apps dentro del portal (corregido en `rayfin.yml`). Falta desplegar | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
+| 7 | **Fabric App**: consola de alertas | 🔧 En curso: **consola desplegada y funcionando** dentro de Fabric; lee las 53 alertas abiertas del Lakehouse. Falta registrar una decisión y llevarla de vuelta al Lakehouse | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.
 
@@ -38,7 +38,7 @@ Lo que ya está comprobado en Fabric:
 - Las seis tablas del Eventhouse, con filas y tipos verificados.
 - La cifra central de la historia: **23 de las 27 tarjetas con fraude confirmado pasaron por la Gasolineira Ponte Alta (85,2 %)**, con 93 tarjetas expuestas y el pico de 17 compras de riesgo del 7 de noviembre.
 
-## Lo último: la ontología y el agente, en Fabric (3 de diciembre)
+## Lo último: la ontología, el agente y la Fabric App (3 de diciembre)
 
 ![La ontología Ontology_Bretema en Microsoft Fabric: nueve tipos de entidad y doce relaciones](assets/capturas/61-ontologia-importada.png)
 
@@ -53,7 +53,11 @@ Hecho y documentado con capturas, pantalla a pantalla, en la **[guía de la fase
 
 ![El agente AG_Bretema responde que el comercio donde más coincidieron las tarjetas con fraude es la Gasolineira Ponte Alta](assets/capturas/83-agente-pregunta-ponte-alta.png)
 
-Siguiente: desplegar la Fabric App. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+7. Desplegar la Fabric App, la **consola de alertas**, que lee las alertas del Lakehouse ([guía de la fase 7](docs/paso-a-paso/07-fabric-app.md), con los seis errores del despliegue y su solución).
+
+![La consola de alertas dentro de Fabric: 53 alertas pendientes y el detalle de una ráfaga de operaciones](assets/capturas/87-app-consola-de-alertas.png)
+
+Siguiente: registrar una decisión en la consola y llevarla de vuelta al Lakehouse y al agente. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 
