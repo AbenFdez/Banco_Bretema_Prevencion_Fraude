@@ -6,6 +6,43 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
+## 4 de diciembre de 2026 · Fase 7: la primera decisión en la consola
+
+**Hecho, en orden**
+
+1. Reanudada la capacidad en Azure.
+2. Buscada la consola en el área de trabajo. Costó dos intentos: hay cuatro elementos relacionados y tres se llaman igual. Primero se abrió el punto de conexión SQL de la app (el día anterior, la SQL database). El panel de navegación de **Workspaces** aclara la estructura: la app arriba y, colgando de ella, la SQL database, su punto de conexión SQL y la API `Consola_de_alertas_gql`.
+3. Abierta la consola: 53 alertas pendientes, como el día anterior.
+4. Rellenado el formulario de decisión de `AL-00906`: **Fraude confirmado**, bloqueo de la tarjeta `**** 9588` y un comentario.
+5. Primer intento de guardar, a las 20:20: *Network error: Load failed*. La decisión no se guardó.
+6. Segundo intento, a las 20:24: guardada. La consola muestra «Decisión registrada · AL-00906: fraude confirmado, con bloqueo de tarjeta», la alerta sale de la cola y aparece en **Decididas en la consola**, una sola vez.
+
+**Lo que aprendimos**
+- *Con la capacidad recién reanudada, la consola lee antes de poder escribir.* La lectura del Lakehouse funcionaba y la primera escritura en la SQL database de la app falló con un error de red. Minutos después, sin cambiar nada, funcionó. No hemos comprobado la causa exacta; lo que sí sabemos es que conviene reanudar la capacidad con margen antes de una demo y abrir la consola un rato antes.
+- *En Fabric, la app y sus elementos hijos comparten nombre.* Para abrir la consola hay que elegir el elemento padre. Si se abre un explorador de tablas, es la base de datos o su punto de conexión SQL.
+- *La consola no toca el Lakehouse.* Lee las alertas de `app_alertas` y guarda las decisiones en su propia tabla, `dbo.RevisionAlertas`. Una alerta deja de estar pendiente porque tiene una decisión en la consola, no porque cambie su estado en el Lakehouse.
+
+**Probado**
+- *Indicadores después de la decisión*: 52 pendientes, 13 de prioridad alta, 1 decidida hoy (1 con fraude confirmado) y 20.386,98 € en revisión. Cuadra: 20.559,89 € menos los 172,91 € de la operación de `AL-00906`. Los filtros pasan a 13 altas, 14 medias y 25 bajas.
+- *Decididas en la consola*: una fila, 04 dic 2026 a las 20:24, `AL-00906`, Javier Rivas Carreira, fraude confirmado con bloqueo de tarjeta solicitado, el comentario y el usuario de la sesión como analista.
+
+**Capturas**
+- `assets/capturas/88-app-elementos-en-el-area-de-trabajo.png`: la app y sus elementos hijos en el panel de navegación (identificadores de los elementos de la ontología tapados).
+- `assets/capturas/89-app-decision-formulario.png`: el formulario de decisión relleno.
+- `assets/capturas/90-app-decision-error-de-red.png`: el error de red del primer intento.
+- `assets/capturas/91-app-siguiente-alerta.png`: la siguiente alerta de la cola, con el formulario vacío.
+- `assets/capturas/92-app-decision-registrada.png`: la consola tras guardar, con el aviso de decisión registrada (correo tapado).
+- `assets/capturas/93-app-decididas-en-la-consola.png`: la pestaña **Decididas en la consola** (correo tapado en la cabecera y en la columna del analista).
+
+**Pendiente**
+- [ ] Fase 7: acceso directo a `RevisionAlertas` en el Lakehouse y notebook 02, para que el agente vea las decisiones.
+- [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
+- [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).
+- [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID`.
+- [ ] Fases 3, 4 y 5, y la variante B de la ontología.
+
+---
+
 ## 3 de diciembre de 2026 · Fases 6 y 7: relaciones, grafo, agente y Fabric App
 
 **Hecho, en orden**

@@ -14,7 +14,7 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 2. En el Lakehouse, crea un **acceso directo** a la tabla `RevisionAlertas` de la SQL database de la app e importa `notebooks/02_sincronizar_revisiones.ipynb`.
 3. Registra unas decisiones en la consola, ejecuta el notebook 02 y actualiza el grafo de la ontología: el agente ya las ve.
 
-## Lo hecho hasta ahora (3 de diciembre)
+## Lo hecho hasta ahora (3 y 4 de diciembre)
 
 | Paso | Estado |
 | --- | --- |
@@ -24,12 +24,23 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 | Ensayo con `rayfin up --dry-run` | ✅ |
 | `rayfin up` | ✅ `runtime`, `data`, `connectors` y `staticHosting` en *success* |
 | Abrir la consola desde el área de trabajo | ✅ Lee las 53 alertas abiertas del Lakehouse |
-| Registrar una decisión en la consola | Pendiente |
+| Registrar una decisión en la consola | ✅ `AL-00906`, fraude confirmado con bloqueo de tarjeta |
 | Acceso directo a `RevisionAlertas` y notebook 02 | Pendiente |
 
 ### La consola, en marcha
 
-En el área de trabajo `Bretema`, el despliegue deja varios elementos con el mismo nombre, «Consola de alertas». La consola es el de tipo **App**; se abre dentro del portal de Fabric, con la sesión que ya está iniciada.
+En el área de trabajo `Bretema`, el despliegue deja varios elementos con el mismo nombre, «Consola de alertas», y es fácil abrir el que no es. El panel de navegación de Fabric (**Workspaces**, con el área de trabajo desplegada) enseña cómo se organizan:
+
+![El panel de navegación del área de trabajo Bretema: la app Consola de alertas con sus tres elementos hijos](../../assets/capturas/88-app-elementos-en-el-area-de-trabajo.png)
+
+- **Consola de alertas**, el elemento de arriba, del que cuelgan los demás: es la app. **Este es el que hay que abrir.**
+- **Consola de alertas** con el icono de SQL: la base de datos de la app.
+- **Consola de alertas** con el icono de casa: el punto de conexión SQL de análisis de esa base de datos. Si al abrirlo ves un explorador con *Schemas* y el botón **New SQL query**, estás aquí.
+- **`Consola_de_alertas_gql`**: la API de GraphQL de la app.
+
+En la misma captura se ve lo que cuelga de la ontología: el Eventhouse y su base de datos KQL, y el grafo. Sus identificadores están tapados.
+
+La app se abre dentro del portal de Fabric, con la sesión que ya está iniciada. Arriba a la derecha tiene los botones **Open**, **Refresh**, **Manage app** y **Share**.
 
 ![La consola de alertas dentro de Fabric: 53 alertas pendientes, 14 de prioridad alta, el detalle de una ráfaga de operaciones y los últimos movimientos de la tarjeta](../../assets/capturas/87-app-consola-de-alertas.png)
 
@@ -46,6 +57,34 @@ Los otros elementos con ese nombre son la **SQL database** de la app y su punto 
 
 ![La SQL database de la app, con la tabla RevisionAlertas y el aviso de que es un elemento hijo de una Fabric App](../../assets/capturas/86-app-base-de-datos.png)
 
+### La primera decisión
+
+El 4 de diciembre se registró la primera decisión, sobre la alerta más urgente de la cola: `AL-00906`, una ráfaga de tres compras online en 23 minutos.
+
+El formulario está al final del detalle de la alerta, debajo de los movimientos de la tarjeta. Tiene tres opciones (**Fraude confirmado**, **Falso positivo** y **Escalada al gestor**), una casilla para pedir el bloqueo de la tarjeta y un comentario opcional:
+
+![El formulario de decisión relleno: fraude confirmado, bloqueo de la tarjeta y un comentario](../../assets/capturas/89-app-decision-formulario.png)
+
+Al pulsar **Registrar decisión**, la consola confirma arriba a la derecha («Decisión registrada · AL-00906: fraude confirmado, con bloqueo de tarjeta»), quita la alerta de la cola y pasa a la siguiente. Los indicadores cambian en el momento: 52 pendientes, 13 de prioridad alta, 1 decidida hoy y 20.386,98 € en revisión, que son los 20.559,89 € de antes menos los 172,91 € de la operación decidida.
+
+![La consola después de registrar la decisión: 52 pendientes, 1 decidida hoy y la siguiente alerta de la cola](../../assets/capturas/92-app-decision-registrada.png)
+
+La siguiente alerta, `AL-00898`, aparece con el formulario en blanco, lista para decidir:
+
+![La siguiente alerta de la cola, con el formulario de decisión vacío](../../assets/capturas/91-app-siguiente-alerta.png)
+
+La pestaña **Decididas en la consola** lista lo decidido: cuándo, qué alerta, el cliente, la decisión, el comentario y quién la tomó. La app guarda el usuario de la sesión como analista; en la captura, el correo está tapado.
+
+![La pestaña Decididas en la consola con la decisión sobre AL-00906](../../assets/capturas/93-app-decididas-en-la-consola.png)
+
+Esa fila es un registro de la tabla `dbo.RevisionAlertas` de la SQL database de la app. La consola no cambia nada en el Lakehouse: lee de él las alertas y guarda las decisiones en su propia base de datos.
+
+**Un tropiezo.** El primer intento de guardar falló con *Network error: Load failed*:
+
+![El formulario con el aviso Network error: Load failed](../../assets/capturas/90-app-decision-error-de-red.png)
+
+La capacidad se había reanudado unos minutos antes. La consola ya leía las alertas, pero la primera escritura no llegó a completarse. Cuatro minutos después, el mismo formulario se guardó sin problema, y la decisión quedó registrada una sola vez. Antes de una demo conviene reanudar la capacidad con margen y abrir la consola un rato antes.
+
 ### Los errores del despliegue
 
 El despliegue necesitó siete intentos. Estos son los errores, en el orden en que salieron, y lo que los resolvió:
@@ -58,6 +97,8 @@ El despliegue necesitó siete intentos. Estos son los errores, en el orden en qu
 | 4 | `Package exports entry not found: …/packages/data/dist/index.js` | El paquete de datos no estaba compilado, y `tsc -b` no generaba nada por una caché anterior | `npx tsc -b packages/data --force` |
 | 5 | Conector en *warning*: `Source attachment failed` | El conector llevaba el identificador del Lakehouse | Poner el del **punto de conexión SQL de análisis** |
 | 6 | `CapacityNotActive` | La capacidad se había pausado a mitad de las pruebas | Reanudarla en Azure |
+
+Ya con la app desplegada, al guardar la primera decisión salió uno más: *Network error: Load failed*, con la capacidad recién reanudada. Se resolvió esperando unos minutos y repitiendo.
 
 El quinto es el que más costó. `npx rayfin connector search` devuelve el Lakehouse con su propio identificador, y lo lógico es usarlo. Pero el conector `fabric-sqlanalytics` necesita el identificador del punto de conexión SQL de análisis, que es otro elemento con el mismo nombre. Se ve en la dirección del navegador al abrir el Lakehouse en la vista **SQL analytics endpoint**: `…/sqlanalyticsendpoints/<identificador>`. Lo confirmó el README de otra Fabric App publicada en GitHub ([ms-exam-study-tracker](https://github.com/ShbWatson/ms-exam-study-tracker)), que describe el mismo error.
 

@@ -118,7 +118,10 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `07-agente-respuesta.png` | Respuesta de `AG_Bretema` a la pregunta P2 | 30 | Pendiente |
 | `87-app-consola-de-alertas.png` | Consola de alertas desplegada, con una alerta abierta | 31 (sustituye a la vista previa local); en el repo, falta llevarla a la diapositiva | ✅ |
 | `86-app-base-de-datos.png` | La SQL database de la app, con `RevisionAlertas` | Sin diapositiva todavía | ✅ |
-| `09-consola-decisiones.png` | Pestaña «Decididas en la consola» | 32 (opcional, sin hueco) | Pendiente |
+| `93-app-decididas-en-la-consola.png` | Pestaña «Decididas en la consola», con la primera decisión | 32 (opcional, sin hueco); en el repo, falta llevarla a la diapositiva | ✅ |
+| `89-app-decision-formulario.png` | El formulario de decisión relleno | Sin diapositiva todavía | ✅ |
+| `92-app-decision-registrada.png` | La consola tras registrar la decisión | Sin diapositiva todavía | ✅ |
+| `88-app-elementos-en-el-area-de-trabajo.png` | La app y sus elementos hijos en el área de trabajo | Sin diapositiva todavía | ✅ |
 
 En ninguna captura puede verse la cadena de conexión del Eventstream.
 

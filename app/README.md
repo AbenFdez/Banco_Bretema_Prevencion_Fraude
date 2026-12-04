@@ -99,7 +99,7 @@ Necesitas Node.js LTS (v20, v22 o v24), el tenant con **Fabric Apps (preview)** 
 
    `rayfin up` reescribe `rayfin/rayfin.yml` (quita los comentarios y añade la dirección de la app) y `rayfin/.env`. No subas esos cambios locales al repositorio.
 
-4. **Ábrela** desde el área de trabajo `Bretema`: la app se ejecuta dentro del portal de Fabric (`embedded.only: true` en `rayfin.yml`) y usa la sesión que ya tienes abierta. El despliegue crea varios elementos llamados «Consola de alertas»: la consola es el de tipo **App**; los otros son su SQL database y el punto de conexión SQL de esta, que no hay que tocar.
+4. **Ábrela** desde el área de trabajo `Bretema`: la app se ejecuta dentro del portal de Fabric (`embedded.only: true` en `rayfin.yml`) y usa la sesión que ya tienes abierta. El despliegue crea varios elementos llamados «Consola de alertas»: la consola es el de arriba, del que cuelgan los demás (su SQL database, el punto de conexión SQL de esta y la API `Consola_de_alertas_gql`), que no hay que tocar. Está explicado con captura en la [guía de la fase 7](../docs/paso-a-paso/07-fabric-app.md#la-consola-en-marcha).
 
 5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app).
 
@@ -137,6 +137,7 @@ Si trabajas con un agente de código (GitHub Copilot, Claude Code…), `AGENTS.m
 | `connector inspect --name bretema` da `400 … missing or invalid information` | Ese comando no sustituye las variables de `rayfin.yml`. Usa `--workspace "Bretema" --item "Bretema_LH" --type fabric-sqlanalytics`. |
 | `403 Forbidden … requires your Fabric Apps to run embedded in the Fabric portal` | El inquilino solo admite apps dentro del portal. `rayfin.yml` tiene que llevar `staticHosting.embedded.only: true` y `assetAccess: protected` (así viene en este repositorio). |
 | 401 o 403 al desplegar | Vuelve a ejecutar `npx rayfin login` y repite `npx rayfin up`. |
+| Al registrar una decisión sale `Network error: Load failed` | Visto con la capacidad recién reanudada: la consola ya leía, pero la escritura no llegó. Pulsa **Actualizar**, comprueba en **Decididas en la consola** que no se guardó y repite pasados unos minutos. |
 | La consola dice que no puede cargar los datos | Quien desplegó la app no tiene acceso de lectura al Lakehouse, o el notebook 01 no ha creado `app_alertas`. |
 | La app no aparece como tipo de elemento | El ajuste **Fabric Apps (preview)** no está activo o tu región no lo admite. |
 | Página en blanco tras desplegar | Revisa la consola del navegador; suele ser una entidad del conector que no coincide con la tabla. |
