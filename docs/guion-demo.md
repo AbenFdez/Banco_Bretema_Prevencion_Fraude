@@ -110,13 +110,15 @@ Abre la consola.
 > Las decisiones están en la SQL database de la app, que Fabric replica en OneLake. Ahora las llevo al Lakehouse para que la ontología las vea.
 
 1. Ejecuta el notebook `02_sincronizar_revisiones`. La última celda muestra las 3 revisiones con el tipo de alerta.
-2. En la ontología, actualiza el grafo (**Inicio › Administrar › Graph**, icono de actualizar de **Last refresh**). Mientras termina, explica la arquitectura con el diagrama del README.
+2. Recarga el grafo: abre el elemento `Ontology_Bretema_graph_…` del área de trabajo y lanza la recarga desde **Load data**. Mientras termina, explica la arquitectura con el diagrama del README.
+
+   **Deja pasar unos cinco minutos antes de preguntar.** En la prueba del 4 de diciembre, la pregunta P7 hecha nueve minutos después del notebook respondió que no había ninguna decisión; cinco minutos más tarde, la misma pregunta respondió bien. Si en la demo sale la respuesta vacía, no es un error tuyo: sigue con la arquitectura y repite la pregunta.
 3. Vuelve al agente:
 
 **P7 · Lo que se ha decidido hoy**
 > ¿Qué decisiones se han registrado hoy en la consola de alertas? Dime el cliente, su oficina y si se pidió bloquear la tarjeta.
 
-Respuesta esperada:
+Respuesta esperada (la primera línea ya está probada con el agente; las otras dos, cuando registres esas decisiones):
 - AL-00906 · **Fraude confirmado**, con bloqueo · Javier Rivas Carreira · Vigo Centro
 - AL-00912 · **Falso positivo** · Carmen Quiroga Area · Vigo Bouzas
 - AL-00928 · **Escalada al gestor** · Alba Silva Pazos · Vilagarcía de Arousa

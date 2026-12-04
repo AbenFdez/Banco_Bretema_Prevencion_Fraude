@@ -120,6 +120,10 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `86-app-base-de-datos.png` | La SQL database de la app, con `RevisionAlertas` | Sin diapositiva todavía | ✅ |
 | `93-app-decididas-en-la-consola.png` | Pestaña «Decididas en la consola», con la primera decisión | 32 (opcional, sin hueco); en el repo, falta llevarla a la diapositiva | ✅ |
 | `94-app-acceso-directo-revisionalertas.png` | El acceso directo a las decisiones de la app en el Lakehouse | Sin diapositiva todavía | ✅ |
+| `100-agente-decision-de-la-consola.png` | El agente responde sobre la decisión de la consola | 32 (candidata); en el repo, falta llevarla a la diapositiva | ✅ |
+| `98-agente-sin-decisiones-todavia.png` | La primera respuesta del agente, antes de tiempo | Sin diapositiva | ✅ |
+| `99-agente-total-de-revisiones.png` | El agente lista la revisión registrada | Sin diapositiva | ✅ |
+| `97-grafo-recarga-en-curso.png` | La recarga del grafo en curso | Sin diapositiva | ✅ |
 | `96-notebook-02-revisiones-copiadas.png` | El resultado del notebook 02: la decisión, en el Lakehouse | Sin diapositiva todavía | ✅ |
 | `95-notebook-02-conectar-lakehouse.png` | El notebook 02 y cómo conectarlo al Lakehouse | Sin diapositiva todavía | ✅ |
 | `89-app-decision-formulario.png` | El formulario de decisión relleno | Sin diapositiva todavía | ✅ |

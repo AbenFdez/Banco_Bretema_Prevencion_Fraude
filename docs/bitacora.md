@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 4 de diciembre de 2026 · Fase 7: la primera decisión en la consola
+## 4 de diciembre de 2026 · Fase 7: de la decisión en la consola a la respuesta del agente
 
 **Hecho, en orden**
 
@@ -21,10 +21,17 @@ Para cada sesión nueva, copia la plantilla del final.
 9. Importado el notebook `02_sincronizar_revisiones` y conectado a `Bretema_LH` (**Add data items › From OneLake catalog**). Primera ejecución con **Run all**, a las 20:53: la celda que copia los datos falla con *No default context found, please attach a lakehouse before running spark sql queries with partial namespaces*, y la siguiente queda cancelada.
 10. El menú del Lakehouse en el explorador del notebook solo ofrece **Refresh** y **Remove**; no deja marcarlo como predeterminado. Añadida al principio una celda `%%configure -f` con `defaultLakehouse: Bretema_LH`.
 11. Segunda ejecución, a las 21:03: correcta. «1 revisiones copiadas a revisiones», y la consulta final muestra la decisión sobre `AL-00906` con su tipo, *Ráfaga de operaciones*. La tabla `revisiones` del Lakehouse ya tiene la decisión de la consola.
+12. Lanzada la recarga del grafo desde **Load data**, en el elemento `Ontology_Bretema_graph_…`. A las 21:11 mostraba *Data load is in progress*. No se llegó a capturar el aviso de carga terminada.
+13. Pregunta P7 al agente, a las 21:12: responde que **no hay ninguna decisión** registrada hoy. Respuesta equivocada.
+14. A las 21:15, otra pregunta («¿Cuántas revisiones hay registradas en total?»): lista la revisión de `AL-00906`, fraude confirmado, `12/4/2026 7:24:26 PM`.
+15. A las 21:17, la pregunta P7 otra vez, sin cambios: **responde bien**. Una decisión, Javier Rivas Carreira, oficina Vigo Centro (OF-18), fraude confirmado, bloqueo pedido. El ciclo de la demo queda cerrado: consola, base de datos de la app, Lakehouse y agente.
 
 **Lo que aprendimos**
 - *Con la capacidad recién reanudada, la consola lee antes de poder escribir.* La lectura del Lakehouse funcionaba y la primera escritura en la SQL database de la app falló con un error de red. Minutos después, sin cambiar nada, funcionó. No hemos comprobado la causa exacta; lo que sí sabemos es que conviene reanudar la capacidad con margen antes de una demo y abrir la consola un rato antes.
 - *En Fabric, la app y sus elementos hijos comparten nombre.* Para abrir la consola hay que elegir el elemento padre. Si se abre un explorador de tablas, es la base de datos o su punto de conexión SQL.
+- *El agente tarda unos minutos en ver los datos nuevos.* La misma pregunta dio «ninguna decisión» nueve minutos después del notebook 02 y la respuesta correcta a los catorce. En medio estaba la recarga del grafo. No hemos comprobado si el retraso es del grafo o del punto de conexión SQL del Lakehouse; el agente dijo estar consultando el Lakehouse. Para la demo: esperar unos cinco minutos y, si responde vacío, repetir.
+- *El agente puede equivocarse con seguridad.* La respuesta vacía no avisaba de que los datos podían no estar al día. Antes de dar por buena una respuesta «no hay», conviene una pregunta de control sin filtros.
+- *El agente da las fechas en formato de Estados Unidos y en UTC* (`12/4/2026 7:24:26 PM` para el 4 de diciembre a las 20:24). Si molesta en la demo, se puede pedir otro formato en las instrucciones del agente.
 - *Añadir un Lakehouse a un notebook ya no lo convierte en el predeterminado.* Con los nombres de tabla cortos, Spark no sabe dónde buscar. Se arregla con una primera celda `%%configure -f` que fija `defaultLakehouse`. El notebook 02 del repositorio ya la lleva; queda por revisar si los notebooks 01 y 03 la necesitan al importarlos de nuevo.
 - *El acceso directo funcionó a la primera.* La SQL database de la app aparece entre los orígenes de OneLake como «Consola de alertas», de tipo SQL database, y su tabla `RevisionAlertas` ya tenía la fila veinte minutos después de guardarla. El acceso directo trae las columnas de la app tal cual, con `revisada_en` en UTC.
 - *Un archivo de cambios se aplica una sola vez.* Repetir `git am` con el mismo archivo da error y deja Git a medias; se sale con `git am --abort`, sin perder nada.
@@ -35,6 +42,10 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Decididas en la consola*: una fila, 04 dic 2026 a las 20:24, `AL-00906`, Javier Rivas Carreira, fraude confirmado con bloqueo de tarjeta solicitado, el comentario y el usuario de la sesión como analista.
 
 **Capturas**
+- `assets/capturas/100-agente-decision-de-la-consola.png`: el agente responde sobre la decisión de la consola.
+- `assets/capturas/99-agente-total-de-revisiones.png`: el agente lista la revisión registrada.
+- `assets/capturas/98-agente-sin-decisiones-todavia.png`: la primera respuesta, equivocada, antes de que los datos estuvieran disponibles.
+- `assets/capturas/97-grafo-recarga-en-curso.png`: la recarga del grafo en curso.
 - `assets/capturas/88-app-elementos-en-el-area-de-trabajo.png`: la app y sus elementos hijos en el panel de navegación (identificadores de los elementos de la ontología tapados).
 - `assets/capturas/89-app-decision-formulario.png`: el formulario de decisión relleno.
 - `assets/capturas/90-app-decision-error-de-red.png`: el error de red del primer intento.
@@ -46,7 +57,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/96-notebook-02-revisiones-copiadas.png`: el resultado del notebook 02, con la decisión ya en `revisiones` (nombre y correo tapados).
 
 **Pendiente**
-- [ ] Fase 7: actualizar el grafo y preguntar al agente por las decisiones de la consola.
+- [ ] Confirmar que la recarga del grafo terminó (aviso *Data load completed* con la hora del 4 de diciembre) y anotar el nombre exacto de la opción de **Load data**.
+- [ ] Registrar en la consola las otras dos decisiones del guion (`AL-00912` y `AL-00928`) y repetir las preguntas P7 y P8.
 - [ ] Revisar si los notebooks 01 y 03 necesitan la celda `%%configure` al importarlos de nuevo.
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
 - [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).

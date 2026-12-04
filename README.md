@@ -28,7 +28,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
-| 7 | **Fabric App**: consola de alertas | 🔧 En curso: **consola desplegada y funcionando** dentro de Fabric; lee las alertas abiertas del Lakehouse y ya ha guardado la primera decisión (`AL-00906`, fraude confirmado). La decisión ya está de vuelta en el Lakehouse, en la tabla `revisiones` (acceso directo y notebook 02); falta actualizar el grafo para que el agente la vea | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
+| 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente ya responde sobre ella**. Probado con una decisión (`AL-00906`, fraude confirmado) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.
 
@@ -61,7 +61,11 @@ Hecho y documentado con capturas, pantalla a pantalla, en la **[guía de la fase
 
 ![La pestaña Decididas en la consola, con la primera decisión registrada](assets/capturas/93-app-decididas-en-la-consola.png)
 
-Siguiente: llevar las decisiones de la consola de vuelta al Lakehouse y al agente. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+9. Llevar esa decisión de vuelta al Lakehouse (acceso directo y notebook `02_sincronizar_revisiones`) y preguntar al agente por ella.
+
+![El agente responde que hoy se ha registrado una decisión: Javier Rivas Carreira, oficina Vigo Centro, fraude confirmado, con bloqueo de tarjeta](assets/capturas/100-agente-decision-de-la-consola.png)
+
+Con esto el ciclo está completo: la analista decide en la consola y, unos minutos después, el agente lo sabe. Siguiente: el tiempo real (fases 3, 4 y 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 

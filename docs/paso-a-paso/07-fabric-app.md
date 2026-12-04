@@ -27,7 +27,8 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 | Registrar una decisión en la consola | ✅ `AL-00906`, fraude confirmado con bloqueo de tarjeta |
 | Acceso directo a `RevisionAlertas` en el Lakehouse | ✅ Una fila, la decisión sobre `AL-00906` |
 | Notebook 02: copiar las decisiones a `revisiones` | ✅ 1 revisión copiada |
-| Actualizar el grafo y preguntar al agente | Pendiente |
+| Recargar el grafo de la ontología | Lanzado; falta confirmar que terminó |
+| Preguntar al agente por la decisión | ✅ Responde con el cliente, la oficina y el bloqueo |
 
 ### La consola, en marcha
 
@@ -145,7 +146,38 @@ El Lakehouse estaba añadido al notebook, pero no como predeterminado, y el cód
 
 `%%configure` tiene que ser lo primero de la celda. El notebook del repositorio ya la lleva.
 
-Después toca actualizar el grafo de la ontología, para que el agente vea la decisión.
+### El agente ve la decisión
+
+Con la decisión ya en `revisiones`, quedan dos pasos: recargar el grafo de la ontología y preguntar al agente.
+
+**Recargar el grafo.** En el área de trabajo, abre el elemento `Ontology_Bretema_graph_…` y lanza la recarga desde el desplegable **Load data**. Mientras dura, arriba aparece *Data load is in progress*, con un botón **Cancel** que no hay que pulsar:
+
+![El grafo de la ontología con el aviso Data load is in progress](../../assets/capturas/97-grafo-recarga-en-curso.png)
+
+**Preguntar al agente.** En `AG_Bretema`, la pregunta del guion:
+
+> ¿Qué decisiones se han registrado hoy en la consola de alertas? Dime el cliente, su oficina y si se pidió bloquear la tarjeta.
+
+La respuesta, correcta: una decisión, **fraude confirmado**, de **Javier Rivas Carreira**, oficina **Vigo Centro (OF-18)**, con el bloqueo de tarjeta pedido. Coincide con los datos: la alerta `AL-00906` es de ese cliente y de esa oficina.
+
+![El agente responde: hoy se ha registrado 1 decisión; Javier Rivas Carreira, oficina Vigo Centro, fraude confirmado, con bloqueo de tarjeta](../../assets/capturas/100-agente-decision-de-la-consola.png)
+
+Para responder, el agente junta tres cosas: la decisión, que viene de la consola; el cliente de la alerta; y la oficina del cliente. Es el recorrido Revision → Alerta → Cliente → Oficina de la ontología. La analista solo eligió una opción y marcó una casilla.
+
+**Un tropiezo: preguntar demasiado pronto.** La primera vez, a las 21:12, la misma pregunta dio una respuesta equivocada: que no había ninguna decisión registrada hoy.
+
+![La primera respuesta del agente: no hay ninguna decisión registrada hoy](../../assets/capturas/98-agente-sin-decisiones-todavia.png)
+
+Habían pasado nueve minutos desde el notebook 02 y la recarga del grafo seguía en curso. Tres minutos después, a otra pregunta («¿Cuántas revisiones hay registradas en total?»), el agente ya listó la decisión:
+
+![El agente lista la única revisión registrada: alerta AL-00906, fraude confirmado](../../assets/capturas/99-agente-total-de-revisiones.png)
+
+Y a las 21:17, la pregunta original, sin cambiar una palabra, dio la respuesta buena. Los datos tardan unos minutos en estar disponibles para el agente después del notebook. No comprobamos qué parte del retraso se debe a la recarga del grafo y cuál al punto de conexión SQL del Lakehouse, por el que el agente dijo estar consultando («Analyzing Bretema_LH LakehouseTables database»).
+
+Dos detalles más de estas respuestas:
+
+- La fecha de la decisión sale como `12/4/2026 7:24:26 PM`: formato de Estados Unidos y hora UTC. Son las 20:24 del 4 de diciembre en la península.
+- En la demo conviene dejar unos cinco minutos entre el notebook 02 y la pregunta. El guion aprovecha ese rato para explicar la arquitectura.
 
 ### Los errores del despliegue
 
