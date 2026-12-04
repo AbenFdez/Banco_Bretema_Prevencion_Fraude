@@ -129,4 +129,12 @@ Comprueba también los tipos: `tarjeta_enmascarada` debe ser texto (`**** 0120`)
 - Si **Cargar en tablas** infirió algún tipo distinto del esperado.
 - Cuánto tardó el notebook en la F2. El 26 de noviembre pasó cerca de minuto y medio entre la primera celda y la última, sin contar el arranque de la sesión.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [¿Qué es un Lakehouse?](https://learn.microsoft.com/fabric/data-engineering/lakehouse-overview?wt.mc_id=studentamb_637257)
+- [Cargar datos en el Lakehouse con un notebook](https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-load-data?wt.mc_id=studentamb_637257)
+- [Cómo usar los notebooks de Fabric](https://learn.microsoft.com/fabric/data-engineering/how-to-use-notebook?wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 2 · Histórico en el Eventhouse](02-eventhouse.md)

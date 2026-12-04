@@ -44,4 +44,12 @@ Distribución sugerida: los tres indicadores arriba; debajo, la línea de operac
 - Captura del panel con una ráfaga recién detectada.
 - Consultas que hayan tardado más de unos segundos.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [Conjuntos de consultas KQL](https://learn.microsoft.com/fabric/real-time-intelligence/kusto-query-set?wt.mc_id=studentamb_637257)
+- [Crear un Real-Time Dashboard](https://learn.microsoft.com/fabric/real-time-intelligence/dashboard-real-time-create?wt.mc_id=studentamb_637257)
+- [Referencia rápida de KQL](https://learn.microsoft.com/kusto/query/kql-quick-reference?view=microsoft-fabric&wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 5 · Alertas automáticas](05-activator.md)

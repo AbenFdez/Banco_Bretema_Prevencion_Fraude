@@ -75,7 +75,7 @@ Necesitas Node.js LTS (v20, v22 o v24), el tenant con **Fabric Apps (preview)** 
 
 4. **Ábrela** desde el área de trabajo `Bretema`: la app se ejecuta dentro del portal de Fabric (`embedded.only: true` en `rayfin.yml`) y usa la sesión que ya tienes abierta.
 
-5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app).
+5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app?wt.mc_id=studentamb_637257).
 
 ## Conector y permisos
 

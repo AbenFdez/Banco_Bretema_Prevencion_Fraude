@@ -249,4 +249,13 @@ Más preguntas y respuestas en el [guion de la demo](../guion-demo.md).
 - En la variante B, qué entidades marca el grafo como no aptas.
 - Las respuestas reales del agente a cada pregunta.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [¿Qué es Fabric IQ?](https://learn.microsoft.com/fabric/iq/overview?wt.mc_id=studentamb_637257)
+- [¿Qué es la ontología (preview)?](https://learn.microsoft.com/fabric/iq/ontology/overview?wt.mc_id=studentamb_637257)
+- [Qué es el agente de datos de Fabric](https://learn.microsoft.com/fabric/data-science/concept-data-agent?wt.mc_id=studentamb_637257)
+- [Crear un agente de datos](https://learn.microsoft.com/fabric/data-science/how-to-create-data-agent?wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 7 · Fabric App](07-fabric-app.md)
