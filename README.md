@@ -24,7 +24,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 0 | Capacidad F2 y área de trabajo `Bretema` | ✅ Hecha | [Preparación](docs/paso-a-paso/00-preparacion.md) | [Ajustes de Fabric](docs/configuracion-fabric.md) |
 | 1 | Lakehouse `Bretema_LH`, 11 tablas Delta | ✅ Hecha | [Lakehouse](docs/paso-a-paso/01-lakehouse.md) | [`datos/`](datos), [`notebooks/`](notebooks) |
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
-| 3 | Eventstream `Bretema_ES` y simulador en directo | ⏸ A medias: Eventstream publicado, falta el simulador | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
+| 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
@@ -65,7 +65,13 @@ Hecho y documentado con capturas, pantalla a pantalla, en la **[guía de la fase
 
 ![El agente responde que hoy se ha registrado una decisión: Javier Rivas Carreira, oficina Vigo Centro, fraude confirmado, con bloqueo de tarjeta](assets/capturas/100-agente-decision-de-la-consola.png)
 
-Con esto el ciclo está completo: la analista decide en la consola y, unos minutos después, el agente lo sabe. Siguiente: el tiempo real (fases 3, 4 y 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+Con esto el ciclo está completo: la analista decide en la consola y, unos minutos después, el agente lo sabe.
+
+10. Poner en marcha el tiempo real ([guía de la fase 3](docs/paso-a-paso/03-eventstream-simulador.md)): el simulador envía unas 120 operaciones por minuto al Eventstream y llegan a la tabla `transacciones` del Eventhouse con un segundo de retraso.
+
+![El Eventhouse con las operaciones en tiempo real: 415 operaciones, ningún importe vacío y 1 segundo de retraso](assets/capturas/49-eventhouse-transacciones-en-directo.png)
+
+Siguiente: el panel en tiempo real y Activator (fases 4 y 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 

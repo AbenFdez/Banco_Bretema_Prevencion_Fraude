@@ -33,39 +33,108 @@ flowchart LR
 
 ## 2. Copiar la cadena de conexión
 
-1. Selecciona el nodo del origen `simulador` y abre **Detalles › Event Hub › Autenticación con clave SAS** (Keys).
-2. Copia la **Cadena de conexión: clave principal**. Empieza por `Endpoint=sb://` y termina en `EntityPath=…`.
+El simulador se identifica ante el Eventstream con una **cadena de conexión**. Es una clave de acceso: no la pegues en el repositorio, en un chat ni en una captura.
 
-> Esa cadena es una clave de acceso: no la pegues en el repositorio ni en capturas.
+1. Con el Eventstream en modo **Live**, haz clic en la caja del origen. Abajo se abre el panel **Details**. En **Protocol**, deja **Event Hub**, que es el protocolo que usa el simulador.
+
+   ![El Eventstream con el origen seleccionado y el panel Details: protocolo Event Hub y, a la izquierda, Basic, Entra ID Authentication y SAS Key Authentication](../../assets/capturas/42-eventstream-detalles-del-origen.png)
+
+2. A la izquierda del panel, elige **SAS Key Authentication**. Aparecen las claves, ocultas con puntos. La que hace falta es **Connection string-primary key**, no **Primary key**.
+
+   ![El panel SAS Key Authentication con las claves ocultas y los iconos de copiar en gris](../../assets/capturas/43-eventstream-claves-del-origen.png)
+
+3. **El icono de copiar de las filas ocultas está desactivado.** Para copiar hay que pulsar antes el **ojo** de la fila, que muestra el valor; entonces el icono se activa. Después de copiar, vuelve a pulsar el ojo para ocultarlo. Mientras el valor esté a la vista, nada de capturas.
+
+### Pasarla al simulador sin que se vea (macOS)
+
+Lo cómodo es que la terminal la recoja del portapapeles, sin pegarla a mano. Pero hay una trampa: si copias un comando para pegarlo en la terminal, el portapapeles deja de tener la clave. Por eso el comando va **primero** y espera él solo:
+
+```bash
+echo "Esperando la clave: ve a Fabric y pulsa copiar en Connection string-primary key…"; until [[ "$(pbpaste)" == Endpoint=sb://*EntityPath=* ]]; do sleep 1; done; export EVENTSTREAM_CONEXION="$(pbpaste)"; printf '' | pbcopy; echo "Clave recibida: ${#EVENTSTREAM_CONEXION} caracteres. Portapapeles vaciado."
+```
+
+1. Pégalo en la terminal y pulsa Intro. Se queda esperando.
+2. Ve a Fabric y copia la cadena (ojo, copiar, ojo).
+3. La terminal escribe sola `Clave recibida: … caracteres. Portapapeles vaciado.`
+
+Solo acepta un texto que empiece por `Endpoint=sb://` y contenga `EntityPath=`, así que no puede guardar por error otra cosa, como el nombre del origen. La clave queda en la variable `EVENTSTREAM_CONEXION` de esa terminal, no aparece en pantalla ni en el historial, y el portapapeles se vacía. Para cancelar la espera, **Ctrl+C**.
+
+El simulador hay que arrancarlo en **esa misma terminal**: otra terminal nueva no conoce la variable.
+
+En Windows (PowerShell): `$env:EVENTSTREAM_CONEXION = Get-Clipboard`, después de copiar la cadena.
 
 ## 3. Arrancar el simulador
 
 En tu ordenador, desde la carpeta del repositorio:
 
 ```bash
-# Prueba en seco, sin enviar nada
+# Prueba en seco, sin enviar nada: un minuto de operaciones en pantalla
 python simulador/simulador_transacciones.py --destino consola --duracion 1 --datos datos
 
-# Envío al Eventstream durante 20 minutos
-export EVENTSTREAM_CONEXION="Endpoint=sb://…;EntityPath=…"      # Windows: $env:EVENTSTREAM_CONEXION = "…"
-python simulador/simulador_transacciones.py --destino eventstream --duracion 20 --datos datos
+# La librería de envío, si no la tienes
+pip install azure-eventhub
+
+# Envío al Eventstream durante 30 minutos, con la clave ya en EVENTSTREAM_CONEXION
+python simulador/simulador_transacciones.py --destino eventstream --duracion 30 --datos datos
 ```
 
-Verás algo así:
+![El simulador en marcha: carga 3.199 tarjetas activas y 294 comercios, y anuncia ráfagas de fraude, compras en Portugal, importes inusuales y un intento con tarjeta bloqueada](../../assets/capturas/44-simulador-en-marcha.png)
 
-```text
-Simulador en marcha: 2.0 operaciones por segundo durante 20.0 min. Ctrl+C para parar.
-[19:31:24] RÁFAGA DE FRAUDE · 4 compras online por 2.074,41 € con la tarjeta TJ-000046 (**** 0313) de Talleres Mosquera, S.L., oficina Vigo Centro. Pasó por Ponte Alta en octubre.
-[19:31:34] Compra en Portugal · 21,14 € en Tasca Bragança Velha (Porto) con la tarjeta TJ-001739 (**** 7798) de Eva Teijeiro Dopico, oficina Ourense O Couto
-```
+Lo que se ve en esa ejecución, la del 4 de diciembre:
+
+- Arranca con **3.199 tarjetas activas**, **294 comercios** y las **70 tarjetas activas que pasaron por Ponte Alta**, que son las candidatas a sufrir una ráfaga.
+- Envía unas **120 operaciones por minuto**: 597 en los primeros cinco minutos.
+- Anuncia cada escenario: dos ráfagas de fraude (las tarjetas `TJ-001250` y `TJ-003221`), compras en Portugal, importes inusuales y un intento con una tarjeta bloqueada.
+- Las horas entre corchetes están en **UTC**: una menos que en la península en invierno.
 
 Alternativa sin ordenador: importa `notebooks/03_simulador_tiempo_real.ipynb`, cambia su lenguaje a **Python**, pega la cadena de conexión en la celda de parámetros y ejecútalo. Consume capacidad mientras la sesión está abierta.
 
-## 4. Comprobar que llega
+## 4. Comprobar que llega y configurar el destino
 
-1. **Eventstream**: selecciona el nodo `simulador` › **Vista previa de datos**. Tienen que ir apareciendo eventos JSON.
-2. **Eventhouse**: ejecuta la consulta A1 de [`kql/03_consultas_demo.kql`](../../kql/03_consultas_demo.kql). Con los valores por defecto, `ultimo_minuto` ronda las 120 operaciones y `retraso_segundos` debe ser de pocos segundos.
-3. Cuando el simulador anuncie una ráfaga, ejecuta `fn_rafagas(15m)`: en menos de un minuto debe salir esa tarjeta.
+**En el Eventstream.** Haz clic en la caja del centro, `Bretema_ES-stream`, y abre **Data preview**. Tienen que aparecer las operaciones del simulador, con su identificador `TX-RT-…`:
+
+![La vista previa del flujo Bretema_ES-stream con las operaciones que envía el simulador](../../assets/capturas/45-eventstream-eventos-llegando.png)
+
+**El destino todavía no guarda nada.** Al seleccionar la caja `transacciones`, la vista previa dice *No data to preview… Node is not configured*. Es el triángulo rojo: el destino sabe a qué Eventhouse van los datos, pero no a qué tabla.
+
+![El destino transacciones con el triángulo de aviso y el mensaje No data to preview: Node is not configured](../../assets/capturas/46-eventstream-destino-sin-configurar.png)
+
+**Configurarlo**, con el simulador enviando, porque el asistente necesita ver eventos:
+
+1. Con el destino seleccionado, abre **Details** y pulsa **Configure**. Se abre el asistente **Get data**, el mismo de la carga de CSV.
+2. En **Configure**, elige la tabla **`transacciones`** que ya existe. No uses **New table**: lo nuevo tiene que caer junto al histórico.
+
+   ![El asistente Get data: lista de tablas de Bretema_EH para elegir el destino](../../assets/capturas/47-eventstream-destino-elegir-tabla.png)
+
+3. En **Inspect**, comprueba que el formato es **JSON** y que la muestra reparte los campos en las ocho columnas de la tabla, sin ninguna nueva con sufijo (`importe_eur_1`, por ejemplo). El asistente propone un mapeo nuevo, `transacciones_mapping`; en el desplegable se puede elegir uno existente.
+
+   ![El paso Inspect: formato JSON, 50 eventos de muestra y las columnas transaccion_id, tarjeta_id, comercio_id, fecha_hora, importe_eur y canal](../../assets/capturas/48-eventstream-destino-inspeccionar.png)
+
+4. **Finish** y, en el resumen, **Close**.
+
+**En el Eventhouse.** En `Bretema_EH_queryset` (cuelga de la base de datos `Bretema_EH`, en el panel izquierdo):
+
+```kusto
+transacciones
+| where transaccion_id startswith "TX-RT-"
+| summarize operaciones = count(), primera = min(fecha_hora), ultima = max(fecha_hora),
+            importes_vacios = countif(isnull(importe_eur)),
+            retraso_segundos = datetime_diff('second', now(), max(fecha_hora))
+```
+
+![El resultado en el Eventhouse: 415 operaciones en tiempo real, ningún importe vacío y 1 segundo de retraso](../../assets/capturas/49-eventhouse-transacciones-en-directo.png)
+
+El 4 de diciembre, a los cuatro minutos de configurar el destino:
+
+| Columna | Valor | Qué dice |
+| --- | --- | --- |
+| `operaciones` | 415 | Unas 2 por segundo, lo que envía el simulador |
+| `importes_vacios` | 0 | El importe entra en su columna, con su tipo |
+| `retraso_segundos` | 1 | Del simulador a la tabla, un segundo |
+
+Un detalle que conviene saber: la primera operación guardada es de las 22:03 (`21:03` UTC), y el simulador enviaba desde las 21:47. **Lo que llegó antes de configurar el destino no se guardó en la tabla.** En la demo, el destino tiene que estar configurado antes de arrancar.
+
+Para ver más: la consulta A1 de [`kql/03_consultas_demo.kql`](../../kql/03_consultas_demo.kql) y, cuando el simulador anuncie una ráfaga, `fn_rafagas(15m)`: en menos de un minuto debe salir esa tarjeta.
 
 ## Qué apuntar en la bitácora
 

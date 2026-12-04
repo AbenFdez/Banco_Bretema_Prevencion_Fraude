@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 4 de diciembre de 2026 · Fase 7: de la decisión en la consola a la respuesta del agente
+## 4 de diciembre de 2026 · Fase 7 cerrada y fase 3 en directo
 
 **Hecho, en orden**
 
@@ -26,9 +26,23 @@ Para cada sesión nueva, copia la plantilla del final.
 14. A las 21:15, otra pregunta («¿Cuántas revisiones hay registradas en total?»): lista la revisión de `AL-00906`, fraude confirmado, `12/4/2026 7:24:26 PM`.
 15. A las 21:17, la pregunta P7 otra vez, sin cambios: **responde bien**. Una decisión, Javier Rivas Carreira, oficina Vigo Centro (OF-18), fraude confirmado, bloqueo pedido. El ciclo de la demo queda cerrado: consola, base de datos de la app, Lakehouse y agente.
 
+*Fase 3 · El simulador, en directo*
+
+16. Prueba en seco del simulador (`--destino consola`): 105 operaciones en un minuto. `azure-eventhub` 5.15.1 ya estaba instalado.
+17. Copiar la cadena de conexión costó cuatro intentos. Dos veces el portapapeles tenía el comando recién copiado en lugar de la clave; y el botón de copiar de Fabric no copiaba, porque en las filas ocultas está desactivado hasta pulsar el ojo. Resuelto con un comando que espera en la terminal hasta que el portapapeles contiene una cadena que empieza por `Endpoint=sb://`: «Clave recibida: 221 caracteres».
+18. Simulador en marcha a las 21:47, 30 minutos: 3.199 tarjetas activas, 294 comercios, 70 tarjetas de Ponte Alta. Unas 120 operaciones por minuto.
+19. En el Eventstream, la vista previa del flujo muestra los eventos. El destino `transacciones` seguía sin configurar (*Node is not configured*).
+20. Configurado el destino con el asistente **Get data**: tabla `transacciones` existente, formato JSON.
+21. Comprobado en el Eventhouse a las 22:07: **415 operaciones** en tiempo real, **0 importes vacíos** y **1 segundo de retraso**. La primera fila es de las 22:03.
+
 **Lo que aprendimos**
 - *Con la capacidad recién reanudada, la consola lee antes de poder escribir.* La lectura del Lakehouse funcionaba y la primera escritura en la SQL database de la app falló con un error de red. Minutos después, sin cambiar nada, funcionó. No hemos comprobado la causa exacta; lo que sí sabemos es que conviene reanudar la capacidad con margen antes de una demo y abrir la consola un rato antes.
 - *En Fabric, la app y sus elementos hijos comparten nombre.* Para abrir la consola hay que elegir el elemento padre. Si se abre un explorador de tablas, es la base de datos o su punto de conexión SQL.
+- *En Fabric, el icono de copiar de una clave oculta no funciona hasta mostrarla con el ojo.* No da ningún aviso: simplemente no copia.
+- *Copiar un comando borra la clave del portapapeles.* Parece obvio, pero falló dos veces. El orden seguro es pegar primero el comando, que espera, y copiar después la clave.
+- *Una comprobación tiene que poder fallar.* La primera versión del comando buscaba el texto `EntityPath=` en lo copiado, y lo encontraba en el propio comando: dio por buena una cadena que no lo era. La definitiva exige que empiece por `Endpoint=sb://`.
+- *El destino del Eventstream solo guarda desde que se configura.* El simulador llevaba dieciséis minutos enviando y esas operaciones no llegaron a la tabla. En la demo, primero el destino y después el simulador.
+- *El asistente del destino respetó los tipos*: ningún importe vacío. El miedo era repetir lo de `edad` y `puntuacion_riesgo` de la fase 2.
 - *El agente tarda unos minutos en ver los datos nuevos.* La misma pregunta dio «ninguna decisión» nueve minutos después del notebook 02 y la respuesta correcta a los catorce. En medio estaba la recarga del grafo. No hemos comprobado si el retraso es del grafo o del punto de conexión SQL del Lakehouse; el agente dijo estar consultando el Lakehouse. Para la demo: esperar unos cinco minutos y, si responde vacío, repetir.
 - *El agente puede equivocarse con seguridad.* La respuesta vacía no avisaba de que los datos podían no estar al día. Antes de dar por buena una respuesta «no hay», conviene una pregunta de control sin filtros.
 - *El agente da las fechas en formato de Estados Unidos y en UTC* (`12/4/2026 7:24:26 PM` para el 4 de diciembre a las 20:24). Si molesta en la demo, se puede pedir otro formato en las instrucciones del agente.
@@ -42,6 +56,12 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Decididas en la consola*: una fila, 04 dic 2026 a las 20:24, `AL-00906`, Javier Rivas Carreira, fraude confirmado con bloqueo de tarjeta solicitado, el comentario y el usuario de la sesión como analista.
 
 **Capturas**
+- `assets/capturas/49-eventhouse-transacciones-en-directo.png`: las operaciones en tiempo real en el Eventhouse.
+- `assets/capturas/48-eventstream-destino-inspeccionar.png` y `47-eventstream-destino-elegir-tabla.png`: el asistente del destino.
+- `assets/capturas/46-eventstream-destino-sin-configurar.png`: el destino antes de configurarlo.
+- `assets/capturas/45-eventstream-eventos-llegando.png`: la vista previa del flujo con los eventos.
+- `assets/capturas/44-simulador-en-marcha.png`: la terminal con el simulador enviando.
+- `assets/capturas/43-eventstream-claves-del-origen.png` y `42-eventstream-detalles-del-origen.png`: dónde está la cadena de conexión (claves ocultas; nombres del tema y de la clave tapados).
 - `assets/capturas/100-agente-decision-de-la-consola.png`: el agente responde sobre la decisión de la consola.
 - `assets/capturas/99-agente-total-de-revisiones.png`: el agente lista la revisión registrada.
 - `assets/capturas/98-agente-sin-decisiones-todavia.png`: la primera respuesta, equivocada, antes de que los datos estuvieran disponibles.
@@ -63,7 +83,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
 - [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).
 - [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID`.
-- [ ] Fases 3, 4 y 5, y la variante B de la ontología.
+- [ ] Fase 3: anotar qué mapeo quedó en el destino (`transacciones_json` o `transacciones_mapping`) y probar `fn_rafagas(15m)` con una ráfaga anunciada.
+- [ ] Fases 4 y 5, y la variante B de la ontología.
 
 ---
 

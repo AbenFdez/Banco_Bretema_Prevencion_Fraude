@@ -111,7 +111,6 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `81-agente-instrucciones.png` | `AG_Bretema` con la ontología y las instrucciones | Sin diapositiva todavía | ✅ |
 | `82-agente-pregunta-alertas-abiertas.png` | Respuesta a la pregunta 1: 53 alertas abiertas | Sin diapositiva todavía | ✅ |
 | `83-agente-pregunta-ponte-alta.png` | Respuesta a la pregunta 2: Gasolineira Ponte Alta (32 transacciones) | Candidata a la 30, a falta de la respuesta con 23 de 27 | ✅ |
-| `01-eventstream-vista-previa.png` | Eventstream `Bretema_ES` con la vista previa de datos | 17 | Pendiente |
 | `02-kql-rafagas.png` | Consultas B5 y B6 con una ráfaga | 21 (opcional, sin hueco) | Pendiente |
 | `03-panel-fraude-en-directo.png` | Real-Time Dashboard con una ráfaga recién detectada | 23 | Pendiente |
 | `04-activator-aviso.png` | Aviso de `ACT_Rafagas` por correo o Teams | 24 | Pendiente |
@@ -120,6 +119,9 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `86-app-base-de-datos.png` | La SQL database de la app, con `RevisionAlertas` | Sin diapositiva todavía | ✅ |
 | `93-app-decididas-en-la-consola.png` | Pestaña «Decididas en la consola», con la primera decisión | 32 (opcional, sin hueco); en el repo, falta llevarla a la diapositiva | ✅ |
 | `94-app-acceso-directo-revisionalertas.png` | El acceso directo a las decisiones de la app en el Lakehouse | Sin diapositiva todavía | ✅ |
+| `49-eventhouse-transacciones-en-directo.png` | Las operaciones en tiempo real en el Eventhouse | Sin diapositiva todavía | ✅ |
+| `44-simulador-en-marcha.png` | El simulador enviando operaciones | Sin diapositiva todavía | ✅ |
+| `45-eventstream-eventos-llegando.png` | La vista previa del Eventstream con los eventos | 17; en el repo, falta llevarla a la diapositiva | ✅ |
 | `100-agente-decision-de-la-consola.png` | El agente responde sobre la decisión de la consola | 32 (candidata); en el repo, falta llevarla a la diapositiva | ✅ |
 | `98-agente-sin-decisiones-todavia.png` | La primera respuesta del agente, antes de tiempo | Sin diapositiva | ✅ |
 | `99-agente-total-de-revisiones.png` | El agente lista la revisión registrada | Sin diapositiva | ✅ |
