@@ -32,4 +32,12 @@ Con el simulador en marcha, en un máximo de 5 minutos después de la primera r�
 - Cuánto tardó en llegar el primer aviso.
 - El texto del aviso, por si quieres cambiarlo para la demo.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [¿Qué es Fabric Activator?](https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-introduction?wt.mc_id=studentamb_637257)
+- [Alertas de Activator a partir de una consulta KQL](https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-alert-queryset?wt.mc_id=studentamb_637257)
+- [Tutorial de Activator con datos de ejemplo](https://learn.microsoft.com/fabric/real-time-intelligence/data-activator/activator-tutorial?wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 6 · Ontología y agente](06-ontologia.md)

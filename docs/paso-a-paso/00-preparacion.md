@@ -67,4 +67,12 @@ Los CSV están en `datos/` y los scripts KQL en `kql/`.
 
 Apunta en la [bitácora](../bitacora.md) la región de tu capacidad y si algún ajuste tenía otro nombre.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [Áreas de trabajo en Microsoft Fabric](https://learn.microsoft.com/fabric/fundamentals/workspaces?wt.mc_id=studentamb_637257)
+- [Licencias y capacidades de Fabric (F2 incluida)](https://learn.microsoft.com/fabric/enterprise/licenses?wt.mc_id=studentamb_637257)
+- [Ajustes del tenant de Fabric](https://learn.microsoft.com/fabric/admin/about-tenant-settings?wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 1 · Datos estáticos](01-lakehouse.md)

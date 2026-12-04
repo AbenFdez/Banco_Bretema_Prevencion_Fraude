@@ -285,4 +285,12 @@ De junio a mediados de octubre la línea se mueve entre 0 y 6 compras al día. D
 - Si las cifras de las consultas C coinciden.
 - Capturas de C2 (punto de compromiso) y C5 (gráfico de anomalías): son dos buenos momentos de la demo.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [Introducción al Eventhouse](https://learn.microsoft.com/fabric/real-time-intelligence/eventhouse?wt.mc_id=studentamb_637257)
+- [Cargar datos desde un archivo local](https://learn.microsoft.com/fabric/real-time-intelligence/get-data-local-file?wt.mc_id=studentamb_637257)
+- [Referencia rápida de KQL](https://learn.microsoft.com/kusto/query/kql-quick-reference?view=microsoft-fabric&wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 3 · Simulador en directo](03-eventstream-simulador.md)

@@ -114,3 +114,11 @@ Los pasos, ya corregidos, están en [app/README.md](../../app/README.md).
 - Salida de `npx rayfin up` y la URL de la app.
 - Captura de la consola con una alerta abierta.
 - Cuánto tarda una decisión en llegar al agente: notebook 02 más el refresco del grafo.
+
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [¿Qué es Fabric Apps?](https://learn.microsoft.com/fabric/apps/overview?wt.mc_id=studentamb_637257)
+- [Crear tu primer proyecto de Fabric Apps](https://learn.microsoft.com/fabric/apps/create-app?wt.mc_id=studentamb_637257)
+- [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app?wt.mc_id=studentamb_637257)

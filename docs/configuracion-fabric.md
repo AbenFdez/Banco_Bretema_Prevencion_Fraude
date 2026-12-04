@@ -4,7 +4,7 @@ Lo que hay que tener listo antes de cargar datos. Si eres administradora de Fabr
 
 ## 1. Capacidad y área de trabajo
 
-1. Comprueba que tu capacidad F está en una **región donde Fabric Apps está disponible**: [disponibilidad por región](https://learn.microsoft.com/fabric/admin/region-availability). Si tu región no aparece, la ontología y el agente funcionan igual, pero la app no se podrá desplegar.
+1. Comprueba que tu capacidad F está en una **región donde Fabric Apps está disponible**: [disponibilidad por región](https://learn.microsoft.com/fabric/admin/region-availability?wt.mc_id=studentamb_637257). Si tu región no aparece, la ontología y el agente funcionan igual, pero la app no se podrá desplegar.
 2. Crea un área de trabajo, por ejemplo `Bretema`, y asígnale la capacidad F en **Configuración del área de trabajo › Licencia**.
 3. Tú necesitas rol de **Administrador** o **Miembro**. Quien vaya a usar la consola necesita al menos permiso **Ejecutar e interactuar** sobre la app.
 
@@ -27,9 +27,9 @@ No hace falta activar el acceso anónimo a datos de Fabric Apps: la consola exig
 
 Referencias:
 
-- [Ajustes del tenant para ontology (preview)](https://learn.microsoft.com/fabric/iq/ontology/overview-tenant-settings)
-- [Ajustes del tenant para el agente de datos](https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings)
-- [Crear una Fabric App](https://learn.microsoft.com/fabric/apps/create-app)
+- [Ajustes del tenant para ontology (preview)](https://learn.microsoft.com/fabric/iq/ontology/overview-tenant-settings?wt.mc_id=studentamb_637257)
+- [Ajustes del tenant para el agente de datos](https://learn.microsoft.com/fabric/data-science/data-agent-tenant-settings?wt.mc_id=studentamb_637257)
+- [Crear una Fabric App](https://learn.microsoft.com/fabric/apps/create-app?wt.mc_id=studentamb_637257)
 
 ## 3. Lakehouse
 

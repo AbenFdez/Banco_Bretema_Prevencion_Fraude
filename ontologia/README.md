@@ -391,4 +391,4 @@ Bajo cada respuesta, el agente indica la fuente (`Ontology_Bretema`), los pasos 
 | El agente no ve las decisiones de la consola | No se ejecutó el notebook 02 o no se actualizó el grafo después. |
 | Errores de lenguaje natural en el agente | Dos relaciones con el mismo nombre. En esta ontología todos son distintos. |
 
-Más ayuda: [solución de problemas de ontology](https://learn.microsoft.com/fabric/iq/ontology/resources-troubleshooting).
+Más ayuda: [solución de problemas de ontology](https://learn.microsoft.com/fabric/iq/ontology/resources-troubleshooting?wt.mc_id=studentamb_637257).

@@ -154,6 +154,16 @@ Detalle de columnas y cómo se generaron: [docs/modelo-datos.md](docs/modelo-dat
 - **La cadena de conexión del Eventstream es una clave.** No la subas al repositorio.
 - Los nombres de personas, empresas y comercios son inventados. Cualquier parecido con la realidad es casual.
 
+## Aprende Fabric
+
+Si quieres entender a fondo lo que usa esta demo, estos son los recursos oficiales de Microsoft Learn con los que la preparé:
+
+- [¿Qué es Microsoft Fabric?](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview?wt.mc_id=studentamb_637257)
+- [Inteligencia en tiempo real en Fabric](https://learn.microsoft.com/fabric/real-time-intelligence/overview?wt.mc_id=studentamb_637257): Eventhouse, Eventstream, paneles y Activator.
+- [Ruta de aprendizaje: comienza con Microsoft Fabric](https://learn.microsoft.com/training/paths/get-started-fabric/?wt.mc_id=studentamb_637257)
+- [Ruta de aprendizaje: inteligencia en tiempo real con Fabric](https://learn.microsoft.com/training/paths/explore-real-time-analytics-microsoft-fabric/?wt.mc_id=studentamb_637257)
+- [Certificación Fabric Data Engineer Associate (DP-700)](https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/?wt.mc_id=studentamb_637257) y su [guía de estudio](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700?wt.mc_id=studentamb_637257)
+
 ## Licencia
 
 [MIT](LICENSE). La carpeta `app/` parte de la plantilla de Fabric Apps (Rayfin) de Microsoft, también con licencia MIT.

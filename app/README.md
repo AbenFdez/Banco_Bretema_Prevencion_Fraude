@@ -101,7 +101,7 @@ Necesitas Node.js LTS (v20, v22 o v24), el tenant con **Fabric Apps (preview)** 
 
 4. **Ábrela** desde el área de trabajo `Bretema`: la app se ejecuta dentro del portal de Fabric (`embedded.only: true` en `rayfin.yml`) y usa la sesión que ya tienes abierta. El despliegue crea varios elementos llamados «Consola de alertas»: la consola es el de arriba, del que cuelgan los demás (su SQL database, el punto de conexión SQL de esta y la API `Consola_de_alertas_gql`), que no hay que tocar. Está explicado con captura en la [guía de la fase 7](../docs/paso-a-paso/07-fabric-app.md#la-consola-en-marcha).
 
-5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app).
+5. **Compártela** con quien vaya a usarla: necesita el permiso **Ejecutar e interactuar** sobre la app. Consulta [Compartir una Fabric App](https://learn.microsoft.com/fabric/apps/share-app?wt.mc_id=studentamb_637257).
 
 ## Conector y permisos
 

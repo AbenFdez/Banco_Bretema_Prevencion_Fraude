@@ -73,4 +73,12 @@ Alternativa sin ordenador: importa `notebooks/03_simulador_tiempo_real.ipynb`, c
 - Si el asistente del destino creó un mapeo propio o usaste `transacciones_json`.
 - Cualquier error del simulador al enviar, con su mensaje.
 
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [Introducción a Eventstream](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/overview?wt.mc_id=studentamb_637257)
+- [Origen de aplicación personalizada en Eventstream](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/add-source-custom-app?wt.mc_id=studentamb_637257)
+- [Enviar eventos con Python (`azure-eventhub`)](https://learn.microsoft.com/azure/event-hubs/event-hubs-python-get-started-send?wt.mc_id=studentamb_637257)
+
 Siguiente: [Fase 4 · KQL y panel en directo](04-kql-panel.md)

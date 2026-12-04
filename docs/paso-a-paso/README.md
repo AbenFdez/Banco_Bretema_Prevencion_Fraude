@@ -53,4 +53,4 @@ Una F2 da para toda la demo, pero conviene cuidar el consumo:
 - **Simulador**: ejecútalo en tu ordenador. Un notebook de Fabric mantiene una sesión abierta que consume unidades de capacidad.
 - **Real-Time Dashboard**: actualización automática cada 10 a 30 segundos solo mientras haces la demo; después, desactívala.
 - **Grafo de la ontología**: no programes refrescos frecuentes.
-- Si algo va lento, revisa la app **Microsoft Fabric Capacity Metrics**.
+- Si algo va lento, revisa la app [**Microsoft Fabric Capacity Metrics**](https://learn.microsoft.com/fabric/enterprise/metrics-app?wt.mc_id=studentamb_637257).
