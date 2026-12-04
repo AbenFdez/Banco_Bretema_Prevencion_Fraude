@@ -119,6 +119,9 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `87-app-consola-de-alertas.png` | Consola de alertas desplegada, con una alerta abierta | 31 (sustituye a la vista previa local); en el repo, falta llevarla a la diapositiva | ✅ |
 | `86-app-base-de-datos.png` | La SQL database de la app, con `RevisionAlertas` | Sin diapositiva todavía | ✅ |
 | `93-app-decididas-en-la-consola.png` | Pestaña «Decididas en la consola», con la primera decisión | 32 (opcional, sin hueco); en el repo, falta llevarla a la diapositiva | ✅ |
+| `94-app-acceso-directo-revisionalertas.png` | El acceso directo a las decisiones de la app en el Lakehouse | Sin diapositiva todavía | ✅ |
+| `96-notebook-02-revisiones-copiadas.png` | El resultado del notebook 02: la decisión, en el Lakehouse | Sin diapositiva todavía | ✅ |
+| `95-notebook-02-conectar-lakehouse.png` | El notebook 02 y cómo conectarlo al Lakehouse | Sin diapositiva todavía | ✅ |
 | `89-app-decision-formulario.png` | El formulario de decisión relleno | Sin diapositiva todavía | ✅ |
 | `92-app-decision-registrada.png` | La consola tras registrar la decisión | Sin diapositiva todavía | ✅ |
 | `88-app-elementos-en-el-area-de-trabajo.png` | La app y sus elementos hijos en el área de trabajo | Sin diapositiva todavía | ✅ |

@@ -25,7 +25,9 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 | `rayfin up` | ✅ `runtime`, `data`, `connectors` y `staticHosting` en *success* |
 | Abrir la consola desde el área de trabajo | ✅ Lee las 53 alertas abiertas del Lakehouse |
 | Registrar una decisión en la consola | ✅ `AL-00906`, fraude confirmado con bloqueo de tarjeta |
-| Acceso directo a `RevisionAlertas` y notebook 02 | Pendiente |
+| Acceso directo a `RevisionAlertas` en el Lakehouse | ✅ Una fila, la decisión sobre `AL-00906` |
+| Notebook 02: copiar las decisiones a `revisiones` | ✅ 1 revisión copiada |
+| Actualizar el grafo y preguntar al agente | Pendiente |
 
 ### La consola, en marcha
 
@@ -84,6 +86,66 @@ Esa fila es un registro de la tabla `dbo.RevisionAlertas` de la SQL database de 
 ![El formulario con el aviso Network error: Load failed](../../assets/capturas/90-app-decision-error-de-red.png)
 
 La capacidad se había reanudado unos minutos antes. La consola ya leía las alertas, pero la primera escritura no llegó a completarse. Cuatro minutos después, el mismo formulario se guardó sin problema, y la decisión quedó registrada una sola vez. Antes de una demo conviene reanudar la capacidad con margen y abrir la consola un rato antes.
+
+### Las decisiones, de vuelta al Lakehouse
+
+Las decisiones viven en la SQL database de la app. Para que el agente pueda responder sobre ellas tienen que llegar a la tabla `revisiones` del Lakehouse, que es la que está enlazada a la entidad **Revision** de la ontología. El primer paso es un **acceso directo**: el Lakehouse ve la tabla de la app sin copiarla.
+
+Con Fabric en inglés:
+
+1. Abre `Bretema_LH` en la vista **Lakehouse** (no en **SQL analytics endpoint**).
+2. En **Explorer**, despliega **Tables**. En los tres puntos (**…**) del esquema **dbo**, elige **New table shortcut**.
+3. En **New shortcut**, dentro de **Internal sources**, elige **Microsoft OneLake**.
+4. Elige **Consola de alertas**, el elemento de tipo **SQL database**, y pulsa **Next**.
+5. Despliega **Tables › dbo**, marca solo **RevisionAlertas**, pulsa **Next** y después **Create**.
+
+El acceso directo aparece en **Tables › dbo** con un icono de enlace, entre `oficinas` y `revisiones`. Al abrirlo, la vista previa muestra lo que la consola ha guardado:
+
+![El acceso directo RevisionAlertas en el Lakehouse: una fila con la decisión sobre AL-00906, fraude confirmado](../../assets/capturas/94-app-acceso-directo-revisionalertas.png)
+
+- **Una fila**, la decisión del 4 de diciembre: `AL-00906`, `bloquear_tarjeta` a `true`, el comentario y `Fraude confirmado`.
+- **`revisada_en`** está en hora UTC: `19:24:26`, que son las 20:24 de la península.
+- **`id`** es el identificador que la app da a cada decisión; **`analista_email`** y **`analista_id`** identifican a quien decidió. En la captura, esos dos valores están tapados.
+
+No hubo que esperar: la fila ya estaba disponible veinte minutos después de guardarla en la consola.
+
+El siguiente paso es el notebook `02_sincronizar_revisiones`, que copia esta tabla a `revisiones`. Para tenerlo en Fabric:
+
+1. En el área de trabajo `Bretema`, **Import › Notebook › From this computer › Upload**, y elige `notebooks/02_sincronizar_revisiones.ipynb` del repositorio.
+2. Abre el notebook. Recién importado no tiene ningún origen de datos: en **Explorer** pone *No data sources added*.
+3. Pulsa **Add data items** y elige **From OneLake catalog**. Marca `Bretema_LH` y añádelo. No uses **New lakehouse**, que crearía un Lakehouse vacío.
+
+![El notebook 02 recién importado, con el menú Add data items desplegado: From OneLake catalog, From Real-Time hub y New lakehouse](../../assets/capturas/95-notebook-02-conectar-lakehouse.png)
+
+4. Con `Bretema_LH` en el explorador, pulsa **Run all**.
+
+Al terminar, la celda que copia los datos dice cuántas decisiones ha traído, y la siguiente las muestra cruzadas con la tabla `alertas`, para ver el tipo de cada una:
+
+![El resultado del notebook 02: 1 revisiones copiadas a revisiones, y la tabla con la decisión sobre AL-00906, una ráfaga de operaciones con fraude confirmado](../../assets/capturas/96-notebook-02-revisiones-copiadas.png)
+
+En la captura están tapados el nombre de quien ejecutó la celda y el correo de la analista.
+
+**Un tropiezo: el Lakehouse por defecto.** En la primera ejecución, la celda que copia los datos falló con este mensaje, y Fabric canceló la siguiente:
+
+```text
+UnsupportedOperationException
+No default context found, please attach a lakehouse before running spark sql queries with partial namespaces.
+```
+
+El Lakehouse estaba añadido al notebook, pero no como predeterminado, y el código usa nombres de tabla cortos (`RevisionAlertas`, `revisiones`). En esta versión de los notebooks, el menú de los tres puntos del Lakehouse solo ofrece **Refresh** y **Remove**: no hay opción para marcarlo como predeterminado. La solución es una celda de configuración, la primera del notebook:
+
+```text
+%%configure -f
+{
+    "defaultLakehouse": {
+        "name": "Bretema_LH"
+    }
+}
+```
+
+`%%configure` tiene que ser lo primero de la celda. El notebook del repositorio ya la lleva.
+
+Después toca actualizar el grafo de la ontología, para que el agente vea la decisión.
 
 ### Los errores del despliegue
 

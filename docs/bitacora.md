@@ -16,10 +16,18 @@ Para cada sesión nueva, copia la plantilla del final.
 4. Rellenado el formulario de decisión de `AL-00906`: **Fraude confirmado**, bloqueo de la tarjeta `**** 9588` y un comentario.
 5. Primer intento de guardar, a las 20:20: *Network error: Load failed*. La decisión no se guardó.
 6. Segundo intento, a las 20:24: guardada. La consola muestra «Decisión registrada · AL-00906: fraude confirmado, con bloqueo de tarjeta», la alerta sale de la cola y aparece en **Decididas en la consola**, una sola vez.
+7. Fusionada en `main` la rama `docs/enlaces-learn`, que estaba pendiente en GitHub: sección «Para saber más» con enlaces a Microsoft Learn en las ocho guías de fase y «Aprende Fabric» en la portada. Antes se comprobaron los 35 enlaces, uno a uno: todos abren la página que anuncian.
+8. Creado en `Bretema_LH` el **acceso directo** a la tabla `RevisionAlertas` de la SQL database de la app (**Tables › dbo › New table shortcut › Microsoft OneLake**). La vista previa muestra una fila, la decisión sobre `AL-00906`.
+9. Importado el notebook `02_sincronizar_revisiones` y conectado a `Bretema_LH` (**Add data items › From OneLake catalog**). Primera ejecución con **Run all**, a las 20:53: la celda que copia los datos falla con *No default context found, please attach a lakehouse before running spark sql queries with partial namespaces*, y la siguiente queda cancelada.
+10. El menú del Lakehouse en el explorador del notebook solo ofrece **Refresh** y **Remove**; no deja marcarlo como predeterminado. Añadida al principio una celda `%%configure -f` con `defaultLakehouse: Bretema_LH`.
+11. Segunda ejecución, a las 21:03: correcta. «1 revisiones copiadas a revisiones», y la consulta final muestra la decisión sobre `AL-00906` con su tipo, *Ráfaga de operaciones*. La tabla `revisiones` del Lakehouse ya tiene la decisión de la consola.
 
 **Lo que aprendimos**
 - *Con la capacidad recién reanudada, la consola lee antes de poder escribir.* La lectura del Lakehouse funcionaba y la primera escritura en la SQL database de la app falló con un error de red. Minutos después, sin cambiar nada, funcionó. No hemos comprobado la causa exacta; lo que sí sabemos es que conviene reanudar la capacidad con margen antes de una demo y abrir la consola un rato antes.
 - *En Fabric, la app y sus elementos hijos comparten nombre.* Para abrir la consola hay que elegir el elemento padre. Si se abre un explorador de tablas, es la base de datos o su punto de conexión SQL.
+- *Añadir un Lakehouse a un notebook ya no lo convierte en el predeterminado.* Con los nombres de tabla cortos, Spark no sabe dónde buscar. Se arregla con una primera celda `%%configure -f` que fija `defaultLakehouse`. El notebook 02 del repositorio ya la lleva; queda por revisar si los notebooks 01 y 03 la necesitan al importarlos de nuevo.
+- *El acceso directo funcionó a la primera.* La SQL database de la app aparece entre los orígenes de OneLake como «Consola de alertas», de tipo SQL database, y su tabla `RevisionAlertas` ya tenía la fila veinte minutos después de guardarla. El acceso directo trae las columnas de la app tal cual, con `revisada_en` en UTC.
+- *Un archivo de cambios se aplica una sola vez.* Repetir `git am` con el mismo archivo da error y deja Git a medias; se sale con `git am --abort`, sin perder nada.
 - *La consola no toca el Lakehouse.* Lee las alertas de `app_alertas` y guarda las decisiones en su propia tabla, `dbo.RevisionAlertas`. Una alerta deja de estar pendiente porque tiene una decisión en la consola, no porque cambie su estado en el Lakehouse.
 
 **Probado**
@@ -33,9 +41,13 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/91-app-siguiente-alerta.png`: la siguiente alerta de la cola, con el formulario vacío.
 - `assets/capturas/92-app-decision-registrada.png`: la consola tras guardar, con el aviso de decisión registrada (correo tapado).
 - `assets/capturas/93-app-decididas-en-la-consola.png`: la pestaña **Decididas en la consola** (correo tapado en la cabecera y en la columna del analista).
+- `assets/capturas/94-app-acceso-directo-revisionalertas.png`: el acceso directo `RevisionAlertas` en el Lakehouse, con la fila de la decisión (correo e identificador de la analista tapados).
+- `assets/capturas/95-notebook-02-conectar-lakehouse.png`: el notebook 02 recién importado y el menú para conectarlo al Lakehouse.
+- `assets/capturas/96-notebook-02-revisiones-copiadas.png`: el resultado del notebook 02, con la decisión ya en `revisiones` (nombre y correo tapados).
 
 **Pendiente**
-- [ ] Fase 7: acceso directo a `RevisionAlertas` en el Lakehouse y notebook 02, para que el agente vea las decisiones.
+- [ ] Fase 7: actualizar el grafo y preguntar al agente por las decisiones de la consola.
+- [ ] Revisar si los notebooks 01 y 03 necesitan la celda `%%configure` al importarlos de nuevo.
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
 - [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).
 - [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID`.
