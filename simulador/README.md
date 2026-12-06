@@ -119,8 +119,10 @@ Al terminar, el simulador espera a que salgan los eventos pendientes de los esce
 - Generación de eventos y los cuatro escenarios, con salida a consola y a fichero, contra los CSV de `datos/`: 133 operaciones en un minuto con los valores por defecto, incluidas las 4 compras de la ráfaga (3 de ellas se enviaron al cerrar), identificadores únicos y todos los comercios y tarjetas existentes.
 - Creación del cliente de Event Hubs con una cadena de conexión de prueba.
 - Carga del simulador desde el notebook 03.
+- **Envío real al Eventstream** (4 de diciembre de 2026): 415 operaciones en la tabla `transacciones` a los cuatro minutos, ningún importe vacío y 1 segundo de retraso.
+- **Una ráfaga anunciada, encontrada por `fn_rafagas(15m)`** (6 de diciembre de 2026): el simulador anunció a las `18:34:17` UTC una ráfaga con la tarjeta `TJ-001250` y la función la devolvía a las `18:36`, con sus compras entre las `18:34:40` y las `18:34:58`.
 
-El envío real al Eventstream se comprueba con tu Eventstream, siguiendo los pasos 2 y 3. Anótalo en la [bitácora](../docs/bitacora.md).
+El detalle, con capturas, está en la [guía de la fase 3](../docs/paso-a-paso/03-eventstream-simulador.md) y en la [bitácora](../docs/bitacora.md).
 
 ## Problemas frecuentes
 
@@ -131,3 +133,4 @@ El envío real al Eventstream se comprueba con tu Eventstream, siguiendo los pas
 | El Eventstream recibe, pero la tabla no crece | El destino del Eventstream no está publicado o el mapeo no coincide. Revisa el nodo Eventhouse del Eventstream |
 | `fecha_hora` llega vacía en la tabla | El mapeo del destino trata `fecha_hora` como texto. Usa el mapeo `transacciones_json` de `kql/01_tablas.kql` |
 | Sin salida a internet en el portátil | Descarga el repositorio y usa `--datos datos` |
+| `ConnectError … [Errno 8] nodename nor servname provided, or not known` con el simulador ya enviando | El ordenador no encuentra la dirección del Eventstream. Lo más probable: la capacidad de Fabric se ha pausado, o se ha perdido la conexión a internet. Reanuda la capacidad, captura la clave otra vez y arranca de nuevo |

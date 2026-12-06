@@ -134,13 +134,61 @@ El 4 de diciembre, a los cuatro minutos de configurar el destino:
 
 Un detalle que conviene saber: la primera operación guardada es de las 22:03 (`21:03` UTC), y el simulador enviaba desde las 21:47. **Lo que llegó antes de configurar el destino no se guardó en la tabla.** En la demo, el destino tiene que estar configurado antes de arrancar.
 
-Para ver más: la consulta A1 de [`kql/03_consultas_demo.kql`](../../kql/03_consultas_demo.kql) y, cuando el simulador anuncie una ráfaga, `fn_rafagas(15m)`: en menos de un minuto debe salir esa tarjeta.
+Para ver más: la consulta A1 de [`kql/03_consultas_demo.kql`](../../kql/03_consultas_demo.kql).
+
+## 5. Una ráfaga, vista en directo
+
+Es la comprobación que cierra la fase: el simulador anuncia una ráfaga de fraude y la función `fn_rafagas` del Eventhouse la encuentra sola, sin que nadie le diga qué tarjeta buscar.
+
+**En la terminal.** Con la capacidad reanudada y el destino ya configurado, captura la clave y arranca el simulador como en los pasos 2 y 3. A los veinte segundos anuncia la primera ráfaga. La función necesita tres compras de la misma tarjeta, y la tercera llega entre 24 y 75 segundos después del aviso: espera un minuto largo antes de consultar.
+
+![La terminal: clave recibida, simulador en marcha y el aviso de una ráfaga de fraude con la tarjeta TJ-001250](../../assets/capturas/50-simulador-rafaga-anunciada.png)
+
+**En el Eventhouse.** En `Bretema_EH_queryset`:
+
+```kusto
+fn_rafagas(15m)
+```
+
+![El resultado de fn_rafagas(15m): una fila con la tarjeta TJ-001250, de Rocío Vidal Otero, oficina Vigo Centro](../../assets/capturas/51-eventhouse-rafaga-detectada.png)
+
+El 6 de diciembre:
+
+| Dónde | Qué se ve |
+| --- | --- |
+| Simulador, `18:34:17` UTC | Anuncia 3 compras online por 1.926,53 € con la tarjeta `TJ-001250` (`**** 5062`), de Rocío Vidal Otero, oficina Vigo Centro |
+| Eventhouse, `18:36` UTC | `fn_rafagas(15m)` devuelve **una fila**, con esa misma tarjeta, clienta (`CL-00915`) y oficina |
+| Columnas `inicio` y `fin` | De `18:34:40` a `18:34:58`: 18 segundos, que la columna `minutos` redondea a 0,3 |
+
+Dos cosas que explican los números:
+
+- **La primera compra llega 23 segundos después del aviso.** El simulador anuncia la ráfaga entera en el momento de decidirla y después envía sus compras una a una, separadas entre 8 y 25 segundos. Por eso `inicio` es posterior a la hora del aviso.
+- **La función no sabe nada del simulador.** Busca tarjetas con tres o más compras online seguidas en la ventana que se le pide (aquí, 15 minutos) y añade el nombre del cliente y de la oficina desde las tablas de referencia. Que devuelva justo la tarjeta anunciada es la prueba de que el camino entero funciona: simulador, Eventstream, tabla `transacciones` y función.
+
+Las columnas `operaciones`, `importe_total`, `comercios`, `paises` y `estado_tarjeta` quedan a la derecha, fuera de la captura: hay que desplazar la tabla para verlas.
+
+En la demo, este es el momento de enseñar el tiempo real: se deja el simulador en marcha, se espera al aviso en la terminal y se ejecuta `fn_rafagas(15m)` delante del público.
+
+## Al terminar: parar el simulador antes de pausar la capacidad
+
+Para el simulador con **Ctrl+C** y, después, pausa la capacidad en Azure. En ese orden.
+
+El 4 de diciembre, al final de la sesión, el simulador seguía enviando y terminó con este error:
+
+```text
+azure.eventhub.exceptions.ConnectError: Failed to initiate the connection due to exception:
+[Errno 8] nodename nor servname provided, or not known
+Error condition: ErrorCondition.SocketError
+```
+
+El mensaje dice que el ordenador ya no encuentra la dirección del Eventstream. No se pierde nada: lo enviado hasta ese momento está en la tabla. Lo más probable es que la capacidad se pausara con el simulador en marcha, aunque no lo hemos comprobado aparte. Al volver, basta con reanudar la capacidad, capturar la clave otra vez y arrancar de nuevo; el 6 de diciembre funcionó así a la primera.
 
 ## Qué apuntar en la bitácora
 
 - La latencia real: el valor de `retraso_segundos` en A1.
 - Si el asistente del destino creó un mapeo propio o usaste `transacciones_json`.
 - Cualquier error del simulador al enviar, con su mensaje.
+- La hora del aviso de una ráfaga y la fila que devuelve `fn_rafagas(15m)`.
 
 ## Para saber más
 

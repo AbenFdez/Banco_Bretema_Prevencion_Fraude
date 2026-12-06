@@ -121,6 +121,8 @@ Las capturas se guardan en [`assets/capturas/`](../../assets/capturas/) con esto
 | `94-app-acceso-directo-revisionalertas.png` | El acceso directo a las decisiones de la app en el Lakehouse | Sin diapositiva todavía | ✅ |
 | `49-eventhouse-transacciones-en-directo.png` | Las operaciones en tiempo real en el Eventhouse | Sin diapositiva todavía | ✅ |
 | `44-simulador-en-marcha.png` | El simulador enviando operaciones | Sin diapositiva todavía | ✅ |
+| `50-simulador-rafaga-anunciada.png` | La terminal con el aviso de una ráfaga de fraude | 16 (candidata); en el repo, falta llevarla a la diapositiva | ✅ |
+| `51-eventhouse-rafaga-detectada.png` | `fn_rafagas(15m)` encuentra la ráfaga anunciada | Sin diapositiva todavía | ✅ |
 | `45-eventstream-eventos-llegando.png` | La vista previa del Eventstream con los eventos | 17; en el repo, falta llevarla a la diapositiva | ✅ |
 | `100-agente-decision-de-la-consola.png` | El agente responde sobre la decisión de la consola | 32 (candidata); en el repo, falta llevarla a la diapositiva | ✅ |
 | `98-agente-sin-decisiones-todavia.png` | La primera respuesta del agente, antes de tiempo | Sin diapositiva | ✅ |

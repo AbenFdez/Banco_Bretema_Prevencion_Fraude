@@ -6,6 +6,37 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
+## 6 de diciembre de 2026 · Una ráfaga en directo
+
+**Hecho, en orden**
+
+1. Reanudada la capacidad en Azure.
+2. En una terminal nueva de VS Code, dentro de la carpeta del repositorio, lanzado el comando que espera la clave. En Fabric, `Bretema_ES` › `CustomEndpoint-Source` › **Details** › **Event Hub** › **SAS Key Authentication**: primero el ojo y después el icono de copiar de **Connection string-primary key**. A la primera: «Clave recibida: 221 caracteres».
+3. Simulador en marcha a las 19:33 (`18:33` UTC), 30 minutos, en esa misma terminal. A las `18:34:17` UTC anuncia la primera ráfaga: 3 compras online por 1.926,53 € con la tarjeta `TJ-001250` (`**** 5062`), de Rocío Vidal Otero, oficina Vigo Centro.
+4. En `Bretema_EH_queryset`, a las `18:36` UTC, `fn_rafagas(15m)`: **una fila**, con esa misma tarjeta, la clienta `CL-00915` y la oficina Vigo Centro. Las compras van de las `18:34:40` a las `18:34:58`.
+
+**Lo que aprendimos**
+- *El camino completo funciona sin tocar nada.* El destino del Eventstream configurado el día 4 siguió guardando dos días después, tras pausar y reanudar la capacidad. Solo hubo que capturar la clave y arrancar el simulador.
+- *La ráfaga llega un poco después del aviso.* El simulador la anuncia entera y luego envía sus compras separadas entre 8 y 25 segundos. Esta vez la primera llegó 23 segundos después del aviso. La función pide tres compras como mínimo, así que la ráfaga no existe para `fn_rafagas` hasta que llega la tercera: entre 24 y 75 segundos después del aviso. En la demo, tras el aviso conviene esperar un minuto largo antes de ejecutarla.
+- *El corte del simulador del día 4 fue, probablemente, la pausa de la capacidad.* Aquella noche terminó con `ConnectError … [Errno 8] nodename nor servname provided, or not known` hacia las 22:12, al final de la sesión. Es la explicación más probable, pero no la hemos comprobado ni reproducido a propósito. La regla que sale de ahí: parar el simulador con Ctrl+C **antes** de pausar la capacidad.
+- *El orden seguro para la clave funciona.* Pegar primero el comando que espera y copiar después la clave, con el ojo pulsado: sin reintentos.
+
+**Probado**
+- *Coincidencia entre el aviso y la función*: misma tarjeta (`TJ-001250`, `**** 5062`), misma clienta y misma oficina. La columna `minutos` da 0,3, que son los 18 segundos entre la primera compra y la última.
+- *Sin comprobar todavía*: el número de operaciones y el importe total que da la función (columnas `operaciones` e `importe_total`), que en la captura quedan a la derecha, fuera de la pantalla. El aviso decía 3 compras y 1.926,53 €.
+
+**Capturas**
+- `assets/capturas/50-simulador-rafaga-anunciada.png`: la terminal con la clave recibida, el simulador en marcha y el aviso de la ráfaga.
+- `assets/capturas/51-eventhouse-rafaga-detectada.png`: `fn_rafagas(15m)` en el Eventhouse, con la fila de la ráfaga.
+
+**Pendiente**
+- [ ] Desplazar la tabla de `fn_rafagas(15m)` a la derecha y anotar `operaciones` e `importe_total`.
+- [ ] Anotar qué mapeo quedó en el destino del Eventstream (`transacciones_json` o `transacciones_mapping`).
+- [ ] Lo que sigue pendiente del día 4: las otras dos decisiones en la consola, la pregunta de tarjetas distintas al agente, la recarga del grafo y los notebooks 01 y 03.
+- [ ] Fases 4 y 5, y la variante B de la ontología.
+
+---
+
 ## 4 de diciembre de 2026 · Fase 7 cerrada y fase 3 en directo
 
 **Hecho, en orden**
@@ -83,7 +114,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
 - [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).
 - [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID`.
-- [ ] Fase 3: anotar qué mapeo quedó en el destino (`transacciones_json` o `transacciones_mapping`) y probar `fn_rafagas(15m)` con una ráfaga anunciada.
+- [ ] Fase 3: anotar qué mapeo quedó en el destino (`transacciones_json` o `transacciones_mapping`).
+- [x] Fase 3: probar `fn_rafagas(15m)` con una ráfaga anunciada. Hecho el 6 de diciembre.
 - [ ] Fases 4 y 5, y la variante B de la ontología.
 
 ---

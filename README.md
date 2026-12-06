@@ -17,14 +17,14 @@ Datos, simulador y guía para construir **paso a paso** una demo de Microsoft Fa
 
 ## Estado de la demo
 
-La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **4 de diciembre de 2026**.
+La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **6 de diciembre de 2026**.
 
 | Fase | Qué se monta en Fabric | Estado | Guía con capturas | Material en el repositorio |
 | --- | --- | --- | --- | --- |
 | 0 | Capacidad F2 y área de trabajo `Bretema` | ✅ Hecha | [Preparación](docs/paso-a-paso/00-preparacion.md) | [Ajustes de Fabric](docs/configuracion-fabric.md) |
 | 1 | Lakehouse `Bretema_LH`, 11 tablas Delta | ✅ Hecha | [Lakehouse](docs/paso-a-paso/01-lakehouse.md) | [`datos/`](datos), [`notebooks/`](notebooks) |
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
-| 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
+| 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso. **Una ráfaga anunciada por el simulador aparece en `fn_rafagas(15m)`** con su tarjeta, clienta y oficina | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
@@ -38,7 +38,7 @@ Lo que ya está comprobado en Fabric:
 - Las seis tablas del Eventhouse, con filas y tipos verificados.
 - La cifra central de la historia: **23 de las 27 tarjetas con fraude confirmado pasaron por la Gasolineira Ponte Alta (85,2 %)**, con 93 tarjetas expuestas y el pico de 17 compras de riesgo del 7 de noviembre.
 
-## Lo último: la ontología, el agente y la Fabric App (3 y 4 de diciembre)
+## Lo último: la ontología, el agente, la Fabric App y el tiempo real (3 a 6 de diciembre)
 
 ![La ontología Ontology_Bretema en Microsoft Fabric: nueve tipos de entidad y doce relaciones](assets/capturas/61-ontologia-importada.png)
 
@@ -70,6 +70,10 @@ Con esto el ciclo está completo: la analista decide en la consola y, unos minut
 10. Poner en marcha el tiempo real ([guía de la fase 3](docs/paso-a-paso/03-eventstream-simulador.md)): el simulador envía unas 120 operaciones por minuto al Eventstream y llegan a la tabla `transacciones` del Eventhouse con un segundo de retraso.
 
 ![El Eventhouse con las operaciones en tiempo real: 415 operaciones, ningún importe vacío y 1 segundo de retraso](assets/capturas/49-eventhouse-transacciones-en-directo.png)
+
+11. Ver una ráfaga en directo (6 de diciembre): el simulador la anuncia en la terminal y la función `fn_rafagas(15m)` del Eventhouse la encuentra, con la tarjeta `TJ-001250`, su clienta y su oficina.
+
+![El resultado de fn_rafagas(15m) en el Eventhouse: una fila con la tarjeta TJ-001250, de Rocío Vidal Otero, oficina Vigo Centro](assets/capturas/51-eventhouse-rafaga-detectada.png)
 
 Siguiente: el panel en tiempo real y Activator (fases 4 y 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
