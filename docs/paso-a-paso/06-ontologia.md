@@ -216,7 +216,9 @@ Los pasos detallados, con las relaciones, las reglas y las instrucciones del age
 
 ## Dos variantes, dos ontologías
 
-La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventhouse. En la demo hacemos las dos variantes, cada una en su propio elemento Ontology, para enseñar qué se gana y qué se pierde con cada una. El archivo Turtle es el mismo; solo cambia dónde se enlazan Transaccion y Alerta.
+> **Decisión del 6 de diciembre de 2026:** en esta demo se monta solo la **variante A**, `Ontology_Bretema`, que es la que usan el agente y la consola. La variante B queda descrita aquí, sin montar ni probar, para otra demo.
+
+La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventhouse. La idea inicial era hacer las dos variantes, cada una en su propio elemento Ontology, para enseñar qué se gana y qué se pierde con cada una. El archivo Turtle es el mismo; solo cambia dónde se enlazan Transaccion y Alerta.
 
 | | Variante A · Todo en el Lakehouse | Variante B · Lakehouse y Eventhouse |
 | --- | --- | --- |
@@ -230,7 +232,7 @@ La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventho
 
 La tabla del principio de esta página describe la variante B. Para la variante A, enlaza Transaccion y Alerta al Lakehouse igual que las demás.
 
-Empieza por la variante A: es la que responde a las preguntas del punto de compromiso. Que las entidades del Eventhouse no entren en el grafo es lo que indicaba la documentación cuando se preparó la guía; anota en la bitácora lo que diga **Review validation** al materializarlo.
+La variante A es la que responde a las preguntas del punto de compromiso. Lo que dice la columna de la variante B no está comprobado aquí: que las entidades del Eventhouse no entren en el grafo es lo que indicaba la documentación cuando se preparó la guía. Quien la monte, que anote lo que diga **Review validation** al materializar el grafo.
 
 ## Preguntas para probar el agente
 
@@ -238,7 +240,7 @@ Empieza por la variante A: es la que responde a las preguntas del punto de compr
 | --- | --- |
 | ¿Cuántas alertas abiertas hay y qué oficinas tienen más? | 53; Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4 |
 | De las tarjetas con fraude confirmado desde el 15 de octubre, ¿en qué comercio coincidieron más en los 60 días anteriores? | Gasolineira Ponte Alta, 23 de 27 |
-| ¿Cuántas operaciones ha hecho en la última hora la tarjeta de la última ráfaga y en qué comercios? | La anunciada por el simulador (requiere Transaccion enlazada al Eventhouse) |
+| ¿Cuántas operaciones ha hecho en la última hora la tarjeta de la última ráfaga y en qué comercios? | La anunciada por el simulador. Solo con la variante B, que no se monta en esta demo; en directo, esa pregunta se responde con KQL (`fn_rafagas`) |
 
 Más preguntas y respuestas en el [guion de la demo](../guion-demo.md).
 

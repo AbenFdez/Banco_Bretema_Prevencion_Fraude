@@ -44,6 +44,7 @@ Para cada sesión nueva, copia la plantilla del final.
 20. Pregunta de las tarjetas distintas, a las `19:32` UTC: el agente da **23** para Ponte Alta (correcto) y **37** como total «desde esa fecha» (incorrecto: son 27; 37 es el total del histórico).
 21. Pregunta de control, con la resolución y la fecha explícitas: **27 y 10**, correcto, en 12 segundos.
 22. En la consola, con el filtro **Media** puesto, el detalle seguía mostrando `AL-00898` (alta, 96 puntos) con **Falso positivo** marcado. No se llegó a registrar nada. Las dos decisiones del guion quedan pendientes.
+23. Decisión de alcance: **la variante B de la ontología no se monta en esta demo**; se deja para otra. Con eso, lo que queda es comprobar el correo de Activator, las dos decisiones de la consola con sus preguntas al agente, los retoques del panel y el ensayo. La presentación se hará al final.
 
 **Lo que aprendimos**
 - *El camino completo funciona sin tocar nada.* El destino del Eventstream configurado el día 4 siguió guardando dos días después, tras pausar y reanudar la capacidad. Solo hubo que capturar la clave y arrancar el simulador.
@@ -95,7 +96,8 @@ Para cada sesión nueva, copia la plantilla del final.
 - [ ] Crear el conjunto de consultas `KQL_Fraude` con `kql/03_consultas_demo.kql`.
 - [ ] Anotar qué mapeo quedó en el destino del Eventstream (`transacciones_json` o `transacciones_mapping`).
 - [ ] Lo que sigue pendiente del día 4: las otras dos decisiones en la consola, la pregunta de tarjetas distintas al agente, la recarga del grafo y los notebooks 01 y 03.
-- [ ] La variante B de la ontología.
+- [x] La variante B de la ontología: **decidido no montarla en esta demo.** Queda descrita en la guía de la fase 6 para otra ocasión. La fase 6 se da por hecha con la variante A.
+- [ ] Ensayo completo de la demo con el guion.
 
 ---
 
