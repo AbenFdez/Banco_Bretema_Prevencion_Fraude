@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 6 de diciembre de 2026 · Una ráfaga en directo
+## 6 de diciembre de 2026 · Una ráfaga en directo y el panel en tiempo real
 
 **Hecho, en orden**
 
@@ -14,26 +14,49 @@ Para cada sesión nueva, copia la plantilla del final.
 2. En una terminal nueva de VS Code, dentro de la carpeta del repositorio, lanzado el comando que espera la clave. En Fabric, `Bretema_ES` › `CustomEndpoint-Source` › **Details** › **Event Hub** › **SAS Key Authentication**: primero el ojo y después el icono de copiar de **Connection string-primary key**. A la primera: «Clave recibida: 221 caracteres».
 3. Simulador en marcha a las 19:33 (`18:33` UTC), 30 minutos, en esa misma terminal. A las `18:34:17` UTC anuncia la primera ráfaga: 3 compras online por 1.926,53 € con la tarjeta `TJ-001250` (`**** 5062`), de Rocío Vidal Otero, oficina Vigo Centro.
 4. En `Bretema_EH_queryset`, a las `18:36` UTC, `fn_rafagas(15m)`: **una fila**, con esa misma tarjeta, la clienta `CL-00915` y la oficina Vigo Centro. Las compras van de las `18:34:40` a las `18:34:58`.
+5. Subido al repositorio el primer cambio del día (capturas 50 y 51).
+6. Consulta B6 a las `18:44` UTC, con el simulador diez minutos en marcha: **cuatro ráfagas**, las cuatro con `paso_por_ponte_alta = true` y su visita a la gasolinera entre el 4 y el 9 de octubre. La primera fila da 3 operaciones y 1.926,53 €: lo mismo que el aviso.
+
+*Fase 4 · El panel en tiempo real*
+
+7. Creado el Real-Time Dashboard `Fraude en directo` (**+ New item** › **Real-Time Dashboard**) y conectado a `Bretema_EH` desde **Add data source** › **Suggested from the Workspace**. En la misma lista sale el Eventhouse vacío de la ontología.
+8. Primer mosaico, **Stat**, con la consulta de operaciones del intervalo: 1.995 a las `18:50` UTC. El editor del mosaico tiene las pestañas **Data** y **Visual setup**, el **Query editor** y los botones **Apply** y **Discard**.
+9. Otros dos indicadores: importe aprobado (274.293,57 €) y alertas de prioridad alta (50).
+10. Gráfico de áreas de operaciones por minuto y canal, y tabla de ráfagas detectadas. Panel guardado con **cinco mosaicos** poco antes de las `19:00` UTC: 2.637 operaciones, 290.849,43 €, 52 alertas de prioridad alta y **9 ráfagas**.
 
 **Lo que aprendimos**
 - *El camino completo funciona sin tocar nada.* El destino del Eventstream configurado el día 4 siguió guardando dos días después, tras pausar y reanudar la capacidad. Solo hubo que capturar la clave y arrancar el simulador.
 - *La ráfaga llega un poco después del aviso.* El simulador la anuncia entera y luego envía sus compras separadas entre 8 y 25 segundos. Esta vez la primera llegó 23 segundos después del aviso. La función pide tres compras como mínimo, así que la ráfaga no existe para `fn_rafagas` hasta que llega la tercera: entre 24 y 75 segundos después del aviso. En la demo, tras el aviso conviene esperar un minuto largo antes de ejecutarla.
 - *El corte del simulador del día 4 fue, probablemente, la pausa de la capacidad.* Aquella noche terminó con `ConnectError … [Errno 8] nodename nor servname provided, or not known` hacia las 22:12, al final de la sesión. Es la explicación más probable, pero no la hemos comprobado ni reproducido a propósito. La regla que sale de ahí: parar el simulador con Ctrl+C **antes** de pausar la capacidad.
+- *La regla de ráfagas también salta con clientes normales.* De las nueve ráfagas del panel, siete son del simulador (una cada tres minutos, de 1.900 € a 2.600 €, todas de tarjetas que pasaron por Ponte Alta) y dos no: tres compras online pequeñas de dos clientes de Lalín, por 291,22 € y 101,24 €. El simulador solo lanza ráfagas sobre tarjetas de Ponte Alta, así que esas dos salen del tráfico normal. Es el falso positivo de la historia, visto en directo, y la columna `paso_por_ponte_alta` es lo que lo distingue.
+- *Una ráfaga puede crecer después de verla.* La de Silvia Fernández Barreiro tenía 3 compras y 1.787,60 € a las `18:44` y 4 compras y 1.903,56 € en el panel: la cuarta compra llegó después de la primera consulta.
+- *El panel de Fabric ha cambiado respecto a la guía.* El botón es **Add visual**, no «Agregar mosaico»; el origen se elige de una lista de sugeridos; y los parámetros `_startTime` y `_endTime` ya vienen con el selector **Time range** (**Last 1 hour** por defecto). La guía de la fase 4 está reescrita con lo que se ve hoy.
+- *Los mosaicos nacen pequeños.* Recién creados salen estrechos y con el título cortado; hay que ensancharlos y colocarlos a mano.
 - *El orden seguro para la clave funciona.* Pegar primero el comando que espera y copiar después la clave, con el ojo pulsado: sin reintentos.
 
 **Probado**
 - *Coincidencia entre el aviso y la función*: misma tarjeta (`TJ-001250`, `**** 5062`), misma clienta y misma oficina. La columna `minutos` da 0,3, que son los 18 segundos entre la primera compra y la última.
-- *Sin comprobar todavía*: el número de operaciones y el importe total que da la función (columnas `operaciones` e `importe_total`), que en la captura quedan a la derecha, fuera de la pantalla. El aviso decía 3 compras y 1.926,53 €.
+- *Operaciones e importe de la ráfaga*: la consulta B6 da 3 operaciones y 1.926,53 €, igual que el aviso del simulador.
+- *Cadencia de las ráfagas*: las siete con Ponte Alta empiezan a las 18:34, 18:37, 18:40, 18:43, 18:46, 18:49 y 18:52 UTC. Una cada tres minutos, el valor por defecto de `--cada-fraude`.
+- *Volumen*: 1.995 operaciones a los 16 minutos y 2.637 a los 21, unas 120 por minuto.
+- *Sin comprobar*: el indicador de alertas de prioridad alta (52) contra una cuenta hecha aparte, y el nombre exacto de las opciones de **Visual setup**, de las que no hay captura.
 
 **Capturas**
 - `assets/capturas/50-simulador-rafaga-anunciada.png`: la terminal con la clave recibida, el simulador en marcha y el aviso de la ráfaga.
 - `assets/capturas/51-eventhouse-rafaga-detectada.png`: `fn_rafagas(15m)` en el Eventhouse, con la fila de la ráfaga.
+- `assets/capturas/52-eventhouse-rafagas-ponte-alta.png`: la consulta B6, con cuatro ráfagas y su paso por Ponte Alta.
+- `assets/capturas/53-panel-origen-de-datos.png`: el panel recién creado y el menú **Add data source** (identificador del Eventhouse de la ontología tapado).
+- `assets/capturas/54-panel-primer-mosaico.png`: el editor del primer mosaico.
+- `assets/capturas/55-panel-tres-indicadores.png`: los tres indicadores recién creados.
+- `assets/capturas/56-panel-fraude-en-directo.png`: el panel con los cinco mosaicos.
 
 **Pendiente**
-- [ ] Desplazar la tabla de `fn_rafagas(15m)` a la derecha y anotar `operaciones` e `importe_total`.
+- [x] Anotar `operaciones` e `importe_total` de la ráfaga. Hecho con la consulta B6.
+- [ ] Panel: los mosaicos 5 (mapa), 6 (alertas por tipo), 7 (cola de alertas) y 9 (países); alinear los indicadores; activar la actualización automática y la regla de color.
+- [ ] Crear el conjunto de consultas `KQL_Fraude` con `kql/03_consultas_demo.kql`.
 - [ ] Anotar qué mapeo quedó en el destino del Eventstream (`transacciones_json` o `transacciones_mapping`).
 - [ ] Lo que sigue pendiente del día 4: las otras dos decisiones en la consola, la pregunta de tarjetas distintas al agente, la recarga del grafo y los notebooks 01 y 03.
-- [ ] Fases 4 y 5, y la variante B de la ontología.
+- [ ] Fase 5 y la variante B de la ontología.
 
 ---
 

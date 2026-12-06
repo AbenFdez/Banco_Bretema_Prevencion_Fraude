@@ -165,7 +165,7 @@ Dos cosas que explican los números:
 - **La primera compra llega 23 segundos después del aviso.** El simulador anuncia la ráfaga entera en el momento de decidirla y después envía sus compras una a una, separadas entre 8 y 25 segundos. Por eso `inicio` es posterior a la hora del aviso.
 - **La función no sabe nada del simulador.** Busca tarjetas con tres o más compras online seguidas en la ventana que se le pide (aquí, 15 minutos) y añade el nombre del cliente y de la oficina desde las tablas de referencia. Que devuelva justo la tarjeta anunciada es la prueba de que el camino entero funciona: simulador, Eventstream, tabla `transacciones` y función.
 
-Las columnas `operaciones`, `importe_total`, `comercios`, `paises` y `estado_tarjeta` quedan a la derecha, fuera de la captura: hay que desplazar la tabla para verlas.
+Las columnas `operaciones`, `importe_total`, `comercios`, `paises` y `estado_tarjeta` quedan a la derecha, fuera de la captura. La consulta B6 de la [fase 4](04-kql-panel.md) las enseña: **3 compras y 1.926,53 €**, lo mismo que anunció el simulador.
 
 En la demo, este es el momento de enseñar el tiempo real: se deja el simulador en marcha, se espera al aviso en la terminal y se ejecuta `fn_rafagas(15m)` delante del público.
 

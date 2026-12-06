@@ -25,7 +25,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 1 | Lakehouse `Bretema_LH`, 11 tablas Delta | ✅ Hecha | [Lakehouse](docs/paso-a-paso/01-lakehouse.md) | [`datos/`](datos), [`notebooks/`](notebooks) |
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
 | 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso. **Una ráfaga anunciada por el simulador aparece en `fn_rafagas(15m)`** con su tarjeta, clienta y oficina | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
-| 4 | Consultas KQL en directo y Real-Time Dashboard | ⏳ Pendiente | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
+| 4 | Consultas KQL en directo y Real-Time Dashboard | 🔧 En curso: panel `Fraude en directo` creado con **5 de 9 mosaicos** (tres indicadores, operaciones por minuto y canal, y ráfagas detectadas), con datos del simulador en directo | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
 | 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente ya responde sobre ella**. Probado con una decisión (`AL-00906`, fraude confirmado) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
@@ -75,7 +75,11 @@ Con esto el ciclo está completo: la analista decide en la consola y, unos minut
 
 ![El resultado de fn_rafagas(15m) en el Eventhouse: una fila con la tarjeta TJ-001250, de Rocío Vidal Otero, oficina Vigo Centro](assets/capturas/51-eventhouse-rafaga-detectada.png)
 
-Siguiente: el panel en tiempo real y Activator (fases 4 y 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+12. Empezar el panel en tiempo real ([guía de la fase 4](docs/paso-a-paso/04-kql-panel.md)): `Fraude en directo`, con cinco mosaicos. La tabla de ráfagas separa las siete del simulador, todas de tarjetas que pasaron por Ponte Alta, de dos clientes normales con tres compras pequeñas.
+
+![El panel Fraude en directo en Fabric: indicadores, operaciones por minuto y canal, y la tabla de ráfagas detectadas](assets/capturas/56-panel-fraude-en-directo.png)
+
+Siguiente: terminar el panel (mapa, alertas y países) y Activator (fase 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 
