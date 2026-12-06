@@ -26,7 +26,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
 | 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso. **Una ráfaga anunciada por el simulador aparece en `fn_rafagas(15m)`** con su tarjeta, clienta y oficina. El simulador **reintenta solo** si pierde la conexión | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ✅ Hecha: panel `Fraude en directo` con **cinco mosaicos** (tres indicadores, operaciones por minuto y canal, y ráfagas detectadas), con datos del simulador. Otros cuatro mosaicos quedan como opcionales | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
-| 5 | Activator: aviso cuando hay una ráfaga | ⏳ Pendiente | [Activator](docs/paso-a-paso/05-activator.md) | |
+| 5 | Activator: aviso cuando hay una ráfaga | 🔧 En curso: regla «Ráfaga de Fraude» creada en `ACT_Rafagas` sobre `fn_rafagas(10m)`, cada 5 minutos, con aviso por correo. Falta comprobar que el correo llega | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) en dos variantes y **agente de datos** | 🔧 En curso: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta. Falta la variante B | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
 | 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente ya responde sobre ella**. Probado con una decisión (`AL-00906`, fraude confirmado) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
@@ -81,7 +81,13 @@ Con esto el ciclo está completo: la analista decide en la consola y, unos minut
 
 13. Hacer el simulador resistente a los cortes: dos veces se paró con un error de conexión intermitente. Ahora avisa, reintenta durante cinco minutos y sigue; y hay una comprobación de conexión que no enseña la clave ([`scripts/comprobar_conexion_eventstream.py`](scripts/comprobar_conexion_eventstream.py)).
 
-Siguiente: Activator (fase 5). El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+14. Crear la alerta automática ([guía de la fase 5](docs/paso-a-paso/05-activator.md)): una regla de Activator que ejecuta `fn_rafagas(10m)` cada cinco minutos y avisa por correo de cada ráfaga, con el cliente, la oficina y el importe.
+
+![El panel Rules de Fabric: el Activator ACT_Rafagas con la regla Ráfaga de Fraude en marcha](assets/capturas/101-activator-regla-en-marcha.png)
+
+15. Comprobar con el agente el «23 de 27»: acierta las 23 tarjetas de Ponte Alta y, con una pregunta bien acotada, las 27 del total.
+
+Siguiente: comprobar el correo de Activator, registrar dos decisiones más en la consola y la variante B de la ontología. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 

@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 6 de diciembre de 2026 · Una ráfaga en directo, el panel en tiempo real y los cortes del simulador
+## 6 de diciembre de 2026 · Ráfagas en directo, el panel, los cortes del simulador y Activator
 
 **Hecho, en orden**
 
@@ -31,7 +31,19 @@ Para cada sesión nueva, copia la plantilla del final.
 13. Al preparar la fase 5, `fn_rafagas(10m)` salía vacía a las `19:08` UTC. La terminal del simulador lo explicó: la ejecución de las 19:34 no había terminado sus 30 minutos, **se había cortado** con `ConnectError … [Errno 8] nodename nor servname provided, or not known`, el mismo error del día 4. Por el panel, el corte fue entre las `18:53` y las `18:58` UTC, a los 22 minutos de arrancar. La capacidad estaba encendida.
 14. Relanzado a las `19:10` UTC: falla al conectar, con el mismo error.
 15. Comprobación desde esa terminal a las `19:14` UTC, sin enseñar la clave: conectan internet, Fabric y el Eventstream por los puertos 5671 y 443. El fallo es intermitente.
-16. Cambiado el simulador para que **reintente solo** al perder la conexión (cinco minutos por defecto, opción `--reintentar`) y añadido `scripts/comprobar_conexion_eventstream.py` con esa comprobación.
+16. Cambiado el simulador para que **reintente solo** al perder la conexión (cinco minutos por defecto, opción `--reintentar`) y añadido `scripts/comprobar_conexion_eventstream.py` con esa comprobación. Subido como tercer cambio del día.
+17. Simulador relanzado a las `19:18` UTC: arranca a la primera y anuncia una ráfaga de 4 compras por 1.576,64 € con la tarjeta `TJ-001823`, de Roi Novoa Otero, oficina Vigo Bouzas.
+
+*Fase 5 · Activator*
+
+18. Con esa fila en `fn_rafagas(10m)`, **Add alert** en el queryset. Regla «Ráfaga de Fraude»: cada 5 minutos, **On each event**, acción **Email** con asunto, titular y cinco columnas de contexto, guardada en un Activator nuevo, `ACT_Rafagas`. Creada hacia las `19:25` UTC; queda en **Running**.
+19. El correo no se llegó a comprobar: queda para otro momento.
+
+*El agente y el «23 de 27»*
+
+20. Pregunta de las tarjetas distintas, a las `19:32` UTC: el agente da **23** para Ponte Alta (correcto) y **37** como total «desde esa fecha» (incorrecto: son 27; 37 es el total del histórico).
+21. Pregunta de control, con la resolución y la fecha explícitas: **27 y 10**, correcto, en 12 segundos.
+22. En la consola, con el filtro **Media** puesto, el detalle seguía mostrando `AL-00898` (alta, 96 puntos) con **Falso positivo** marcado. No se llegó a registrar nada. Las dos decisiones del guion quedan pendientes.
 
 **Lo que aprendimos**
 - *El camino completo funciona sin tocar nada.* El destino del Eventstream configurado el día 4 siguió guardando dos días después, tras pausar y reanudar la capacidad. Solo hubo que capturar la clave y arrancar el simulador.
@@ -44,6 +56,9 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Una ráfaga puede crecer después de verla.* La de Silvia Fernández Barreiro tenía 3 compras y 1.787,60 € a las `18:44` y 4 compras y 1.903,56 € en el panel: la cuarta compra llegó después de la primera consulta.
 - *El panel de Fabric ha cambiado respecto a la guía.* El botón es **Add visual**, no «Agregar mosaico»; el origen se elige de una lista de sugeridos; y los parámetros `_startTime` y `_endTime` ya vienen con el selector **Time range** (**Last 1 hour** por defecto). La guía de la fase 4 está reescrita con lo que se ve hoy.
 - *Los mosaicos nacen pequeños.* Recién creados salen estrechos y con el título cortado; hay que ensancharlos y colocarlos a mano.
+- *El agente deja caer filtros sin avisar.* Con dos cuentas en una pregunta, aplicó la fecha a la primera y no a la segunda, y etiquetó el resultado como si la hubiera aplicado. Segunda vez que da una respuesta equivocada con total seguridad (la primera, el día 4). Las cifras de la demo se llevan comprobadas, y las preguntas, de una en una.
+- *En la consola, cambiar el filtro no cambia la alerta abierta.* El detalle de la derecha sigue en la última alerta seleccionada. Antes de registrar una decisión hay que mirar el identificador de la cabecera.
+- *Activator trae valores por defecto que hay que cambiar*: el asunto, el titular y el nombre del elemento («My activator»). Y el contexto viene vacío.
 - *El orden seguro para la clave funciona.* Pegar primero el comando que espera y copiar después la clave, con el ojo pulsado: sin reintentos.
 
 **Probado**
@@ -64,12 +79,19 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/56-panel-fraude-en-directo.png`: el panel con los cinco mosaicos.
 - `assets/capturas/57-simulador-error-de-conexion.png`: el final del error de conexión en la terminal.
 - `assets/capturas/58-simulador-diagnostico-conexion.png`: la comprobación de conexión, con todo conectando cuatro minutos después del fallo.
+- `assets/capturas/59-activator-regla.png`: el panel **Add rule** relleno (nombre de la destinataria tapado; el nombre del elemento se cambió a `ACT_Rafagas` antes de crear).
+- `assets/capturas/101-activator-regla-en-marcha.png`: el panel **Rules** con la regla en marcha.
+- `assets/capturas/102-agente-23-tarjetas-ponte-alta.png`: el agente responde 23 y 37.
+- `assets/capturas/103-agente-pregunta-de-control.png`: el agente responde 27 y 10.
 
 **Pendiente**
 - [x] Anotar `operaciones` e `importe_total` de la ráfaga. Hecho con la consulta B6.
 - [ ] Panel: alinear los indicadores y activar la actualización automática antes de la demo. Los mosaicos 5, 6, 7 y 9 quedan como opcionales.
 - [ ] Simulador: ver el reintento actuar en un corte real, y averiguar la causa de los cortes (probar con otra red y sin VPN, si la hay).
-- [ ] Fase 5: crear la alerta de Activator sobre `fn_rafagas(10m)`.
+- [x] Fase 5: crear la alerta de Activator sobre `fn_rafagas(10m)`. Hecho.
+- [ ] Fase 5: comprobar que llega el correo, con su captura y la hora. Si la cuenta no tiene buzón, cambiar la acción.
+- [ ] Confirmar que la regla de Activator quedó parada al terminar la sesión.
+- [x] Hacer al agente la pregunta de tarjetas distintas (23 de 27). Hecho, con la pregunta de control.
 - [ ] Crear el conjunto de consultas `KQL_Fraude` con `kql/03_consultas_demo.kql`.
 - [ ] Anotar qué mapeo quedó en el destino del Eventstream (`transacciones_json` o `transacciones_mapping`).
 - [ ] Lo que sigue pendiente del día 4: las otras dos decisiones en la consola, la pregunta de tarjetas distintas al agente, la recarga del grafo y los notebooks 01 y 03.
@@ -151,7 +173,7 @@ Para cada sesión nueva, copia la plantilla del final.
 - [ ] Confirmar que la recarga del grafo terminó (aviso *Data load completed* con la hora del 4 de diciembre) y anotar el nombre exacto de la opción de **Load data**.
 - [ ] Registrar en la consola las otras dos decisiones del guion (`AL-00912` y `AL-00928`) y repetir las preguntas P7 y P8.
 - [ ] Revisar si los notebooks 01 y 03 necesitan la celda `%%configure` al importarlos de nuevo.
-- [ ] Hacer al agente la pregunta de tarjetas distintas (23 de 27).
+- [x] Hacer al agente la pregunta de tarjetas distintas (23 de 27). Hecho el 6 de diciembre.
 - [ ] Llevar a la presentación las capturas del agente (diapositiva 30) y de la consola (31 y 32).
 - [ ] Renombrar la variable `BRETEMA_LAKEHOUSE_ID`.
 - [ ] Fase 3: anotar qué mapeo quedó en el destino (`transacciones_json` o `transacciones_mapping`).

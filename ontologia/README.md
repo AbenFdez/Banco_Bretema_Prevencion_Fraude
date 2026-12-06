@@ -378,6 +378,25 @@ Acierta el comercio, en 32 segundos: **Gasolineira Ponte Alta (CO-0188)**. La ci
 ¿Cuántas tarjetas distintas con fraude confirmado desde el 15 de octubre pasaron por la Gasolineira Ponte Alta en los 60 días anteriores a su fraude? ¿Y cuántas tarjetas con fraude confirmado hay en total desde esa fecha?
 ```
 
+**El «23 de 27», el 6 de diciembre.** Hecha esa pregunta (escrita a mano, con «en total en esa fecha» en lugar de «desde esa fecha»), el agente acierta la primera cifra y falla la segunda:
+
+![Respuesta del agente: 23 tarjetas distintas pasaron por Ponte Alta; 37 tarjetas con fraude confirmado en total](../assets/capturas/102-agente-23-tarjetas-ponte-alta.png)
+
+| Lo que dice el agente | Lo que hay en los CSV |
+| --- | --- |
+| 23 tarjetas con fraude confirmado pasaron por Ponte Alta en los 60 días anteriores | 23. Correcto |
+| 37 tarjetas con fraude confirmado «desde esa fecha, sin filtrar por comercio» | **27** desde el 15 de octubre. 37 es el total del histórico, de junio a noviembre |
+
+El 37 no es un número inventado: es la cuenta sin el filtro de fecha. Lo que falla es la etiqueta, que dice «desde esa fecha». Una pregunta de control, con la resolución y la fecha dichas de forma explícita, lo deja claro:
+
+```text
+¿Cuántas tarjetas distintas tienen alguna alerta con resolución "Fraude confirmado" y fecha de alerta desde el 15 de octubre de 2026? ¿Y cuántas con fecha anterior?
+```
+
+![Respuesta del agente a la pregunta de control: 27 tarjetas desde el 15 de octubre de 2026 y 10 con fecha anterior](../assets/capturas/103-agente-pregunta-de-control.png)
+
+**27 y 10**, correcto, en 12 segundos. Para la demo: el «23 de 27» se cuenta en dos preguntas, y las cifras se llevan comprobadas de antemano. El agente no avisa cuando deja caer un filtro.
+
 Bajo cada respuesta, el agente indica la fuente (`Ontology_Bretema`), los pasos y el tiempo. El desplegable **1 step completed** enseña la consulta que ha lanzado.
 
 ## Problemas frecuentes

@@ -57,7 +57,13 @@ Respuesta esperada: **Gasolineira Ponte Alta (Vigo)**. Pasaron por ella **23 de 
 
 En la prueba del 3 de diciembre el agente acertó el comercio, pero contó operaciones: «32 transacciones». Es el dato correcto (las 23 tarjetas hicieron 32 operaciones allí). Si en la demo vuelve a responder así, sigue con esta pregunta:
 
-> ¿Cuántas tarjetas distintas con fraude confirmado desde el 15 de octubre pasaron por la Gasolineira Ponte Alta en los 60 días anteriores a su fraude? ¿Y cuántas tarjetas con fraude confirmado hay en total desde esa fecha?
+> ¿Cuántas tarjetas distintas con fraude confirmado desde el 15 de octubre pasaron por la Gasolineira Ponte Alta en los 60 días anteriores a su fraude?
+
+Respuesta esperada: **23**. Y, para el total, esta otra:
+
+> ¿Cuántas tarjetas distintas tienen alguna alerta con resolución "Fraude confirmado" y fecha de alerta desde el 15 de octubre de 2026? ¿Y cuántas con fecha anterior?
+
+Respuesta esperada: **27 y 10**. Hazlas por separado. En la prueba del 6 de diciembre, con las dos cuentas en una sola pregunta, el agente dio bien el 23 y como total dijo 37, que es el total del histórico sin el filtro de fecha; con la segunda pregunta respondió 27 y 10.
 
 > Ninguna alerta decía «Ponte Alta». Para llegar ahí el agente ha recorrido Alerta → Tarjeta → Transacción → Comercio. Eso es lo que aporta la ontología frente a preguntar a una tabla.
 
