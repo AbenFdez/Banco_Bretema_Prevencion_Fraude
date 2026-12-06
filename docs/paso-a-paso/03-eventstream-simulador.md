@@ -169,11 +169,9 @@ Las columnas `operaciones`, `importe_total`, `comercios`, `paises` y `estado_tar
 
 En la demo, este es el momento de enseñar el tiempo real: se deja el simulador en marcha, se espera al aviso en la terminal y se ejecuta `fn_rafagas(15m)` delante del público.
 
-## Al terminar: parar el simulador antes de pausar la capacidad
+## Si el simulador pierde la conexión
 
-Para el simulador con **Ctrl+C** y, después, pausa la capacidad en Azure. En ese orden.
-
-El 4 de diciembre, al final de la sesión, el simulador seguía enviando y terminó con este error:
+Ha pasado dos veces, y las dos con el mismo mensaje:
 
 ```text
 azure.eventhub.exceptions.ConnectError: Failed to initiate the connection due to exception:
@@ -181,7 +179,47 @@ azure.eventhub.exceptions.ConnectError: Failed to initiate the connection due to
 Error condition: ErrorCondition.SocketError
 ```
 
-El mensaje dice que el ordenador ya no encuentra la dirección del Eventstream. No se pierde nada: lo enviado hasta ese momento está en la tabla. Lo más probable es que la capacidad se pausara con el simulador en marcha, aunque no lo hemos comprobado aparte. Al volver, basta con reanudar la capacidad, capturar la clave otra vez y arrancar de nuevo; el 6 de diciembre funcionó así a la primera.
+![El final del error en la terminal: ConnectError, Errno 8, nodename nor servname provided, or not known](../../assets/capturas/57-simulador-error-de-conexion.png)
+
+El mensaje dice que el ordenador no ha conseguido averiguar la dirección del servidor del Eventstream.
+
+| Día | Qué pasó |
+| --- | --- |
+| 4 de diciembre | El simulador se cortó a los 25 minutos de arrancar |
+| 6 de diciembre | Se cortó a los 22 minutos, entre las `18:53` y las `18:58` UTC, **con la capacidad encendida**: el panel y las consultas funcionaban a la vez. Al relanzarlo, a las `19:10`, falló de nuevo al conectar. Cuatro minutos después, la comprobación de abajo conectaba con todo |
+
+**Qué sabemos y qué no.** Es un fallo **intermitente** al resolver el nombre del servidor desde el ordenador: aparece, dura unos minutos y se va. No es la clave (un error de clave da otro mensaje) y no es la pausa de la capacidad, que fue la primera sospecha el día 4: el día 6 pasó con la capacidad encendida. La causa exacta no la hemos encontrado. Los dos cortes llegaron pasados veinte minutos de envío; con dos casos, no se puede decir si es casualidad.
+
+**Cómo comprobarlo.** En la terminal que tiene la clave:
+
+```bash
+python scripts/comprobar_conexion_eventstream.py
+```
+
+No enseña la clave ni el nombre del servidor; solo dice si cada destino conecta:
+
+![La comprobación en la terminal: la clave tiene 221 caracteres y conectan Internet, Fabric y el Eventstream por los puertos 5671 y 443](../../assets/capturas/58-simulador-diagnostico-conexion.png)
+
+| Resultado | Qué significa |
+| --- | --- |
+| Fallan todas las líneas | No hay internet |
+| Solo fallan las del Eventstream | Una VPN, un cortafuegos o la red de la oficina cortan el puerto 5671. Prueba con otra red |
+| Todo conecta | El corte fue pasajero: vuelve a lanzar el simulador |
+
+**El arreglo.** Hasta el 6 de diciembre el simulador se paraba al primer corte. Desde entonces **reintenta solo**: avisa, espera y vuelve a conectar durante cinco minutos, y al recuperar la conexión envía lo pendiente con su hora original. Los avisos tienen esta forma (las horas son un ejemplo):
+
+```text
+[18:56:02] Sin conexión con el Eventstream (ConnectError: …). Reintentando hasta 5 min; Ctrl+C para parar.
+[18:56:40] Conexión recuperada tras 38 s. Sigue el envío.
+```
+
+El plazo se cambia con `--reintentar` (en minutos; `0` vuelve al comportamiento anterior). Un error de clave no se reintenta: falla al momento. El reintento está probado con cortes simulados y contra una dirección que no existe; **falta verlo actuar en un corte real**.
+
+En la demo, mientras dura un corte no llegan operaciones nuevas al panel. Si pasa, se nota en el gráfico de operaciones por minuto, que cae a cero y se recupera.
+
+## Al terminar
+
+Para el simulador con **Ctrl+C** y, después, pausa la capacidad en Azure. No hay prueba de que hacerlo al revés rompa nada, pero un simulador enviando a una capacidad pausada no sirve y solo deja errores en la terminal.
 
 ## Qué apuntar en la bitácora
 

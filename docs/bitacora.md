@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 6 de diciembre de 2026 · Una ráfaga en directo y el panel en tiempo real
+## 6 de diciembre de 2026 · Una ráfaga en directo, el panel en tiempo real y los cortes del simulador
 
 **Hecho, en orden**
 
@@ -23,11 +23,23 @@ Para cada sesión nueva, copia la plantilla del final.
 8. Primer mosaico, **Stat**, con la consulta de operaciones del intervalo: 1.995 a las `18:50` UTC. El editor del mosaico tiene las pestañas **Data** y **Visual setup**, el **Query editor** y los botones **Apply** y **Discard**.
 9. Otros dos indicadores: importe aprobado (274.293,57 €) y alertas de prioridad alta (50).
 10. Gráfico de áreas de operaciones por minuto y canal, y tabla de ráfagas detectadas. Panel guardado con **cinco mosaicos** poco antes de las `19:00` UTC: 2.637 operaciones, 290.849,43 €, 52 alertas de prioridad alta y **9 ráfagas**.
+11. Subido al repositorio el segundo cambio del día (capturas 52 a 56).
+12. Decisión: **el panel se queda en cinco mosaicos**. Los otros cuatro se hacen igual y no enseñan nada nuevo; quedan como opcionales.
+
+*El simulador se corta*
+
+13. Al preparar la fase 5, `fn_rafagas(10m)` salía vacía a las `19:08` UTC. La terminal del simulador lo explicó: la ejecución de las 19:34 no había terminado sus 30 minutos, **se había cortado** con `ConnectError … [Errno 8] nodename nor servname provided, or not known`, el mismo error del día 4. Por el panel, el corte fue entre las `18:53` y las `18:58` UTC, a los 22 minutos de arrancar. La capacidad estaba encendida.
+14. Relanzado a las `19:10` UTC: falla al conectar, con el mismo error.
+15. Comprobación desde esa terminal a las `19:14` UTC, sin enseñar la clave: conectan internet, Fabric y el Eventstream por los puertos 5671 y 443. El fallo es intermitente.
+16. Cambiado el simulador para que **reintente solo** al perder la conexión (cinco minutos por defecto, opción `--reintentar`) y añadido `scripts/comprobar_conexion_eventstream.py` con esa comprobación.
 
 **Lo que aprendimos**
 - *El camino completo funciona sin tocar nada.* El destino del Eventstream configurado el día 4 siguió guardando dos días después, tras pausar y reanudar la capacidad. Solo hubo que capturar la clave y arrancar el simulador.
 - *La ráfaga llega un poco después del aviso.* El simulador la anuncia entera y luego envía sus compras separadas entre 8 y 25 segundos. Esta vez la primera llegó 23 segundos después del aviso. La función pide tres compras como mínimo, así que la ráfaga no existe para `fn_rafagas` hasta que llega la tercera: entre 24 y 75 segundos después del aviso. En la demo, tras el aviso conviene esperar un minuto largo antes de ejecutarla.
-- *El corte del simulador del día 4 fue, probablemente, la pausa de la capacidad.* Aquella noche terminó con `ConnectError … [Errno 8] nodename nor servname provided, or not known` hacia las 22:12, al final de la sesión. Es la explicación más probable, pero no la hemos comprobado ni reproducido a propósito. La regla que sale de ahí: parar el simulador con Ctrl+C **antes** de pausar la capacidad.
+- *El corte del simulador no era la pausa de la capacidad.* Era la primera sospecha para el corte del día 4, y así quedó escrito en el primer cambio de hoy. Horas después volvió a pasar con la capacidad encendida, así que esa explicación queda descartada como causa única. Lo que sabemos: el ordenador deja de resolver el nombre del servidor del Eventstream durante unos minutos y luego vuelve. Lo que no sabemos: por qué. Los dos cortes llegaron a los 25 y a los 22 minutos de envío; con dos casos no se puede decir si es casualidad.
+- *No dar por terminado lo que no se ha visto terminar.* Se dio por hecho que el simulador había acabado sus 30 minutos porque la terminal había cambiado de nombre. Había fallado unos minutos antes. La línea que lo confirma es `Fin: N operaciones enviadas`, y hay que buscarla.
+- *Un programa de demo no puede rendirse al primer corte.* El simulador enviaba un lote por segundo y, si uno fallaba, terminaba. Ahora reintenta durante cinco minutos y sigue.
+- *Las pistas estaban en el panel.* El gráfico acababa en las 18:55 y en la tabla faltaba la ráfaga de esa hora. Se leyó como «el minuto en curso, incompleto».
 - *La regla de ráfagas también salta con clientes normales.* De las nueve ráfagas del panel, siete son del simulador (una cada tres minutos, de 1.900 € a 2.600 €, todas de tarjetas que pasaron por Ponte Alta) y dos no: tres compras online pequeñas de dos clientes de Lalín, por 291,22 € y 101,24 €. El simulador solo lanza ráfagas sobre tarjetas de Ponte Alta, así que esas dos salen del tráfico normal. Es el falso positivo de la historia, visto en directo, y la columna `paso_por_ponte_alta` es lo que lo distingue.
 - *Una ráfaga puede crecer después de verla.* La de Silvia Fernández Barreiro tenía 3 compras y 1.787,60 € a las `18:44` y 4 compras y 1.903,56 € en el panel: la cuarta compra llegó después de la primera consulta.
 - *El panel de Fabric ha cambiado respecto a la guía.* El botón es **Add visual**, no «Agregar mosaico»; el origen se elige de una lista de sugeridos; y los parámetros `_startTime` y `_endTime` ya vienen con el selector **Time range** (**Last 1 hour** por defecto). La guía de la fase 4 está reescrita con lo que se ve hoy.
@@ -40,6 +52,7 @@ Para cada sesión nueva, copia la plantilla del final.
 - *Cadencia de las ráfagas*: las siete con Ponte Alta empiezan a las 18:34, 18:37, 18:40, 18:43, 18:46, 18:49 y 18:52 UTC. Una cada tres minutos, el valor por defecto de `--cada-fraude`.
 - *Volumen*: 1.995 operaciones a los 16 minutos y 2.637 a los 21, unas 120 por minuto.
 - *Sin comprobar*: el indicador de alertas de prioridad alta (52) contra una cuenta hecha aparte, y el nombre exacto de las opciones de **Visual setup**, de las que no hay captura.
+- *Reintento del simulador*, con un cliente de pruebas que falla a voluntad: se recupera tras tres cortes y envía los eventos una sola vez; con `--reintentar 0` falla a la primera; un error de autenticación no se reintenta; un corte más largo que el plazo termina con el error. Con la librería real contra una dirección que no existe: avisa, reintenta y termina al agotar el plazo. Los avisos no enseñan el nombre del servidor. **Sin comprobar en un corte real.**
 
 **Capturas**
 - `assets/capturas/50-simulador-rafaga-anunciada.png`: la terminal con la clave recibida, el simulador en marcha y el aviso de la ráfaga.
@@ -49,14 +62,18 @@ Para cada sesión nueva, copia la plantilla del final.
 - `assets/capturas/54-panel-primer-mosaico.png`: el editor del primer mosaico.
 - `assets/capturas/55-panel-tres-indicadores.png`: los tres indicadores recién creados.
 - `assets/capturas/56-panel-fraude-en-directo.png`: el panel con los cinco mosaicos.
+- `assets/capturas/57-simulador-error-de-conexion.png`: el final del error de conexión en la terminal.
+- `assets/capturas/58-simulador-diagnostico-conexion.png`: la comprobación de conexión, con todo conectando cuatro minutos después del fallo.
 
 **Pendiente**
 - [x] Anotar `operaciones` e `importe_total` de la ráfaga. Hecho con la consulta B6.
-- [ ] Panel: los mosaicos 5 (mapa), 6 (alertas por tipo), 7 (cola de alertas) y 9 (países); alinear los indicadores; activar la actualización automática y la regla de color.
+- [ ] Panel: alinear los indicadores y activar la actualización automática antes de la demo. Los mosaicos 5, 6, 7 y 9 quedan como opcionales.
+- [ ] Simulador: ver el reintento actuar en un corte real, y averiguar la causa de los cortes (probar con otra red y sin VPN, si la hay).
+- [ ] Fase 5: crear la alerta de Activator sobre `fn_rafagas(10m)`.
 - [ ] Crear el conjunto de consultas `KQL_Fraude` con `kql/03_consultas_demo.kql`.
 - [ ] Anotar qué mapeo quedó en el destino del Eventstream (`transacciones_json` o `transacciones_mapping`).
 - [ ] Lo que sigue pendiente del día 4: las otras dos decisiones en la consola, la pregunta de tarjetas distintas al agente, la recarga del grafo y los notebooks 01 y 03.
-- [ ] Fase 5 y la variante B de la ontología.
+- [ ] La variante B de la ontología.
 
 ---
 

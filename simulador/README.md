@@ -102,6 +102,7 @@ Importa `notebooks/03_simulador_tiempo_real.ipynb`, cambia el lenguaje del noteb
 | `--cada-importe` | 4 | Minutos entre importes inusuales |
 | `--cada-bloqueada` | 6 | Minutos entre intentos con tarjetas bloqueadas |
 | `--semilla` | ninguna | Repite la misma simulación |
+| `--reintentar` | 5 | Minutos que reintenta el envío si se pierde la conexión con el Eventstream; `0` no reintenta |
 | `--datos` | GitHub | Carpeta local o URL con los CSV |
 | `--fichero` | `transacciones_tiempo_real.jsonl` | Salida con `--destino fichero` |
 
@@ -121,6 +122,7 @@ Al terminar, el simulador espera a que salgan los eventos pendientes de los esce
 - Carga del simulador desde el notebook 03.
 - **Envío real al Eventstream** (4 de diciembre de 2026): 415 operaciones en la tabla `transacciones` a los cuatro minutos, ningún importe vacío y 1 segundo de retraso.
 - **Una ráfaga anunciada, encontrada por `fn_rafagas(15m)`** (6 de diciembre de 2026): el simulador anunció a las `18:34:17` UTC una ráfaga con la tarjeta `TJ-001250` y la función la devolvía a las `18:36`, con sus compras entre las `18:34:40` y las `18:34:58`.
+- **Reintento al perder la conexión** (6 de diciembre de 2026), con un cliente de pruebas que falla a voluntad: se recupera tras tres cortes y envía los eventos una sola vez; con `--reintentar 0` falla a la primera; un error de autenticación no se reintenta; y si el corte dura más que el plazo, termina con el error. También con la librería real contra una dirección que no existe: avisa, reintenta y termina al agotar el plazo. **Falta verlo en un corte real.**
 
 El detalle, con capturas, está en la [guía de la fase 3](../docs/paso-a-paso/03-eventstream-simulador.md) y en la [bitácora](../docs/bitacora.md).
 
@@ -133,4 +135,4 @@ El detalle, con capturas, está en la [guía de la fase 3](../docs/paso-a-paso/0
 | El Eventstream recibe, pero la tabla no crece | El destino del Eventstream no está publicado o el mapeo no coincide. Revisa el nodo Eventhouse del Eventstream |
 | `fecha_hora` llega vacía en la tabla | El mapeo del destino trata `fecha_hora` como texto. Usa el mapeo `transacciones_json` de `kql/01_tablas.kql` |
 | Sin salida a internet en el portátil | Descarga el repositorio y usa `--datos datos` |
-| `ConnectError … [Errno 8] nodename nor servname provided, or not known` con el simulador ya enviando | El ordenador no encuentra la dirección del Eventstream. Lo más probable: la capacidad de Fabric se ha pausado, o se ha perdido la conexión a internet. Reanuda la capacidad, captura la clave otra vez y arranca de nuevo |
+| `Sin conexión con el Eventstream (ConnectError … [Errno 8] nodename nor servname provided, or not known)` | El ordenador no consigue resolver la dirección del Eventstream. Ha pasado dos veces, de forma intermitente y con la capacidad encendida. El simulador reintenta solo durante 5 minutos (`--reintentar`). Si no se recupera, ejecuta `python scripts/comprobar_conexion_eventstream.py` en esa terminal: dice si falla internet, solo el Eventstream (VPN o cortafuegos) o nada. Detalle en la [guía de la fase 3](../docs/paso-a-paso/03-eventstream-simulador.md) |

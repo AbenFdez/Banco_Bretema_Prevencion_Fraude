@@ -279,20 +279,28 @@ class Fichero(Destino):
 
 
 class Eventstream(Destino):
-    """Endpoint personalizado de un Eventstream (compatible con Event Hubs)."""
+    """Endpoint personalizado de un Eventstream (compatible con Event Hubs).
 
-    def __init__(self, conexion: str, nombre: str | None):
+    Si se pierde la conexión (un corte de red, un fallo al resolver el nombre del
+    servidor), no se rinde: cierra el cliente, espera y vuelve a intentarlo con uno
+    nuevo durante `reintentar_min` minutos. Los eventos pendientes se envían al
+    recuperar la conexión, con su hora original.
+    """
+
+    def __init__(self, conexion: str, nombre: str | None, reintentar_min: float = 5.0):
         try:
             from azure.eventhub import EventData, EventHubProducerClient
         except ImportError:
             sys.exit("Falta el paquete azure-eventhub. Instálalo con: pip install azure-eventhub")
         self.EventData = EventData
-        argumentos = {"eventhub_name": nombre} if nombre else {}
-        self.cliente = EventHubProducerClient.from_connection_string(conexion, **argumentos)
+        self._crear = lambda: EventHubProducerClient.from_connection_string(
+            conexion, **({"eventhub_name": nombre} if nombre else {}))
+        self.reintentar_seg = max(0.0, reintentar_min) * 60
+        # El nombre del servidor no debe salir en los avisos: forma parte de la conexión
+        self._servidor = conexion.split("sb://")[-1].split("/")[0].split(";")[0] if "sb://" in conexion else ""
+        self.cliente = self._crear()
 
-    def enviar(self, eventos):
-        if not eventos:
-            return
+    def _enviar_una_vez(self, eventos):
         lote = self.cliente.create_batch()
         for e in eventos:
             try:
@@ -303,8 +311,52 @@ class Eventstream(Destino):
                 lote.add(self.EventData(json.dumps(e, ensure_ascii=False)))
         self.cliente.send_batch(lote)
 
+    def _motivo(self, error: Exception) -> str:
+        texto = " ".join(str(error).split())
+        if self._servidor:
+            texto = texto.replace(self._servidor, "<eventstream>")
+        return f"{type(error).__name__}: {texto[:160]}"
+
+    @staticmethod
+    def _sin_remedio(error: Exception) -> bool:
+        """Errores que no se arreglan esperando: la clave no vale o no hay permiso."""
+        return type(error).__name__ in ("AuthenticationError", "ClientAuthenticationError")
+
+    def enviar(self, eventos):
+        if not eventos:
+            return
+        inicio, espera, cortes = time.monotonic(), 2.0, 0
+        while True:
+            try:
+                self._enviar_una_vez(eventos)
+                if cortes:
+                    print(f"[{datetime.now(timezone.utc):%H:%M:%S}] Conexión recuperada tras "
+                          f"{time.monotonic() - inicio:.0f} s. Sigue el envío.", file=sys.stderr, flush=True)
+                return
+            except Exception as error:  # Ctrl+C no entra aquí: es KeyboardInterrupt
+                if self._sin_remedio(error) or time.monotonic() - inicio >= self.reintentar_seg:
+                    raise
+                if not cortes:
+                    print(f"[{datetime.now(timezone.utc):%H:%M:%S}] Sin conexión con el Eventstream "
+                          f"({self._motivo(error)}). Reintentando hasta {self.reintentar_seg / 60:g} min; "
+                          f"Ctrl+C para parar.", file=sys.stderr, flush=True)
+                cortes += 1
+                try:
+                    self.cliente.close()
+                except Exception:
+                    pass
+                time.sleep(espera)
+                espera = min(espera * 2, 30.0)
+                try:
+                    self.cliente = self._crear()
+                except Exception:
+                    pass  # se volverá a intentar en la siguiente vuelta
+
     def cerrar(self):
-        self.cliente.close()
+        try:
+            self.cliente.close()
+        except Exception:
+            pass
 
 
 # ---------------------------------------------------------------------------
@@ -397,12 +449,14 @@ def main() -> None:
     p.add_argument("--cada-importe", type=float, default=4.0, help="Minutos entre importes inusuales; 0 = ninguno")
     p.add_argument("--cada-bloqueada", type=float, default=6.0, help="Minutos entre intentos con tarjetas bloqueadas; 0 = ninguno")
     p.add_argument("--semilla", type=int, default=None, help="Semilla para repetir exactamente la misma simulación")
+    p.add_argument("--reintentar", type=float, default=5.0,
+                   help="Minutos que reintenta el envío si se pierde la conexión con el Eventstream; 0 = no reintentar")
     a = p.parse_args()
 
     if a.destino == "eventstream":
         if not a.conexion:
             sys.exit("Falta la cadena de conexión: usa --conexion o la variable EVENTSTREAM_CONEXION.")
-        destino: Destino = Eventstream(a.conexion, a.nombre)
+        destino: Destino = Eventstream(a.conexion, a.nombre, a.reintentar)
     elif a.destino == "fichero":
         destino = Fichero(a.fichero)
     else:

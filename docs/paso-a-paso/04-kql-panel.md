@@ -29,7 +29,7 @@ Los operadores que conviene explicar: `lookup` (cruce con las tablas de referenc
 
 ## 2. Real-Time Dashboard «Fraude en directo»
 
-> **Estado a 6 de diciembre de 2026:** panel creado y guardado con **cinco de los nueve mosaicos**, con el simulador enviando. Los nombres de los botones son los de Fabric en inglés, tal como estaban ese día.
+> **Estado a 6 de diciembre de 2026:** panel creado y guardado con **cinco mosaicos**, con datos del simulador. Se queda así; los otros cuatro de la lista son opcionales. Los nombres de los botones son los de Fabric en inglés, tal como estaban ese día.
 
 ### Crear el panel y conectarlo a los datos
 
@@ -82,16 +82,18 @@ La tabla tiene nueve filas y dos clases de ráfaga:
 
 Esto no es un fallo: es la historia de la demo, en directo. La regla «tres compras online seguidas» salta igual con un fraude de 2.000 € que con tres compras pequeñas de un cliente normal. Lo que las separa es el contexto: el importe y haber pasado por la gasolinera. Con unas 25 compras online por minuto (se ve en el gráfico) repartidas entre 3.199 tarjetas, es esperable que en veinte minutos un par de clientes coincidan por azar.
 
-En el gráfico, el último punto siempre cae: es el minuto en curso, todavía incompleto.
+En el gráfico, el último punto siempre cae: es el minuto en curso, todavía incompleto. En esta captura hay algo más: el simulador perdió la conexión entre las `18:53` y las `18:58` UTC, y por eso no aparece la ráfaga que tocaba a las 18:55. Está contado en la [fase 3](03-eventstream-simulador.md).
 
-### Lo que falta
+### El panel se queda en cinco mosaicos
 
-- Los mosaicos **5** (mapa), **6** (alertas por tipo), **7** (cola de alertas) y **9** (países de las compras online).
+Decisión del 6 de diciembre: **con estos cinco basta**. Cuentan lo que hay que contar (cuánto se mueve, cuántas alertas graves hay y qué ráfagas acaban de aparecer) y los cuatro que faltaban se construyen igual, sin enseñar nada nuevo de Fabric.
+
+Quedan como **opcionales**, con sus consultas en [`kql/04_panel_tiempo_real.kql`](../../kql/04_panel_tiempo_real.kql): el mapa (5), las alertas por tipo (6), la cola de alertas (7) y los países de las compras online (9).
+
+Antes de la demo conviene:
+
 - Alinear los tres indicadores en una fila, encima del gráfico.
-- La actualización automática. Según la documentación está en **Manage** › **Refresh settings** › **Live refresh**; todavía sin probar aquí.
-- La regla de color del indicador de alertas.
-
-Distribución final prevista: los tres indicadores arriba; debajo, el gráfico de operaciones por minuto y el mapa; abajo, la cola de alertas y las ráfagas.
+- Activar la actualización automática. Según la documentación está en **Manage** › **Refresh settings** › **Live refresh**; todavía sin probar aquí.
 
 > En una F2, desactiva la actualización automática al terminar la demo.
 
