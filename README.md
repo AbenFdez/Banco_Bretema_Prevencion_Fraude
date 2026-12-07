@@ -28,9 +28,9 @@ Esto es la **Parte 1**: todo lo de la tabla, con la ontología enlazada al Lakeh
 | 2 | Eventhouse `Bretema_EH`: 7 tablas, 5 funciones y las primeras consultas | ✅ Hecha | [Eventhouse](docs/paso-a-paso/02-eventhouse.md) | [`kql/`](kql) |
 | 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso. **Una ráfaga anunciada por el simulador aparece en `fn_rafagas(15m)`** con su tarjeta, clienta y oficina. El simulador **reintenta solo** si pierde la conexión | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ✅ Hecha: panel `Fraude en directo` con **cinco mosaicos** (tres indicadores, operaciones por minuto y canal, y ráfagas detectadas), con datos del simulador. Otros cuatro mosaicos quedan como opcionales | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
-| 5 | Activator: aviso cuando hay una ráfaga | 🔧 En curso: regla «Ráfaga de Fraude» creada en `ACT_Rafagas` sobre `fn_rafagas(10m)`, cada 5 minutos, con aviso por correo. Falta comprobar que el correo llega | [Activator](docs/paso-a-paso/05-activator.md) | |
+| 5 | Activator: aviso cuando hay una ráfaga | ✅ Hecha: regla «Ráfaga de Fraude» en `ACT_Rafagas` sobre `fn_rafagas(10m)`, cada 5 minutos, con aviso por correo. Probada con el simulador: **15 ráfagas recibidas en cuatro tandas**. Queda guardada y parada. La llegada del correo no se comprobó | [Activator](docs/paso-a-paso/05-activator.md) | |
 | 6 | **Ontología** (Fabric IQ) y **agente de datos** | ✅ Hecha: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta y cuenta las 23 de 27 tarjetas. La ontología sobre el Eventhouse (`Ontology_Bretema_RT`) será la **[Parte 2](docs/parte-2.md)** | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
-| 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente ya responde sobre ella**. Probado con una decisión (`AL-00906`, fraude confirmado) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
+| 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente responde sobre ellas**. Probado con tres decisiones: `AL-00906` (fraude confirmado), `AL-00912` (falso positivo) y `AL-00928` (escalada al gestor) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.
 
@@ -40,7 +40,7 @@ Lo que ya está comprobado en Fabric:
 - Las seis tablas del Eventhouse, con filas y tipos verificados.
 - La cifra central de la historia: **23 de las 27 tarjetas con fraude confirmado pasaron por la Gasolineira Ponte Alta (85,2 %)**, con 93 tarjetas expuestas y el pico de 17 compras de riesgo del 7 de noviembre.
 
-## Lo último: la ontología, el agente, la Fabric App y el tiempo real (3 a 6 de diciembre)
+## Lo último: la ontología, el agente, la Fabric App y el tiempo real (3 a 7 de diciembre)
 
 ![La ontología Ontology_Bretema en Microsoft Fabric: nueve tipos de entidad y doce relaciones](assets/capturas/61-ontologia-importada.png)
 
@@ -89,7 +89,19 @@ Con esto el ciclo está completo: la analista decide en la consola y, unos minut
 
 15. Comprobar con el agente el «23 de 27»: acierta las 23 tarjetas de Ponte Alta y, con una pregunta bien acotada, las 27 del total.
 
-Siguiente: comprobar el correo de Activator, registrar dos decisiones más en la consola y ensayar la demo completa. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
+16. Comprobar Activator al día siguiente (7 de diciembre): la regla recibió 15 ráfagas en cuatro tandas, una cada cinco minutos. Por el camino se creó una regla de más y se borró la buena por error; está contado, con cómo rehacerla, en la [guía de la fase 5](docs/paso-a-paso/05-activator.md).
+
+![El Activator ACT_Rafagas con las cuatro tandas de eventos y las 15 ráfagas recibidas, cada una con su cliente y su importe](assets/capturas/104-activator-eventos-recibidos.png)
+
+17. Registrar dos decisiones más en la consola y llevarlas al Lakehouse. El notebook falló con un límite de Spark de la capacidad F2 (error 430) antes de copiar las tres revisiones: [qué pasó y cómo se resolvió](docs/paso-a-paso/07-fabric-app.md#el-notebook-no-arranca-límite-de-spark-en-una-f2).
+
+Los tropiezos se quedan en el repositorio a propósito: es una demo para aprender, y sirve ver con qué se encuentra una y cómo se sale.
+
+18. Cerrar el ciclo con las tres decisiones: grafo recargado y el agente responde bien a las dos preguntas del guion. A la primera contestó antes que no había decisiones y, repetida sin cambiar una palabra, las listó: [el detalle](docs/paso-a-paso/07-fabric-app.md#el-agente-ve-las-tres-decisiones-7-de-diciembre).
+
+![El agente AG_Bretema lista las dos decisiones del día con el cliente, la oficina y si se pidió bloquear la tarjeta](assets/capturas/111-agente-decisiones-de-hoy.png)
+
+**La Parte 1 está montada entera en Fabric.** Queda ensayar la demo completa con el guion y llevar las capturas a la presentación. El detalle de cada día está en la **[bitácora](docs/bitacora.md)**.
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 

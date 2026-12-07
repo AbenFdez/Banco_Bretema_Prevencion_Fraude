@@ -6,7 +6,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
-## 7 de diciembre de 2026 · La demo tendrá Parte 2
+## 7 de diciembre de 2026 · La Parte 1, montada entera; la demo tendrá Parte 2
 
 **Decisiones**
 - *La ontología sobre el Eventhouse será la Parte 2 de la demo.* Ayer se decidió no montar `Ontology_Bretema_RT` ahora; hoy queda como continuación, con su propia página: [Parte 2](parte-2.md). La Parte 1 es todo lo que hay en el repositorio, con la ontología enlazada al Lakehouse.
@@ -18,13 +18,54 @@ Para cada sesión nueva, copia la plantilla del final.
 - Enlaces a Microsoft Learn: de 39 a 64, todos con el identificador. Nuevos apartados **Para saber más** en la página de la Parte 2, en `ontologia/README.md` y en `simulador/README.md`, y dos enlaces más en la portada. Las direcciones nuevas se buscaron en Microsoft Learn antes de añadirlas. El único enlace que no lo llevaba, en un archivo del esqueleto de la app, ya lo lleva.
 - Nuevo `scripts/comprobar_enlaces_learn.py`: cuenta los enlaces a Microsoft Learn y avisa si alguno no lleva el identificador.
 
+*Fase 5 · Activator, al día siguiente*
+
+1. Decidido no comprobar el correo. La fase se cierra con la regla creada, probada y parada.
+2. Abierto el elemento `ACT_Rafagas`. En **Live feed**, el evento `Bretema_EH event` tiene **15 filas** en cuatro tandas del 6 de diciembre: `19:25:45`, `19:30:44`, `19:35:45` y `19:40:44` UTC. La primera incluye a Roi Novoa Otero con 1.576,64 €, la ráfaga que anunció el simulador.
+3. Al buscar la regla para ver si seguía encendida, pulsado **New rule**: se creó una segunda regla, `Bretema_EH event alert`, en borrador.
+4. Al ir a borrar el borrador, **borrada la regla buena**, «Ráfaga de Fraude». Al final quedaron borradas las dos.
+5. Rehecha desde el Activator: **New rule**, asunto, titular y las cinco columnas de contexto, **Save** (no **Save and start**) y nombre cambiado con el lápiz del título. Queda **guardada y parada**.
+
+*Fase 7 · Tres decisiones*
+
+6. En la consola, registradas `AL-00912` (falso positivo, 17:59) y `AL-00928` (escalada al gestor, 18:00). Antes, dos veces, el detalle mostraba `AL-00898` con el filtro **Media** puesto: no se registró nada hasta comprobar la cabecera. Indicadores: 50 pendientes, 2 decididas hoy, 19.307,95 € en revisión.
+7. Notebook 02 a las 18:03: `TooManyRequestsForCapacity`, código 430, en la primera celda. **Monitor** (detrás de los tres puntos de la barra izquierda), sin nada en curso. Dos **Run all** más, mismo error.
+8. Indicación: no pulsar más, pausar y reanudar la capacidad, y **Run all** una sola vez. A las 18:13, **3 revisiones copiadas a `revisiones`**.
+9. Grafo recargado con **Load data**: *Data load completed at 07/12/2026, 18:22:01*. 9 nodos y 12 aristas.
+10. Pregunta P7 al agente. Primera respuesta: «No hay decisiones registradas hoy». Repetida tal cual: **dos decisiones**, Carmen Quiroga Area (Vigo Bouzas, falso positivo) y Alba Silva Pazos (Vilagarcía de Arousa, escalada al gestor), sin bloqueo. Correcta, en 18 segundos.
+11. Pregunta P8: **correcta**, en 17 segundos. La tarjeta terminada en 9588, de `AL-00906`, sigue Activa.
+
+Con esto, **la Parte 1 queda montada entera en Fabric**: las ocho fases, de la 0 a la 7.
+
 **Lo que aprendimos**
+- *El historial del Activator vale como prueba.* Sin abrir el correo, la pestaña **Live feed** del evento enseña cuántas veces devolvió filas la consulta, cuándo y con qué datos.
+- *Los duplicados de Activator son reales.* Tres clientes aparecen en dos tandas seguidas: la consulta mira diez minutos y se ejecuta cada cinco.
+- *En Activator, **New rule** crea; no abre.* Y **Delete** actúa sobre la regla seleccionada en el **Explorer**, con una sola confirmación. Antes de borrar, leer el título.
+- *Una regla se puede guardar sin arrancarla* (**Save** frente a **Save and start**). Es el estado bueno para una F2 entre sesiones.
+- *En la consola, el filtro no cambia la alerta abierta.* Dos sustos en dos días. Es un fallo de diseño de la app, no de quien la usa: queda como mejora pendiente.
+- *En una F2, Spark se llena con nada.* El error 430 no dice qué lo ocupa, y **Monitor** tampoco lo enseñó. Pulsar **Run all** varias veces lo empeora. La causa exacta queda sin identificar.
+- *El agente contesta «no hay nada» antes de contestar bien.* Segunda vez con datos recién llegados (la primera, el día 4). Repetir la pregunta sin cambiarla basta. No sabemos qué hay detrás: puede ser el grafo terminando de cargar o alguna caché del agente.
+- *«Hoy» es hoy.* El agente dejó fuera la decisión del día 4, y está bien que lo haga. En la demo las tres se registran el mismo día.
+- *La recarga del grafo del día 4 terminó bien.* Lo dice **Monitor**: `Ontology_Bretema_graph_…`, 04/12 a las 21:08, **Succeeded**.
 - *La documentación sí contempla la mezcla de la Parte 2.* El Eventhouse figura entre los orígenes que la ontología puede enlazar, y el agente de la ontología dice usar KQL para lo enlazado a un Eventhouse, SQL para el Lakehouse y GQL para recorrer relaciones. Está leído, no probado.
 
+**Capturas**
+- `assets/capturas/104-activator-eventos-recibidos.png`: las 15 ráfagas recibidas por Activator (identificadores tapados).
+- `assets/capturas/105-activator-regla-rehecha.png`: la regla rehecha, guardada y parada (nombre de la destinataria tapado).
+- `assets/capturas/106-consola-tres-decisiones.png`: las tres decisiones en la consola (cuenta tapada).
+- `assets/capturas/107-notebook-limite-de-spark.png`: el error 430 del notebook 02.
+- `assets/capturas/108-monitor-sin-actividad.png`: **Monitor** sin nada en curso (nombres e identificadores tapados).
+- `assets/capturas/109-notebook-tres-revisiones.png`: el notebook 02 con las tres revisiones (nombre y cuenta tapados).
+- `assets/capturas/110-grafo-recarga-completada.png`: el grafo con la recarga completada.
+- `assets/capturas/111-agente-decisiones-de-hoy.png`: la pregunta P7, con la respuesta vacía y la correcta.
+- `assets/capturas/112-agente-tarjeta-sigue-activa.png`: la pregunta P8 (identificador de la revisión tapado).
+
 **Pendiente (Parte 1)**
-- [ ] Comprobar el correo de Activator y confirmar que la regla quedó parada.
-- [ ] Las dos decisiones en la consola, el notebook 02 y las preguntas P7 y P8 al agente.
-- [ ] Panel: alinear los indicadores y activar la actualización automática.
+- [x] Activator: regla comprobada y parada. El correo, sin comprobar por decisión.
+- [x] Las dos decisiones en la consola y el notebook 02.
+- [x] Recargar el grafo y hacer las preguntas P7 y P8 al agente.
+- [ ] Mejora de la app: que el filtro no deje abierta una alerta que no está en la lista.
+- [ ] Panel: alinear los indicadores; la actualización automática, el día de la demo.
 - [ ] Ensayo completo con el guion.
 - [ ] Presentación, al final.
 

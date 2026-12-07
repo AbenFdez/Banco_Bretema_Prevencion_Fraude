@@ -111,11 +111,13 @@ Abre la consola.
    - Decisión: **Escalada al gestor**. Comentario: «Llamar a la clienta antes de decidir.»
 5. Abre la pestaña **Decididas en la consola**: las tres decisiones, con hora y analista.
 
+**Antes de cada decisión, mira la cabecera.** Cambiar el filtro no cambia la alerta abierta: el detalle sigue en la última seleccionada. Haz clic en la tarjeta de la lista y comprueba el identificador (`AL-00912`, `AL-00928`) antes de pulsar **Registrar decisión**.
+
 ## 5. Cerrar el ciclo (3 min)
 
 > Las decisiones están en la SQL database de la app, que Fabric replica en OneLake. Ahora las llevo al Lakehouse para que la ontología las vea.
 
-1. Ejecuta el notebook `02_sincronizar_revisiones`. La última celda muestra las 3 revisiones con el tipo de alerta.
+1. Ejecuta el notebook `02_sincronizar_revisiones`: **Run all una sola vez**, y espera; la sesión tarda uno o dos minutos en arrancar. La última celda muestra las 3 revisiones con el tipo de alerta. Si sale el error 430 (`TooManyRequestsForCapacity`), está explicado en la [fase 7](paso-a-paso/07-fabric-app.md#el-notebook-no-arranca-límite-de-spark-en-una-f2); en la demo, ten el notebook ya ejecutado de antes por si acaso.
 2. Recarga el grafo: abre el elemento `Ontology_Bretema_graph_…` del área de trabajo y lanza la recarga desde **Load data**. Mientras termina, explica la arquitectura con el diagrama del README.
 
    **Deja pasar unos cinco minutos antes de preguntar.** En la prueba del 4 de diciembre, la pregunta P7 hecha nueve minutos después del notebook respondió que no había ninguna decisión; cinco minutos más tarde, la misma pregunta respondió bien. Si en la demo sale la respuesta vacía, no es un error tuyo: sigue con la arquitectura y repite la pregunta.
@@ -124,7 +126,7 @@ Abre la consola.
 **P7 · Lo que se ha decidido hoy**
 > ¿Qué decisiones se han registrado hoy en la consola de alertas? Dime el cliente, su oficina y si se pidió bloquear la tarjeta.
 
-Respuesta esperada (la primera línea ya está probada con el agente; las otras dos, cuando registres esas decisiones):
+Respuesta esperada. Las tres líneas están probadas con el agente: la primera, el 4 de diciembre; las otras dos, el 7. Como la pregunta dice «hoy», el agente lista solo las que se hayan registrado ese día:
 - AL-00906 · **Fraude confirmado**, con bloqueo · Javier Rivas Carreira · Vigo Centro
 - AL-00912 · **Falso positivo** · Carmen Quiroga Area · Vigo Bouzas
 - AL-00928 · **Escalada al gestor** · Alba Silva Pazos · Vilagarcía de Arousa
@@ -132,7 +134,9 @@ Respuesta esperada (la primera línea ya está probada con el agente; las otras 
 **P8 · Lo que falta por hacer**
 > ¿Hay alguna tarjeta con fraude confirmado en la consola que siga activa?
 
-Respuesta esperada: sí, la **•••• 9588** de Javier Rivas Carreira: la analista pidió el bloqueo, pero la tarjeta sigue **Activa** en el sistema de tarjetas. Es lo que describe la regla «Bloqueo tras fraude confirmado».
+Respuesta esperada: sí, la **•••• 9588** de Javier Rivas Carreira: la analista pidió el bloqueo, pero la tarjeta sigue **Activa** en el sistema de tarjetas. Es lo que describe la regla «Bloqueo tras fraude confirmado». Probada el 7 de diciembre: el agente da la tarjeta terminada en 9588, su estado y la alerta `AL-00906`, sin el nombre del cliente.
+
+**Si a P7 responde que no hay decisiones, repite la pregunta tal cual.** Ha pasado las dos veces que se ha probado con datos recién llegados: primero dice que no hay nada y, a la misma pregunta, contesta bien.
 
 ## 6. Cierre (1 min)
 

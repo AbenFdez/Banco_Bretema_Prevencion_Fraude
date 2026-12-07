@@ -14,7 +14,7 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 2. En el Lakehouse, crea un **acceso directo** a la tabla `RevisionAlertas` de la SQL database de la app e importa `notebooks/02_sincronizar_revisiones.ipynb`.
 3. Registra unas decisiones en la consola, ejecuta el notebook 02 y actualiza el grafo de la ontología: el agente ya las ve.
 
-## Lo hecho hasta ahora (3 y 4 de diciembre)
+## Lo hecho hasta ahora (3, 4 y 7 de diciembre)
 
 | Paso | Estado |
 | --- | --- |
@@ -24,11 +24,11 @@ Hoy la app trabaja con las alertas del histórico (las 53 abiertas). Las alertas
 | Ensayo con `rayfin up --dry-run` | ✅ |
 | `rayfin up` | ✅ `runtime`, `data`, `connectors` y `staticHosting` en *success* |
 | Abrir la consola desde el área de trabajo | ✅ Lee las 53 alertas abiertas del Lakehouse |
-| Registrar una decisión en la consola | ✅ `AL-00906`, fraude confirmado con bloqueo de tarjeta |
+| Registrar decisiones en la consola | ✅ Tres: `AL-00906` (fraude confirmado, con bloqueo), `AL-00912` (falso positivo) y `AL-00928` (escalada al gestor) |
 | Acceso directo a `RevisionAlertas` en el Lakehouse | ✅ Una fila, la decisión sobre `AL-00906` |
-| Notebook 02: copiar las decisiones a `revisiones` | ✅ 1 revisión copiada |
-| Recargar el grafo de la ontología | Lanzado; falta confirmar que terminó |
-| Preguntar al agente por la decisión | ✅ Responde con el cliente, la oficina y el bloqueo |
+| Notebook 02: copiar las decisiones a `revisiones` | ✅ 3 revisiones copiadas (7 de diciembre, tras un error de límite de Spark) |
+| Recargar el grafo de la ontología | ✅ Dos veces: la del 4 de diciembre (**Succeeded**, visto en **Monitor**) y la del 7, completada a las 18:22 |
+| Preguntar al agente por las decisiones | ✅ Responde con el cliente, la oficina y el bloqueo (P7), y encuentra la tarjeta con fraude confirmado que sigue activa (P8) |
 
 ### La consola, en marcha
 
@@ -178,6 +178,82 @@ Dos detalles más de estas respuestas:
 
 - La fecha de la decisión sale como `12/4/2026 7:24:26 PM`: formato de Estados Unidos y hora UTC. Son las 20:24 del 4 de diciembre en la península.
 - En la demo conviene dejar unos cinco minutos entre el notebook 02 y la pregunta. El guion aprovecha ese rato para explicar la arquitectura.
+
+### Dos decisiones más (7 de diciembre)
+
+Para que la pregunta P7 del guion tenga sus tres respuestas, se registraron las otras dos decisiones: `AL-00912`, falso positivo, y `AL-00928`, escalada al gestor.
+
+![La pestaña Decididas en la consola con tres decisiones: AL-00928 escalada al gestor, AL-00912 falso positivo y AL-00906 fraude confirmado con bloqueo de tarjeta](../../assets/capturas/106-consola-tres-decisiones.png)
+
+Los indicadores cuadran con la cuenta hecha a mano: 50 pendientes (eran 52), 2 decididas hoy y 19.307,95 € en revisión, que son los 20.386,98 € de antes menos 45,00 € y 1.034,03 €. La prioridad alta baja de 13 a 12 porque `AL-00928` era una de ellas.
+
+**Cuidado: cambiar el filtro no cambia la alerta abierta.** Pasó dos veces. Con el filtro **Media** recién pulsado, el detalle de la derecha seguía mostrando la última alerta seleccionada, `AL-00898` (prioridad alta, 96 puntos), con **Falso positivo** ya marcado. Un clic más en **Registrar decisión** habría guardado la decisión en la alerta equivocada. La secuencia segura:
+
+1. Clic en la tarjeta de la alerta, en la lista de la izquierda.
+2. Leer el identificador en la cabecera del detalle.
+3. Solo entonces, decidir y **Registrar decisión**.
+
+Es una mejora pendiente de la app: que al cambiar de filtro se abra la primera alerta de la lista o se vacíe el detalle.
+
+### El notebook no arranca: límite de Spark en una F2
+
+Con las tres decisiones en la consola, el notebook 02 falló en la primera celda:
+
+![La celda %%configure del notebook 02 con el error InvalidHttpRequest, TooManyRequestsForCapacity, HTTP Response code 430](../../assets/capturas/107-notebook-limite-de-spark.png)
+
+```text
+[TooManyRequestsForCapacity] HTTP Response code 430: This Spark job can't be run because
+you've hit spark overall capacity compute limit. To proceed, cancel an active Spark job
+through the Monitoring hub, choose a larger capacity SKU, or try again later.
+```
+
+El mensaje dice que la capacidad no tiene sitio para otra sesión de Spark. En una F2 el cupo es pequeño y se llena con muy poco. Lo que se hizo, en orden:
+
+1. **Mirar qué estaba en marcha.** El mensaje manda al **Monitoring hub**. En la barra izquierda de Fabric, **Monitor** no se ve a primera vista: está detrás de los tres puntos **…**. No había nada en **In progress**:
+
+   ![La lista de actividades de Monitor: notebooks y recargas del grafo en Stopped, Succeeded o Failed; ninguna en curso](../../assets/capturas/108-monitor-sin-actividad.png)
+
+2. **Reintentar.** Dos **Run all** seguidos dieron el mismo error.
+3. **Parar y empezar limpio.** La indicación fue dejar de pulsar, pausar y reanudar la capacidad en Azure para cerrar cualquier sesión que quedara abierta, y ejecutar **Run all** una sola vez, esperando dos o tres minutos sin tocar nada.
+
+A las 18:13, diez minutos después del primer error, el notebook terminó bien:
+
+![La última celda del notebook 02: 3 revisiones copiadas a revisiones, con AL-00928, AL-00912 y AL-00906 y su decisión](../../assets/capturas/109-notebook-tres-revisiones.png)
+
+**Qué sabemos y qué no.** La causa exacta no está identificada: **Monitor** no enseñaba ninguna sesión en curso. La sospecha es la primera celda, `%%configure -f`, que reinicia la sesión: si la anterior no ha terminado de cerrarse, hay dos a la vez, y cada **Run all** impaciente añade otra. No sabemos si lo decisivo fue vaciar la capacidad o simplemente esperar.
+
+Lo que queda como norma en una F2:
+
+- **Run all una sola vez**, y esperar. Arrancar la sesión tarda uno o dos minutos.
+- Al terminar, **cerrar la sesión** con el cuadrado rojo que hay junto a **Standard session**, para devolver el Spark a la capacidad.
+- Si sale el 430: mirar **Monitor**, cancelar lo que esté **In progress** y, si no hay nada, pausar y reanudar la capacidad.
+
+De paso, esa lista de **Monitor** cerró una duda del día 4: la recarga del grafo de aquella noche (`Ontology_Bretema_graph_…`, a las 21:08) aparece como **Succeeded**.
+
+### El agente ve las tres decisiones (7 de diciembre)
+
+**Recargar el grafo.** En el elemento `Ontology_Bretema_graph_…`, el desplegable **Load data** de la barra. Nueve minutos después del notebook, el aviso de arriba decía *Data load completed at 07/12/2026, 18:22:01* y, debajo, *The graph is successfully backed by the ontology. Data load complete*:
+
+![El grafo de la ontología con el aviso Data load completed, 9 nodos y 12 aristas](../../assets/capturas/110-grafo-recarga-completada.png)
+
+**P7 · Lo que se ha decidido hoy.** La misma pregunta, hecha dos veces seguidas:
+
+![El agente responde primero que no hay decisiones registradas hoy y, a la misma pregunta repetida, que hay dos: Carmen Quiroga Area, Vigo Bouzas, falso positivo; y Alba Silva Pazos, Vilagarcía de Arousa, escalada al gestor](../../assets/capturas/111-agente-decisiones-de-hoy.png)
+
+- **Primera respuesta:** «No hay decisiones registradas hoy en la consola de alertas». Incorrecta.
+- **Segunda respuesta, sin cambiar una palabra:** dos decisiones. Carmen Quiroga Area, oficina Vigo Bouzas (OF-19), falso positivo, sin bloqueo; y Alba Silva Pazos, oficina Vilagarcía de Arousa (OF-21), escalada al gestor, sin bloqueo. **Correcta**, en 18 segundos.
+
+Son dos y no tres porque la pregunta dice «hoy» y la decisión sobre `AL-00906` es del día 4. En una demo real las tres se registran el mismo día.
+
+Es lo mismo que pasó el 4 de diciembre: recién llegados los datos, el agente contesta primero que no hay nada y poco después contesta bien. Entonces fueron cinco minutos de diferencia; esta vez, un momento. La regla para la demo: **si dice que no hay decisiones, repetir la pregunta**.
+
+**P8 · Lo que falta por hacer.**
+
+![El agente responde que sí: una tarjeta terminada en 9588, estado Activa, alerta AL-00906](../../assets/capturas/112-agente-tarjeta-sigue-activa.png)
+
+**Correcta**, en 17 segundos: la tarjeta terminada en 9588, de la alerta `AL-00906`, sigue **Activa** aunque la analista pidió bloquearla. Es justo el caso que describe la regla «Bloqueo tras fraude confirmado». El agente da el identificador interno de la revisión (tapado en la captura) en lugar del nombre del cliente; si hace falta, se le pregunta de quién es la tarjeta.
+
+Con esto el ciclo queda probado de punta a punta con tres decisiones: consola, SQL database de la app, acceso directo, notebook, tabla `revisiones`, grafo y agente.
 
 ### Los errores del despliegue
 
