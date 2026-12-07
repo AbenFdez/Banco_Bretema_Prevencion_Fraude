@@ -1,6 +1,6 @@
 # Parte 2 (próximamente) · La ontología sobre datos en tiempo real
 
-> **Estado: sin empezar.** Esta página dice qué se va a montar y qué queremos averiguar. Nada de lo que hay aquí está probado en Fabric todavía; se irá corrigiendo con lo que pase al montarlo, igual que se hizo en la Parte 1.
+> **Estado: sin empezar.** Esta página dice qué se va a montar y qué queremos averiguar. Nada de lo que hay aquí está probado en Fabric todavía. La Parte 2 tendrá **su propio repositorio**, y esta página enlazará a él cuando se publique.
 
 La **Parte 1** es todo lo que hay hoy en este repositorio: el Lakehouse, el Eventhouse, el simulador, el panel en tiempo real, Activator, la ontología, el agente de datos y la consola de alertas. En ella, la ontología `Ontology_Bretema` está enlazada **solo al Lakehouse**.
 
@@ -68,7 +68,9 @@ Todo lo necesario ya está hecho en la Parte 1:
 
 ## Cómo se contará
 
-Como la Parte 1: paso a paso, con las capturas de cada pantalla, los errores que aparezcan y cómo se resuelven, en la [guía](paso-a-paso/README.md) y en la [bitácora](bitacora.md).
+En un **repositorio aparte**, que se enlazará desde aquí y desde la portada cuando esté publicado. Y con el mismo método que la Parte 1: paso a paso, con las capturas de cada pantalla, los errores que aparezcan y cómo se resuelven, en su propia guía y su propia bitácora.
+
+Este repositorio se queda como está: la Parte 1 completa, que es el punto de partida de la segunda.
 
 ## Para saber más
 

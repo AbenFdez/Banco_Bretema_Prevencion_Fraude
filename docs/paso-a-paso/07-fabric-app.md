@@ -214,19 +214,19 @@ El mensaje dice que la capacidad no tiene sitio para otra sesión de Spark. En u
    ![La lista de actividades de Monitor: notebooks y recargas del grafo en Stopped, Succeeded o Failed; ninguna en curso](../../assets/capturas/108-monitor-sin-actividad.png)
 
 2. **Reintentar.** Dos **Run all** seguidos dieron el mismo error.
-3. **Parar y empezar limpio.** La indicación fue dejar de pulsar, pausar y reanudar la capacidad en Azure para cerrar cualquier sesión que quedara abierta, y ejecutar **Run all** una sola vez, esperando dos o tres minutos sin tocar nada.
+3. **Parar y empezar limpio.** Se dejó de pulsar, se **pausó y se reanudó la capacidad** en Azure para cerrar cualquier sesión que quedara abierta, y se ejecutó **Run all** una sola vez.
 
-A las 18:13, diez minutos después del primer error, el notebook terminó bien:
+Funcionó a la primera: la sesión estuvo lista en 5 segundos (a las 18:12:39) y a las 18:13, diez minutos después del primer error, el notebook había terminado:
 
 ![La última celda del notebook 02: 3 revisiones copiadas a revisiones, con AL-00928, AL-00912 y AL-00906 y su decisión](../../assets/capturas/109-notebook-tres-revisiones.png)
 
-**Qué sabemos y qué no.** La causa exacta no está identificada: **Monitor** no enseñaba ninguna sesión en curso. La sospecha es la primera celda, `%%configure -f`, que reinicia la sesión: si la anterior no ha terminado de cerrarse, hay dos a la vez, y cada **Run all** impaciente añade otra. No sabemos si lo decisivo fue vaciar la capacidad o simplemente esperar.
+**Qué sabemos y qué no.** Lo que lo resolvió fue **pausar y reanudar la capacidad**. Lo que no sabemos es qué estaba ocupando Spark: **Monitor** no enseñaba ninguna sesión en curso. La sospecha es la primera celda, `%%configure -f`, que reinicia la sesión: si la anterior no ha terminado de cerrarse, hay dos a la vez, y cada **Run all** impaciente añade otra.
 
 Lo que queda como norma en una F2:
 
 - **Run all una sola vez**, y esperar. Arrancar la sesión tarda uno o dos minutos.
 - Al terminar, **cerrar la sesión** con el cuadrado rojo que hay junto a **Standard session**, para devolver el Spark a la capacidad.
-- Si sale el 430: mirar **Monitor**, cancelar lo que esté **In progress** y, si no hay nada, pausar y reanudar la capacidad.
+- Si sale el 430: mirar **Monitor** y cancelar lo que esté **In progress**. Si no hay nada, pausar y reanudar la capacidad: es lo que funcionó aquí.
 
 De paso, esa lista de **Monitor** cerró una duda del día 4: la recarga del grafo de aquella noche (`Ontology_Bretema_graph_…`, a las 21:08) aparece como **Succeeded**.
 

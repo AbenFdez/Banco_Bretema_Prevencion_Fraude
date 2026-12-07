@@ -111,6 +111,8 @@ En la Parte 1 el agente de datos pregunta al **histórico** (Lakehouse) y el **d
 
 La Parte 2 los une. Se montará una segunda ontología, `Ontology_Bretema_RT`, con las transacciones y las alertas enlazadas al Eventhouse, y un agente sobre ella, para poder preguntar en lenguaje natural por lo que está pasando ahora. Y para averiguar lo que la documentación no deja claro: si esas entidades entran en el grafo, qué hay que activar en el Eventhouse y cuánto le cuesta a una F2.
 
+La Parte 2 se publicará en **un repositorio aparte**, enlazado desde aquí cuando esté listo. Este se queda con la Parte 1 completa, que es su punto de partida.
+
 👉 **[Qué traerá la Parte 2](docs/parte-2.md)**: qué se va a montar, las preguntas abiertas y de dónde se parte.
 
 ## Empieza aquí

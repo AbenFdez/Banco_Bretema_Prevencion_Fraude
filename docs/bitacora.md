@@ -10,6 +10,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 **Decisiones**
 - *La ontología sobre el Eventhouse será la Parte 2 de la demo.* Ayer se decidió no montar `Ontology_Bretema_RT` ahora; hoy queda como continuación, con su propia página: [Parte 2](parte-2.md). La Parte 1 es todo lo que hay en el repositorio, con la ontología enlazada al Lakehouse.
+- *La Parte 2 irá en un repositorio aparte.* Este se queda con la Parte 1 completa y enlazará al nuevo cuando se publique. Aquí solo se anuncia: qué se va a montar y qué preguntas quedan abiertas, sin resolver ninguna.
 - *La Parte 2 se anuncia en la portada*, con lo que se va a montar y las preguntas que quedan abiertas. Así la demo tiene continuidad y lo aprendido en la Parte 1 se aprovecha.
 - *Todos los enlaces a Microsoft Learn llevan el identificador de Student Ambassador* (`wt.mc_id=studentamb_637257`), y cada guía termina con su apartado **Para saber más**.
 
@@ -30,7 +31,7 @@ Para cada sesión nueva, copia la plantilla del final.
 
 6. En la consola, registradas `AL-00912` (falso positivo, 17:59) y `AL-00928` (escalada al gestor, 18:00). Antes, dos veces, el detalle mostraba `AL-00898` con el filtro **Media** puesto: no se registró nada hasta comprobar la cabecera. Indicadores: 50 pendientes, 2 decididas hoy, 19.307,95 € en revisión.
 7. Notebook 02 a las 18:03: `TooManyRequestsForCapacity`, código 430, en la primera celda. **Monitor** (detrás de los tres puntos de la barra izquierda), sin nada en curso. Dos **Run all** más, mismo error.
-8. Indicación: no pulsar más, pausar y reanudar la capacidad, y **Run all** una sola vez. A las 18:13, **3 revisiones copiadas a `revisiones`**.
+8. Capacidad **pausada y reanudada** en Azure, y **Run all** una sola vez: la sesión arranca en 5 segundos (18:12:39) y a las 18:13 hay **3 revisiones copiadas a `revisiones`**. Pausar y reanudar resolvió el problema.
 9. Grafo recargado con **Load data**: *Data load completed at 07/12/2026, 18:22:01*. 9 nodos y 12 aristas.
 10. Pregunta P7 al agente. Primera respuesta: «No hay decisiones registradas hoy». Repetida tal cual: **dos decisiones**, Carmen Quiroga Area (Vigo Bouzas, falso positivo) y Alba Silva Pazos (Vilagarcía de Arousa, escalada al gestor), sin bloqueo. Correcta, en 18 segundos.
 11. Pregunta P8: **correcta**, en 17 segundos. La tarjeta terminada en 9588, de `AL-00906`, sigue Activa.
@@ -43,7 +44,7 @@ Con esto, **la Parte 1 queda montada entera en Fabric**: las ocho fases, de la 0
 - *En Activator, **New rule** crea; no abre.* Y **Delete** actúa sobre la regla seleccionada en el **Explorer**, con una sola confirmación. Antes de borrar, leer el título.
 - *Una regla se puede guardar sin arrancarla* (**Save** frente a **Save and start**). Es el estado bueno para una F2 entre sesiones.
 - *En la consola, el filtro no cambia la alerta abierta.* Dos sustos en dos días. Es un fallo de diseño de la app, no de quien la usa: queda como mejora pendiente.
-- *En una F2, Spark se llena con nada.* El error 430 no dice qué lo ocupa, y **Monitor** tampoco lo enseñó. Pulsar **Run all** varias veces lo empeora. La causa exacta queda sin identificar.
+- *En una F2, Spark se llena con nada.* El error 430 no dice qué lo ocupa, y **Monitor** tampoco lo enseñó. Pulsar **Run all** varias veces lo empeora. Se resolvió pausando y reanudando la capacidad; qué ocupaba Spark queda sin identificar.
 - *El agente contesta «no hay nada» antes de contestar bien.* Segunda vez con datos recién llegados (la primera, el día 4). Repetir la pregunta sin cambiarla basta. No sabemos qué hay detrás: puede ser el grafo terminando de cargar o alguna caché del agente.
 - *«Hoy» es hoy.* El agente dejó fuera la decisión del día 4, y está bien que lo haga. En la demo las tres se registran el mismo día.
 - *La recarga del grafo del día 4 terminó bien.* Lo dice **Monitor**: `Ontology_Bretema_graph_…`, 04/12 a las 21:08, **Succeeded**.

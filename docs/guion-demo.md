@@ -117,7 +117,7 @@ Abre la consola.
 
 > Las decisiones están en la SQL database de la app, que Fabric replica en OneLake. Ahora las llevo al Lakehouse para que la ontología las vea.
 
-1. Ejecuta el notebook `02_sincronizar_revisiones`: **Run all una sola vez**, y espera; la sesión tarda uno o dos minutos en arrancar. La última celda muestra las 3 revisiones con el tipo de alerta. Si sale el error 430 (`TooManyRequestsForCapacity`), está explicado en la [fase 7](paso-a-paso/07-fabric-app.md#el-notebook-no-arranca-límite-de-spark-en-una-f2); en la demo, ten el notebook ya ejecutado de antes por si acaso.
+1. Ejecuta el notebook `02_sincronizar_revisiones`: **Run all una sola vez**, y espera; la sesión tarda uno o dos minutos en arrancar. La última celda muestra las 3 revisiones con el tipo de alerta. Si sale el error 430 (`TooManyRequestsForCapacity`), se resuelve pausando y reanudando la capacidad; está explicado en la [fase 7](paso-a-paso/07-fabric-app.md#el-notebook-no-arranca-límite-de-spark-en-una-f2); en la demo, ten el notebook ya ejecutado de antes por si acaso.
 2. Recarga el grafo: abre el elemento `Ontology_Bretema_graph_…` del área de trabajo y lanza la recarga desde **Load data**. Mientras termina, explica la arquitectura con el diagrama del README.
 
    **Deja pasar unos cinco minutos antes de preguntar.** En la prueba del 4 de diciembre, la pregunta P7 hecha nueve minutos después del notebook respondió que no había ninguna decisión; cinco minutos más tarde, la misma pregunta respondió bien. Si en la demo sale la respuesta vacía, no es un error tuyo: sigue con la arquitectura y repite la pregunta.
