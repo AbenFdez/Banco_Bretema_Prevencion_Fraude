@@ -1,8 +1,10 @@
 # Fase 6 · Ontología y agente de datos
 
-La ontología da nombre de negocio a lo que hay en el Lakehouse y en el Eventhouse. Se sigue el mismo patrón que el tutorial de Microsoft: **las entidades estáticas se enlazan al Lakehouse y las que llegan en tiempo real, al Eventhouse**.
+La ontología da nombre de negocio a los datos del banco. En esta **Parte 1** las nueve entidades se enlazan al **Lakehouse**, y así entran todas en el grafo que recorre el agente.
 
-| Entidad | Origen | Tabla | Clave |
+El tutorial de Microsoft sigue otro patrón: las entidades estáticas al Lakehouse y las que llegan en tiempo real, al Eventhouse. Esa ontología, con Transaccion y Alerta enlazadas al Eventhouse, es la **[Parte 2](../parte-2.md)** de la demo y todavía no está montada. La tabla enseña los dos orígenes:
+
+| Entidad | Origen en la Parte 1 | Tabla | Clave |
 | --- | --- | --- | --- |
 | Oficina | Lakehouse `Bretema_LH` | `oficinas` | `oficina_id` |
 | Gestor | Lakehouse | `gestores` | `gestor_id` |
@@ -10,8 +12,8 @@ La ontología da nombre de negocio a lo que hay en el Lakehouse y en el Eventhou
 | Cuenta | Lakehouse | `cuentas` | `cuenta_id` |
 | Tarjeta | Lakehouse | `tarjetas` | `tarjeta_id` |
 | Comercio | Lakehouse | `comercios` | `comercio_id` |
-| Transaccion | **Eventhouse `Bretema_EH`** | `transacciones` (histórico y tiempo real) | `transaccion_id` |
-| Alerta | **Eventhouse** | `alertas` | `alerta_id` |
+| Transaccion | Lakehouse. En la Parte 2: **Eventhouse `Bretema_EH`** | `transacciones` | `transaccion_id` |
+| Alerta | Lakehouse. En la Parte 2: **Eventhouse** | `alertas` | `alerta_id` |
 | Revision | Lakehouse | `revisiones` (solo si haces la fase 7) | `revision_id` |
 
 ## Lo hecho en Fabric, pantalla a pantalla
@@ -216,7 +218,7 @@ Los pasos detallados, con las relaciones, las reglas y las instrucciones del age
 
 ## Dos variantes, dos ontologías
 
-> **Decisión del 6 de diciembre de 2026:** en esta demo se monta solo la **variante A**, `Ontology_Bretema`, que es la que usan el agente y la consola. La variante B queda descrita aquí, sin montar ni probar, para otra demo.
+> **Parte 1 y Parte 2.** En esta demo (Parte 1) se monta la **variante A**, `Ontology_Bretema`, que es la que usan el agente y la consola. La variante B, con el Eventhouse, es la **[Parte 2](../parte-2.md)**: queda descrita, sin montar ni probar todavía.
 
 La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventhouse. La idea inicial era hacer las dos variantes, cada una en su propio elemento Ontology, para enseñar qué se gana y qué se pierde con cada una. El archivo Turtle es el mismo; solo cambia dónde se enlazan Transaccion y Alerta.
 
@@ -230,8 +232,6 @@ La ontología admite las dos fuentes: tablas de Lakehouse y tablas de un Eventho
 | Preguntas del guion | P1 a P8 | P1, P5 y la pregunta sobre la última ráfaga |
 | Requisito | Notebook `01_cargar_lakehouse`, que crea también `transacciones` y `alertas` en el Lakehouse | Fases 2 y 3 hechas |
 
-La tabla del principio de esta página describe la variante B. Para la variante A, enlaza Transaccion y Alerta al Lakehouse igual que las demás.
-
 La variante A es la que responde a las preguntas del punto de compromiso. Lo que dice la columna de la variante B no está comprobado aquí: que las entidades del Eventhouse no entren en el grafo es lo que indicaba la documentación cuando se preparó la guía. Quien la monte, que anote lo que diga **Review validation** al materializar el grafo.
 
 ## Preguntas para probar el agente
@@ -240,7 +240,7 @@ La variante A es la que responde a las preguntas del punto de compromiso. Lo que
 | --- | --- |
 | ¿Cuántas alertas abiertas hay y qué oficinas tienen más? | 53; Vigo Centro 12, Vigo Bouzas 5, Ourense Centro 4 |
 | De las tarjetas con fraude confirmado desde el 15 de octubre, ¿en qué comercio coincidieron más en los 60 días anteriores? | Gasolineira Ponte Alta, 23 de 27 |
-| ¿Cuántas operaciones ha hecho en la última hora la tarjeta de la última ráfaga y en qué comercios? | La anunciada por el simulador. Solo con la variante B, que no se monta en esta demo; en directo, esa pregunta se responde con KQL (`fn_rafagas`) |
+| ¿Cuántas operaciones ha hecho en la última hora la tarjeta de la última ráfaga y en qué comercios? | La anunciada por el simulador. Es la pregunta de la [Parte 2](../parte-2.md); en la Parte 1 se responde con KQL (`fn_rafagas`) |
 
 Más preguntas y respuestas en el [guion de la demo](../guion-demo.md).
 
@@ -248,7 +248,7 @@ Más preguntas y respuestas en el [guion de la demo](../guion-demo.md).
 
 - El resumen de la importación del Turtle: cuántos elementos quedaron como *Preserved*, *Fixed automatically* o *Not supported*.
 - Si el enlace con el Eventhouse pidió columna de tiempo y cómo se comportó.
-- En la variante B, qué entidades marca el grafo como no aptas.
+- En la Parte 2 (variante B), qué entidades marca el grafo como no aptas.
 - Las respuestas reales del agente a cada pregunta.
 
 ## Para saber más

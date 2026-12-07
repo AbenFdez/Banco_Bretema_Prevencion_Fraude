@@ -15,9 +15,11 @@ Datos, simulador y guía para construir **paso a paso** una demo de Microsoft Fa
 
 **Banco Brétema** es un banco ficticio con sede histórica en Santiago de Compostela y oficinas en las cuatro provincias gallegas. Todos los datos son sintéticos: clientes, importes, comercios y operaciones son inventados.
 
-## Estado de la demo
+## Estado de la demo · Parte 1
 
-La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **6 de diciembre de 2026**.
+La demo se está montando en Fabric fase a fase, y este repositorio se actualiza a la vez. Última actualización: **7 de diciembre de 2026**.
+
+Esto es la **Parte 1**: todo lo de la tabla, con la ontología enlazada al Lakehouse. La **[Parte 2](docs/parte-2.md)** llegará después: la ontología sobre el Eventhouse, para preguntar al agente por lo que está pasando ahora.
 
 | Fase | Qué se monta en Fabric | Estado | Guía con capturas | Material en el repositorio |
 | --- | --- | --- | --- | --- |
@@ -27,7 +29,7 @@ La demo se está montando en Fabric fase a fase, y este repositorio se actualiza
 | 3 | Eventstream `Bretema_ES` y simulador en directo | ✅ Hecha: el simulador envía al Eventstream y las operaciones llegan a `transacciones` con 1 segundo de retraso. **Una ráfaga anunciada por el simulador aparece en `fn_rafagas(15m)`** con su tarjeta, clienta y oficina. El simulador **reintenta solo** si pierde la conexión | [Eventstream y simulador](docs/paso-a-paso/03-eventstream-simulador.md) | [`simulador/`](simulador) |
 | 4 | Consultas KQL en directo y Real-Time Dashboard | ✅ Hecha: panel `Fraude en directo` con **cinco mosaicos** (tres indicadores, operaciones por minuto y canal, y ráfagas detectadas), con datos del simulador. Otros cuatro mosaicos quedan como opcionales | [KQL y panel](docs/paso-a-paso/04-kql-panel.md) | [`kql/03` y `kql/04`](kql) |
 | 5 | Activator: aviso cuando hay una ráfaga | 🔧 En curso: regla «Ráfaga de Fraude» creada en `ACT_Rafagas` sobre `fn_rafagas(10m)`, cada 5 minutos, con aviso por correo. Falta comprobar que el correo llega | [Activator](docs/paso-a-paso/05-activator.md) | |
-| 6 | **Ontología** (Fabric IQ) y **agente de datos** | ✅ Hecha: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta y cuenta las 23 de 27 tarjetas. La variante con el Eventhouse (`Ontology_Bretema_RT`) no se monta en esta demo: queda descrita en la guía para otra ocasión | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
+| 6 | **Ontología** (Fabric IQ) y **agente de datos** | ✅ Hecha: `Ontology_Bretema` creada, importada, con las 9 entidades enlazadas y las 12 relaciones configuradas. Las 9 entidades y las 12 relaciones son aptas para el grafo (cada relación con su tabla, **Use mapping table**). **Grafo materializado**: 9 nodos y 12 aristas. Agente `AG_Bretema` creado y probado: encuentra la Gasolineira Ponte Alta y cuenta las 23 de 27 tarjetas. La ontología sobre el Eventhouse (`Ontology_Bretema_RT`) será la **[Parte 2](docs/parte-2.md)** | [Ontología y agente](docs/paso-a-paso/06-ontologia.md) | [`ontologia/`](ontologia): definición en Turtle y guía |
 | 7 | **Fabric App**: consola de alertas | ✅ Hecha: **consola desplegada y funcionando** dentro de Fabric. Lee las alertas del Lakehouse, guarda la decisión de la analista, la decisión vuelve al Lakehouse (acceso directo y notebook 02) y **el agente ya responde sobre ella**. Probado con una decisión (`AL-00906`, fraude confirmado) | [Fabric App](docs/paso-a-paso/07-fabric-app.md) | [`app/`](app): código completo de la app |
 
 **Hecha** significa montada en Fabric y comprobada, con sus capturas y con los errores que aparecieron y cómo se resolvieron. **Pendiente** significa que la guía, los scripts y el código están en el repositorio, pero todavía no se han ejecutado en Fabric: pueden necesitar ajustes, como los necesitaron las fases 1 y 2.
@@ -91,6 +93,14 @@ Siguiente: comprobar el correo de Activator, registrar dos decisiones más en la
 
 ![Ficha de la entidad Oficina: propiedades enlazadas a la tabla oficinas, relaciones, descripción y sinónimos](assets/capturas/65-ontologia-entidad-oficina.png)
 
+## Parte 2 (próximamente): la ontología sobre datos en tiempo real
+
+En la Parte 1 el agente de datos pregunta al **histórico** (Lakehouse) y el **directo** (Eventhouse) se consulta con KQL, el panel y Activator. Son dos mundos que no se tocan: el agente no ve la ráfaga que acaba de anunciar el simulador.
+
+La Parte 2 los une. Se montará una segunda ontología, `Ontology_Bretema_RT`, con las transacciones y las alertas enlazadas al Eventhouse, y un agente sobre ella, para poder preguntar en lenguaje natural por lo que está pasando ahora. Y para averiguar lo que la documentación no deja claro: si esas entidades entran en el grafo, qué hay que activar en el Eventhouse y cuánto le cuesta a una F2.
+
+👉 **[Qué traerá la Parte 2](docs/parte-2.md)**: qué se va a montar, las preguntas abiertas y de dónde se parte.
+
 ## Empieza aquí
 
 👉 **[Guía paso a paso](docs/paso-a-paso/README.md)**, de la preparación de la capacidad F2 a la Fabric App. Cada fase hecha lleva sus capturas de pantalla y un apartado con los errores encontrados.
@@ -116,7 +126,7 @@ flowchart LR
     KQL --> RTD[Real-Time Dashboard]
     KQL --> ACT[Activator]
     LH --> ONT[Ontology]
-    EH -->|tiempo real| ONT
+    EH -.->|Parte 2| ONT
     ONT --> AG[Agente de datos]
     LH --> APP[Fabric App]
 ```
@@ -154,10 +164,11 @@ Detalle de columnas y cómo se generaron: [docs/modelo-datos.md](docs/modelo-dat
 │   └── 03_simulador_tiempo_real.ipynb    # El simulador, ejecutado desde Fabric
 ├── ontologia/                  # Ontología en Turtle y su guía
 ├── app/                        # Fabric App «Consola de alertas» (Rayfin)
-├── scripts/                    # Generación y comprobación de los datos
+├── scripts/                    # Generación de los datos y comprobaciones (datos, ontología, conexión, enlaces)
 ├── docs/
 │   ├── paso-a-paso/            # La guía, una fase por archivo
 │   ├── bitacora.md             # Diario de la construcción de la demo
+│   ├── parte-2.md              # Lo que viene: la ontología sobre el Eventhouse
 │   ├── modelo-datos.md
 │   ├── guion-demo.md           # Guion para presentarla
 │   ├── presentacion/           # Presentación de la formación (PowerPoint, branding NTT DATA)
@@ -186,9 +197,13 @@ Si quieres entender a fondo lo que usa esta demo, estos son los recursos oficial
 
 - [¿Qué es Microsoft Fabric?](https://learn.microsoft.com/fabric/fundamentals/microsoft-fabric-overview?wt.mc_id=studentamb_637257)
 - [Inteligencia en tiempo real en Fabric](https://learn.microsoft.com/fabric/real-time-intelligence/overview?wt.mc_id=studentamb_637257): Eventhouse, Eventstream, paneles y Activator.
+- [¿Qué es Fabric IQ?](https://learn.microsoft.com/fabric/iq/overview?wt.mc_id=studentamb_637257) y [la ontología](https://learn.microsoft.com/fabric/iq/ontology/overview?wt.mc_id=studentamb_637257), la capa de significado de negocio de la demo.
+- [Tutorial de la ontología](https://learn.microsoft.com/fabric/iq/ontology/tutorial-0-introduction?wt.mc_id=studentamb_637257), con datos estáticos en un Lakehouse y en directo en un Eventhouse: el punto de partida de la [Parte 2](docs/parte-2.md).
 - [Ruta de aprendizaje: comienza con Microsoft Fabric](https://learn.microsoft.com/training/paths/get-started-fabric/?wt.mc_id=studentamb_637257)
 - [Ruta de aprendizaje: inteligencia en tiempo real con Fabric](https://learn.microsoft.com/training/paths/explore-real-time-analytics-microsoft-fabric/?wt.mc_id=studentamb_637257)
 - [Certificación Fabric Data Engineer Associate (DP-700)](https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/?wt.mc_id=studentamb_637257) y su [guía de estudio](https://learn.microsoft.com/credentials/certifications/resources/study-guides/dp-700?wt.mc_id=studentamb_637257)
+
+Cada guía de la demo termina con un apartado **Para saber más**, con los enlaces de Microsoft Learn de esa fase.
 
 ## Licencia
 

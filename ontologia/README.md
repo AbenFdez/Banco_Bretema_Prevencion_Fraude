@@ -411,3 +411,16 @@ Bajo cada respuesta, el agente indica la fuente (`Ontology_Bretema`), los pasos 
 | Errores de lenguaje natural en el agente | Dos relaciones con el mismo nombre. En esta ontología todos son distintos. |
 
 Más ayuda: [solución de problemas de ontology](https://learn.microsoft.com/fabric/iq/ontology/resources-troubleshooting?wt.mc_id=studentamb_637257).
+
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [¿Qué es la ontología (preview)?](https://learn.microsoft.com/fabric/iq/ontology/overview?wt.mc_id=studentamb_637257)
+- [Tutorial de la ontología: introducción y preparación del entorno](https://learn.microsoft.com/fabric/iq/ontology/tutorial-0-introduction?wt.mc_id=studentamb_637257)
+- [Enlazar datos en la ontología](https://learn.microsoft.com/fabric/iq/ontology/how-to-bind-data?wt.mc_id=studentamb_637257)
+- [Usar el agente de la ontología](https://learn.microsoft.com/fabric/iq/ontology/how-to-use-ontology-agent?wt.mc_id=studentamb_637257)
+- [¿Qué es el grafo en Microsoft Fabric?](https://learn.microsoft.com/fabric/graph/overview?wt.mc_id=studentamb_637257)
+- [Guía del lenguaje GQL para el grafo de Fabric](https://learn.microsoft.com/fabric/graph/gql-language-guide?wt.mc_id=studentamb_637257)
+- [Crear un agente de datos de Fabric](https://learn.microsoft.com/fabric/data-science/how-to-create-data-agent?wt.mc_id=studentamb_637257)
+- [Módulo de formación: crear una ontología con Fabric IQ](https://learn.microsoft.com/training/modules/create-ontology-with-fabric-iq/?wt.mc_id=studentamb_637257)

@@ -22,12 +22,14 @@ flowchart LR
     KQL --> RTD[Real-Time Dashboard]
     KQL --> ACT[Activator]
     LH --> ONT[Ontology]
-    EH -->|serie temporal| ONT
+    EH -.->|Parte 2| ONT
     ONT --> AG[Agente de datos]
     LH --> APP[Fabric App]
 ```
 
 Las fases 0 a 4 son el núcleo de tiempo real. Las fases 5 a 7 se apoyan en ellas y se pueden hacer en otro momento.
+
+La línea de puntos es la **[Parte 2](../parte-2.md)**, todavía sin montar: enlazar la ontología también al Eventhouse, para que el agente vea lo que llega en directo. En la Parte 1 la ontología lee solo del Lakehouse.
 
 ## Nombres que usa toda la guía
 

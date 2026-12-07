@@ -6,6 +6,30 @@ Para cada sesión nueva, copia la plantilla del final.
 
 ---
 
+## 7 de diciembre de 2026 · La demo tendrá Parte 2
+
+**Decisiones**
+- *La ontología sobre el Eventhouse será la Parte 2 de la demo.* Ayer se decidió no montar `Ontology_Bretema_RT` ahora; hoy queda como continuación, con su propia página: [Parte 2](parte-2.md). La Parte 1 es todo lo que hay en el repositorio, con la ontología enlazada al Lakehouse.
+- *La Parte 2 se anuncia en la portada*, con lo que se va a montar y las preguntas que quedan abiertas. Así la demo tiene continuidad y lo aprendido en la Parte 1 se aprovecha.
+- *Todos los enlaces a Microsoft Learn llevan el identificador de Student Ambassador* (`wt.mc_id=studentamb_637257`), y cada guía termina con su apartado **Para saber más**.
+
+**Hecho**
+- Nueva página `docs/parte-2.md`. Portada, guía de la fase 6 y estructura del repositorio actualizadas. La guía de la fase 6 decía al principio que Transaccion y Alerta iban al Eventhouse; ahora dice lo que se montó: las nueve entidades en el Lakehouse.
+- Enlaces a Microsoft Learn: de 39 a 64, todos con el identificador. Nuevos apartados **Para saber más** en la página de la Parte 2, en `ontologia/README.md` y en `simulador/README.md`, y dos enlaces más en la portada. Las direcciones nuevas se buscaron en Microsoft Learn antes de añadirlas. El único enlace que no lo llevaba, en un archivo del esqueleto de la app, ya lo lleva.
+- Nuevo `scripts/comprobar_enlaces_learn.py`: cuenta los enlaces a Microsoft Learn y avisa si alguno no lleva el identificador.
+
+**Lo que aprendimos**
+- *La documentación sí contempla la mezcla de la Parte 2.* El Eventhouse figura entre los orígenes que la ontología puede enlazar, y el agente de la ontología dice usar KQL para lo enlazado a un Eventhouse, SQL para el Lakehouse y GQL para recorrer relaciones. Está leído, no probado.
+
+**Pendiente (Parte 1)**
+- [ ] Comprobar el correo de Activator y confirmar que la regla quedó parada.
+- [ ] Las dos decisiones en la consola, el notebook 02 y las preguntas P7 y P8 al agente.
+- [ ] Panel: alinear los indicadores y activar la actualización automática.
+- [ ] Ensayo completo con el guion.
+- [ ] Presentación, al final.
+
+---
+
 ## 6 de diciembre de 2026 · Ráfagas en directo, el panel, los cortes del simulador y Activator
 
 **Hecho, en orden**

@@ -136,3 +136,11 @@ El detalle, con capturas, está en la [guía de la fase 3](../docs/paso-a-paso/0
 | `fecha_hora` llega vacía en la tabla | El mapeo del destino trata `fecha_hora` como texto. Usa el mapeo `transacciones_json` de `kql/01_tablas.kql` |
 | Sin salida a internet en el portátil | Descarga el repositorio y usa `--datos datos` |
 | `Sin conexión con el Eventstream (ConnectError … [Errno 8] nodename nor servname provided, or not known)` | El ordenador no consigue resolver la dirección del Eventstream. Ha pasado dos veces, de forma intermitente y con la capacidad encendida. El simulador reintenta solo durante 5 minutos (`--reintentar`). Si no se recupera, ejecuta `python scripts/comprobar_conexion_eventstream.py` en esa terminal: dice si falla internet, solo el Eventstream (VPN o cortafuegos) o nada. Detalle en la [guía de la fase 3](../docs/paso-a-paso/03-eventstream-simulador.md) |
+
+## Para saber más
+
+Documentación oficial en Microsoft Learn:
+
+- [Introducción a Eventstream](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/overview?wt.mc_id=studentamb_637257)
+- [Origen de punto de conexión personalizado en Eventstream](https://learn.microsoft.com/fabric/real-time-intelligence/event-streams/add-source-custom-app?wt.mc_id=studentamb_637257)
+- [Enviar eventos con Python (`azure-eventhub`)](https://learn.microsoft.com/azure/event-hubs/event-hubs-python-get-started-send?wt.mc_id=studentamb_637257)

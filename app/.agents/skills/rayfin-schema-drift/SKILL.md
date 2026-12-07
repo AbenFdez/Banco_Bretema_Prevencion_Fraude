@@ -245,4 +245,4 @@ If blocked, leave the user with a specific action, not an internal debugging ass
 
 Use version-locked docs for unknown behavior. If the skill appears not to be active, verify the installed `.agents/skills/rayfin-schema-drift/SKILL.md` and tool availability rather than claiming the workflow was loaded or ran. No skill can guarantee that an IDE resumes a suspended tool call; surface the interruption and resume from observed state.
 
-[Troubleshoot Fabric Apps: database issues](https://learn.microsoft.com/fabric/apps/troubleshooting#database-issues)
+[Troubleshoot Fabric Apps: database issues](https://learn.microsoft.com/fabric/apps/troubleshooting?wt.mc_id=studentamb_637257#database-issues)
